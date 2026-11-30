@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none';" />
+  <title>Hara Apps — Interactive 5-App Live Sandbox Preview (Runs on Atlassian)</title>
+  <meta name="description" content="Try 5 free client-side calculators & JQL/CQL generators for Jira and Confluence Cloud admins, plus an interactive 30-second sandbox of Hara Apps (100% Runs on Atlassian)." />
+  <meta property="og:title" content="Hara Apps — Free Jira & Confluence Admin Tools + Interactive Forge Sandbox" />
+  <meta property="og:description" content="Try 5 free client-side calculators & JQL/CQL generators for Jira and Confluence Cloud admins, plus an interactive 30-second sandbox of Hara Apps (100% Runs on Atlassian)." />
+  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="./assets/styles.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Are these Jira and Confluence tools completely free and private?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Every calculator and generator runs 100% locally in your browser with Content-Security-Policy connect-src 'none', meaning zero data ever leaves your device."}}, {"@type": "Question", "name": "What does 100% Runs on Atlassian mean for Hara Apps?", "acceptedAnswer": {"@type": "Answer", "text": "All 5 Hara Apps run exclusively on Atlassian Forge with read-only host permissions and zero external server data egress."}}]}</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand-link" href="./index.html">
+        <span>Hara Apps</span>
+        <span class="brand-badge">100% Runs on Atlassian</span>
+      </a>
+      <nav class="nav-links" aria-label="Tools Navigation">
+        <a href="./index.html" class="active" data-en="5-App Demo & Hub" data-ja="5アプリ体験＆一覧">5-App Demo & Hub</a>
+        <a href="./automation-step-calculator.html" class="" data-en="Automation Meter" data-ja="Automation上限試算">Automation Meter</a>
+        <a href="./jql-business-days.html" class="" data-en="Business-Day JQL" data-ja="営業日JQL生成">Business-Day JQL</a>
+        <a href="./jira-offboarding-checklist.html" class="" data-en="Offboarding Audit" data-ja="退職者監査リスト">Offboarding Audit</a>
+        <a href="./jira-secret-regex-tester.html" class="" data-en="Secret/Card Tester" data-ja="機密・カード検証">Secret/Card Tester</a>
+        <a href="./confluence-rovo-readiness.html" class="" data-en="Rovo Readiness" data-ja="Rovo鮮度診断">Rovo Readiness</a>
+      </nav>
+      <div class="controls">
+        <select id="langSelect" aria-label="Language" style="width:auto;padding:5px 8px;">
+          <option value="en">EN</option>
+          <option value="ja">日本語</option>
+        </select>
+        <button id="themeToggleBtn" type="button" style="padding:5px 10px;">☾ Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1 data-en="Free Jira & Confluence Admin Utilities + Live Sandbox" data-ja="Jira・Confluence管理者向け 無料Webツール集 ＆ 30秒体験デモ">Free Jira & Confluence Admin Utilities + Live Sandbox</h1>
+      <p data-en="Instant client-side calculators for pooled Automation limits, business-day JQL, SOC 2 offboarding, DLP pattern checks, and Rovo AI readiness—plus an interactive preview of all 5 read-only Forge apps." data-ja="Automation月間ステップ試算・営業日JQL生成・SOC 2退職者監査・機密パターン検証・Rovo鮮度診断の無料5ツールと、5つの100% Runs on Atlassianアプリの操作デモ。">Instant client-side calculators for pooled Automation limits, business-day JQL, SOC 2 offboarding, DLP pattern checks, and Rovo AI readiness—plus an interactive preview of all 5 read-only Forge apps.</p>
+      <div class="privacy-pill" data-en="🔒 100% Client-Side Browser Execution • Zero cookies • Zero network requests (connect-src 'none')" data-ja="🔒 100% ブラウザ内メモリ実行 • Cookieなし • 外部通信ゼロ（CSP connect-src 'none' 強制）">🔒 100% Client-Side Browser Execution • Zero cookies • Zero network requests (connect-src 'none')</div>
+    </section>
+
+    
+    <div class="card">
+      <h2 style="margin-top:0;font-size:19px;" data-en="Interactive 30-Second Product Sandbox (Click Any App & Row)" data-ja="5アプリ 30秒インタラクティブ操作デモ（タブや確認ボタンを押せます）">Interactive 30-Second Product Sandbox (Click Any App & Row)</h2>
+      <div id="sandboxInteractiveHost"></div>
+    </div>
+
+    
+    <div class="cta-banner">
+      <div>
+        <strong data-en="Deep-Linkable Demo for Internal InfoSec & Team Reviews" data-ja="社内稟議・チーム共有用のダイレクトリンク対応デモ">Deep-Linkable Demo for Internal InfoSec &amp; Team Reviews</strong>
+        <div class="privacy-pill" data-en="Append #offboardclean, #secretsweep, #stallradar, #scopepulse, or #docpulse to this URL to open a specific app preview directly." data-ja="URL末尾に #offboardclean / #secretsweep / #stallradar / #scopepulse / #docpulse を付けると各アプリのデモを直接開けます。">Append #offboardclean, #secretsweep, #stallradar, #scopepulse, or #docpulse to this URL.</div>
+      </div>
+      <a class="btn primary" href="./index.html" data-en="All 5 Free Admin Calculators →" data-ja="無料管理者ツール5選へ →">All 5 Free Admin Calculators →</a>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div>
+      <strong>Hara Apps</strong> — Read-Only, Zero-Egress Atlassian Forge Utilities •
+      <a href="https://sites.google.com/view/haraapps" target="_blank" rel="noopener noreferrer">Home</a> •
+      <a href="https://sites.google.com/view/haraapps/trust" target="_blank" rel="noopener noreferrer">Trust &amp; Security FAQ</a> •
+      <a href="https://sites.google.com/view/haraapps/roi" target="_blank" rel="noopener noreferrer">ROI &amp; Pricing</a> •
+      <a href="https://sites.google.com/view/haraapps/privacy-policy" target="_blank" rel="noopener noreferrer">Privacy</a> •
+      <span>support@haraapps.com</span>
+    </div>
+  </footer>
+  <script src="./assets/tools-core.js"></script>
+</body>
+</html>

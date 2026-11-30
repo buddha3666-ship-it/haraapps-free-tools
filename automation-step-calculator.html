@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none';" />
+  <title>Jira & Confluence Automation Step Limit Calculator (December 2026 Metering)</title>
+  <meta name="description" content="Calculate your pooled monthly Atlassian Cloud Automation step allowance across Jira, Confluence, and JSM, plus scheduled loop consumption and overage cost." />
+  <meta property="og:title" content="Jira & Confluence Automation Step Limit Calculator (December 2026 Metering)" />
+  <meta property="og:description" content="Calculate your pooled monthly Atlassian Cloud Automation step allowance across Jira, Confluence, and JSM, plus scheduled loop consumption and overage cost." />
+  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="./assets/styles.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How are Atlassian Cloud Automation steps pooled across Jira and Confluence?", "acceptedAnswer": {"@type": "Answer", "text": "Allowances are pooled at the organization level: for example, Jira Standard adds 400 steps/user/month and Confluence Standard adds 100 steps/user/month into a shared pool."}}, {"@type": "Question", "name": "What counts as an Automation step?", "acceptedAnswer": {"@type": "Answer", "text": "Every trigger, condition check, branch, loop iteration, and action executed in a flow counts as one billable step."}}]}</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand-link" href="./index.html">
+        <span>Hara Apps</span>
+        <span class="brand-badge">100% Runs on Atlassian</span>
+      </a>
+      <nav class="nav-links" aria-label="Tools Navigation">
+        <a href="./index.html" class="" data-en="5-App Demo & Hub" data-ja="5アプリ体験＆一覧">5-App Demo & Hub</a>
+        <a href="./automation-step-calculator.html" class="active" data-en="Automation Meter" data-ja="Automation上限試算">Automation Meter</a>
+        <a href="./jql-business-days.html" class="" data-en="Business-Day JQL" data-ja="営業日JQL生成">Business-Day JQL</a>
+        <a href="./jira-offboarding-checklist.html" class="" data-en="Offboarding Audit" data-ja="退職者監査リスト">Offboarding Audit</a>
+        <a href="./jira-secret-regex-tester.html" class="" data-en="Secret/Card Tester" data-ja="機密・カード検証">Secret/Card Tester</a>
+        <a href="./confluence-rovo-readiness.html" class="" data-en="Rovo Readiness" data-ja="Rovo鮮度診断">Rovo Readiness</a>
+      </nav>
+      <div class="controls">
+        <select id="langSelect" aria-label="Language" style="width:auto;padding:5px 8px;">
+          <option value="en">EN</option>
+          <option value="ja">日本語</option>
+        </select>
+        <button id="themeToggleBtn" type="button" style="padding:5px 10px;">☾ Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1 data-en="Atlassian Pooled Automation Step & Overage Calculator" data-ja="Atlassian Automation 月間合算ステップ上限・従量課金シミュレーター">Atlassian Pooled Automation Step & Overage Calculator</h1>
+      <p data-en="Model your organization’s pooled monthly step allowance (effective December 3, 2026) where every executed trigger, condition, branch, loop iteration, and action counts as 1 step." data-ja="2026年12月3日適用の組織合算ステップ上限（トリガー・条件・分岐・ループ1回・アクションすべてが1ステップ換算）と定期ルールの消費量を試算します。">Model your organization’s pooled monthly step allowance (effective December 3, 2026) where every executed trigger, condition, branch, loop iteration, and action counts as 1 step.</p>
+      <div class="privacy-pill" data-en="🔒 100% Client-Side Browser Execution • Zero cookies • Zero network requests (connect-src 'none')" data-ja="🔒 100% ブラウザ内メモリ実行 • Cookieなし • 外部通信ゼロ（CSP connect-src 'none' 強制）">🔒 100% Client-Side Browser Execution • Zero cookies • Zero network requests (connect-src 'none')</div>
+    </section>
+
+    
+    <div class="card">
+      <div class="grid-3">
+        <div>
+          <label class="field-label" for="autoJiraPlan" data-en="Jira Cloud Plan" data-ja="Jira Cloud プラン">Jira Cloud Plan</label>
+          <select id="autoJiraPlan">
+            <option value="standard" selected data-en="Standard (400 steps / user)" data-ja="Standard（400 ステップ / 人）">Standard (400 steps / user)</option>
+            <option value="premium" data-en="Premium (750 steps / user)" data-ja="Premium（750 ステップ / 人）">Premium (750 steps / user)</option>
+            <option value="enterprise" data-en="Enterprise (1,000 steps / user)" data-ja="Enterprise（1,000 ステップ / 人）">Enterprise (1,000 steps / user)</option>
+            <option value="free" data-en="Free (150 / site)" data-ja="Free（サイト全体 150）">Free (150 / site)</option>
+            <option value="none" data-en="None" data-ja="未契約（なし）">None</option>
+          </select>
+          <label class="field-label" for="autoJiraUsers" style="margin-top:8px;" data-en="Jira Licensed Users" data-ja="Jira 契約ユーザー数">Jira Licensed Users</label>
+          <input type="number" id="autoJiraUsers" value="50" min="0" max="50000" />
+        </div>
+        <div>
+          <label class="field-label" for="autoConfPlan" data-en="Confluence Cloud Plan" data-ja="Confluence Cloud プラン">Confluence Cloud Plan</label>
+          <select id="autoConfPlan">
+            <option value="standard" selected data-en="Standard (100 steps / user)" data-ja="Standard（100 ステップ / 人）">Standard (100 steps / user)</option>
+            <option value="premium" data-en="Premium (250 steps / user)" data-ja="Premium（250 ステップ / 人）">Premium (250 steps / user)</option>
+            <option value="enterprise" data-en="Enterprise (500 steps / user)" data-ja="Enterprise（500 ステップ / 人）">Enterprise (500 steps / user)</option>
+            <option value="free" data-en="Free (50 / site)" data-ja="Free（サイト全体 50）">Free (50 / site)</option>
+            <option value="none" data-en="None" data-ja="未契約（なし）">None</option>
+          </select>
+          <label class="field-label" for="autoConfUsers" style="margin-top:8px;" data-en="Confluence Licensed Users" data-ja="Confluence 契約ユーザー数">Confluence Licensed Users</label>
+          <input type="number" id="autoConfUsers" value="50" min="0" max="50000" />
+        </div>
+        <div>
+          <label class="field-label" for="autoJsmPlan" data-en="JSM Agents Plan (Optional)" data-ja="JSM エージェントプラン（任意）">JSM Agents Plan (Optional)</label>
+          <select id="autoJsmPlan">
+            <option value="none" selected data-en="None" data-ja="未契約（なし）">None</option>
+            <option value="standard" data-en="Standard (3,000 steps / user)" data-ja="Standard（3,000 ステップ / 人）">Standard (3,000 steps / user)</option>
+            <option value="premium" data-en="Premium (6,500 steps / user)" data-ja="Premium（6,500 ステップ / 人）">Premium (6,500 steps / user)</option>
+            <option value="enterprise" data-en="Enterprise (9,500 steps / user)" data-ja="Enterprise（9,500 ステップ / 人）">Enterprise (9,500 steps / user)</option>
+            <option value="free" data-en="Free (1,250 / site)" data-ja="Free（サイト全体 1,250）">Free (1,250 / site)</option>
+          </select>
+          <label class="field-label" for="autoJsmUsers" style="margin-top:8px;" data-en="JSM Licensed Agents" data-ja="JSM エージェント数">JSM Licensed Agents</label>
+          <input type="number" id="autoJsmUsers" value="0" min="0" max="50000" />
+        </div>
+      </div>
+
+      <div class="grid-3" style="margin-top:16px;">
+        <div>
+          <label class="field-label" for="autoRuns" data-en="Event-Driven Rule Runs / Month" data-ja="通常のルール実行回数 / 月">Event-Driven Rule Runs / Month</label>
+          <input type="number" id="autoRuns" value="4000" min="0" />
+        </div>
+        <div>
+          <label class="field-label" for="autoStepsPerRun" data-en="Avg Steps per Event Run (Trigger+Cond+Act)" data-ja="1実行あたり平均ステップ数">Avg Steps per Event Run</label>
+          <input type="number" id="autoStepsPerRun" value="5" min="1" max="500" />
+        </div>
+        <div>
+          <label class="field-label" for="autoLoopItems" data-en="Daily Scheduled Rollup / Stale Loop Items" data-ja="毎日回すエピック集計・滞留ループの対象件数">Daily Scheduled Loop Items</label>
+          <input type="number" id="autoLoopItems" value="180" min="0" max="10000" />
+        </div>
+      </div>
+
+      <div style="margin-top:12px;max-width:280px;">
+        <label class="field-label" for="autoRate" data-en="Extra Usage Rate ($ per 1,000 overage steps)" data-ja="超過課金単価（追加1,000ステップあたりUSD）">Extra Usage Rate ($ per 1,000 steps)</label>
+        <select id="autoRate">
+          <option value="0.50" selected data-en="$0.50 / 1,000 steps (Published rate)" data-ja="$0.50 / 1,000ステップ（公式発表単価）">$0.50 / 1,000 steps (Published rate)</option>
+          <option value="1.00" data-en="$1.00 / 1,000 steps (Stress test)" data-ja="$1.00 / 1,000ステップ（保守試算）">$1.00 / 1,000 steps (Stress test)</option>
+        </select>
+      </div>
+
+      <div class="kpi-row">
+        <div class="kpi"><div class="kpi-label" data-en="Pooled Monthly Allowance" data-ja="組織の月間合算上限ステップ">Pooled Monthly Allowance</div><div class="kpi-val" id="kpiAllowance">25,000</div></div>
+        <div class="kpi"><div class="kpi-label" data-en="Estimated Steps Used" data-ja="月間推定消費ステップ">Estimated Steps Used</div><div class="kpi-val" id="kpiUsed">30,830</div></div>
+        <div class="kpi"><div class="kpi-label" data-en="Steps Over Allowance" data-ja="上限超過ステップ数">Steps Over Allowance</div><div class="kpi-val" id="kpiOverage">5,830</div></div>
+        <div class="kpi"><div class="kpi-label" data-en="Est. Monthly Overage" data-ja="月間超過コスト試算">Est. Monthly Overage</div><div class="kpi-val" id="kpiBill">$3.00/mo</div></div>
+      </div>
+
+      <div class="progress-track"><div class="progress-fill" id="autoMeterFill" style="width:100%;"></div></div>
+      <div class="privacy-pill" id="autoLoopSavedNote"></div>
+
+      <div class="cta-banner">
+        <div>
+          <strong data-en="Stop burning pooled Automation steps on Epic rollups & stale-ticket loops" data-ja="エピック集計や滞留・鮮度チェックで貴重なAutomation枠を消費していませんか？">Stop burning pooled Automation steps on Epic rollups &amp; stale-ticket loops</strong>
+          <div class="privacy-pill" data-en="ScopePulse, StallRadar, and DocPulse run 100% natively on Atlassian Forge—consuming 0 pooled Automation steps and adding 0 custom fields." data-ja="ScopePulse・StallRadar・DocPulseは100% Forgeネイティブ動作のため、月間Automation枠の消費は「ゼロ」です（10名まで無料）。">ScopePulse, StallRadar, and DocPulse run 100% natively on Atlassian Forge—consuming 0 pooled Automation steps.</div>
+        </div>
+        <a class="btn primary" href="https://sites.google.com/view/haraapps" target="_blank" rel="noopener noreferrer" data-en="Explore Zero-Step Forge Apps →" data-ja="Automation消費ゼロの5アプリを見る →">Explore Zero-Step Forge Apps →</a>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    <div>
+      <strong>Hara Apps</strong> — Read-Only, Zero-Egress Atlassian Forge Utilities •
+      <a href="https://sites.google.com/view/haraapps" target="_blank" rel="noopener noreferrer">Home</a> •
+      <a href="https://sites.google.com/view/haraapps/trust" target="_blank" rel="noopener noreferrer">Trust &amp; Security FAQ</a> •
+      <a href="https://sites.google.com/view/haraapps/roi" target="_blank" rel="noopener noreferrer">ROI &amp; Pricing</a> •
+      <a href="https://sites.google.com/view/haraapps/privacy-policy" target="_blank" rel="noopener noreferrer">Privacy</a> •
+      <span>support@haraapps.com</span>
+    </div>
+  </footer>
+  <script src="./assets/tools-core.js"></script>
+</body>
+</html>

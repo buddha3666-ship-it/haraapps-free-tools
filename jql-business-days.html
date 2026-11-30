@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none';" />
+  <title>Jira Business-Day JQL Generator — Exclude Weekends & Holidays</title>
+  <meta name="description" content="Generate copy-pasteable Jira JQL that excludes Saturdays, Sundays, and holidays using status transition history instead of updated dates." />
+  <meta property="og:title" content="Jira Business-Day JQL Generator — Exclude Weekends & Holidays" />
+  <meta property="og:description" content="Generate copy-pasteable Jira JQL that excludes Saturdays, Sundays, and holidays using status transition history instead of updated dates." />
+  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="./assets/styles.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does updated < -5d miss stalled Jira tickets?", "acceptedAnswer": {"@type": "Answer", "text": "Adding any comment or label updates the issue's updated timestamp even when the workflow status has not moved for weeks."}}, {"@type": "Question", "name": "Can native JQL calculate rolling Mon-Fri business days dynamically?", "acceptedAnswer": {"@type": "Answer", "text": "Native relative JQL (-5d) counts weekend calendar days; dynamic timezone-aware business-day aging requires either regenerating static cutoff dates or using a changelog-based Forge gadget like StallRadar."}}]}</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand-link" href="./index.html">
+        <span>Hara Apps</span>
+        <span class="brand-badge">100% Runs on Atlassian</span>
+      </a>
+      <nav class="nav-links" aria-label="Tools Navigation">
+        <a href="./index.html" class="" data-en="5-App Demo & Hub" data-ja="5アプリ体験＆一覧">5-App Demo & Hub</a>
+        <a href="./automation-step-calculator.html" class="" data-en="Automation Meter" data-ja="Automation上限試算">Automation Meter</a>
+        <a href="./jql-business-days.html" class="active" data-en="Business-Day JQL" data-ja="営業日JQL生成">Business-Day JQL</a>
+        <a href="./jira-offboarding-checklist.html" class="" data-en="Offboarding Audit" data-ja="退職者監査リスト">Offboarding Audit</a>
+        <a href="./jira-secret-regex-tester.html" class="" data-en="Secret/Card Tester" data-ja="機密・カード検証">Secret/Card Tester</a>
+        <a href="./confluence-rovo-readiness.html" class="" data-en="Rovo Readiness" data-ja="Rovo鮮度診断">Rovo Readiness</a>
+      </nav>
+      <div class="controls">
+        <select id="langSelect" aria-label="Language" style="width:auto;padding:5px 8px;">
+          <option value="en">EN</option>
+          <option value="ja">日本語</option>
+        </select>
+        <button id="themeToggleBtn" type="button" style="padding:5px 10px;">☾ Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1 data-en="Jira Business-Day Stalled JQL Generator" data-ja="Jira 土日・祝日除外「営業日滞留」JQLジェネレーター">Jira Business-Day Stalled JQL Generator</h1>
+      <p data-en="Native JQL like updated < -5d counts weekends and resets whenever someone leaves a comment. Generate a clean Mon–Fri business-day cutoff query below." data-ja="標準の updated < -5d は土日を含んで月曜朝に誤検知するうえ、コメント1件でリセットされます。土日・祝日を除いた正確な営業日基準日のJQLを生成します。">Native JQL like updated < -5d counts weekends and resets whenever someone leaves a comment. Generate a clean Mon–Fri business-day cutoff query below.</p>
+      <div class="privacy-pill" data-en="🔒 100% Client-Side Browser Execution • Zero cookies • Zero network requests (connect-src 'none')" data-ja="🔒 100% ブラウザ内メモリ実行 • Cookieなし • 外部通信ゼロ（CSP connect-src 'none' 強制）">🔒 100% Client-Side Browser Execution • Zero cookies • Zero network requests (connect-src 'none')</div>
+    </section>
+
+    
+    <div class="card">
+      <div class="grid-3">
+        <div>
+          <label class="field-label" for="jqlProj" data-en="Project Key (blank = all projects)" data-ja="プロジェクトキー（空欄＝全プロジェクト）">Project Key</label>
+          <input type="text" id="jqlProj" value="PLAT" />
+        </div>
+        <div>
+          <label class="field-label" for="jqlMode" data-en="Target Status Scope" data-ja="対象ステータスの範囲">Target Status Scope</label>
+          <select id="jqlMode">
+            <option value="all_open" selected data-en="All Open Statuses (!= Done)" data-ja="すべての未完了ステータス (!= Done)">All Open Statuses (!= Done)</option>
+            <option value="single_status" data-en="Specific Status Only" data-ja="特定ステータスのみ">Specific Status Only</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label" for="jqlStatus" data-en="Status Name (if Specific Status)" data-ja="ステータス名（特定指定時）">Status Name</label>
+          <input type="text" id="jqlStatus" value="In Review" />
+        </div>
+      </div>
+
+      <div class="grid-3" style="margin-top:14px;">
+        <div>
+          <label class="field-label" for="jqlDays" data-en="Stalled Threshold (Business Days)" data-ja="滞留しきい値（営業日数）">Stalled Threshold (Business Days)</label>
+          <input type="number" id="jqlDays" value="5" min="1" max="120" />
+        </div>
+        <div>
+          <label class="field-label" for="jqlRefDate" data-en="Reference Date (Today)" data-ja="基準日（今日）">Reference Date</label>
+          <input type="date" id="jqlRefDate" />
+        </div>
+        <div>
+          <label class="field-label" for="jqlHolidays" data-en="Optional Holidays (YYYY-MM-DD, comma-sep)" data-ja="祝日リスト（任意・カンマ区切り YYYY-MM-DD）">Optional Holidays</label>
+          <input type="text" id="jqlHolidays" placeholder="2026-12-25, 2027-01-01" />
+        </div>
+      </div>
+
+      <div class="kpi-row">
+        <div class="kpi"><div class="kpi-label" data-en="Computed Business-Day Cutoff" data-ja="算出された営業日カットオフ日">Computed Business-Day Cutoff</div><div class="kpi-val" id="jqlCutoffVal">-</div></div>
+        <div class="kpi"><div class="kpi-label" data-en="Equivalent Calendar Lookback" data-ja="対応する暦日さかのぼり日数">Equivalent Calendar Lookback</div><div class="kpi-val" id="jqlCalDaysVal">-</div></div>
+      </div>
+
+      <pre class="code-out" id="jqlCodeOut"></pre>
+      <button class="primary" id="copyJqlBtn" type="button" data-en="Copy JQL Query" data-ja="生成したJQLをコピー">Copy JQL Query</button>
+
+      <div class="cta-banner">
+        <div>
+          <strong data-en="Tired of rewriting static cutoff dates every morning?" data-ja="毎朝カットオフ日付を書き直す手間をゼロにするには？">Tired of rewriting static cutoff dates every morning?</strong>
+          <div class="privacy-pill" data-en="StallRadar for Jira computes rolling Mon–Fri business-day status duration per user timezone automatically from changelogs—with visual bottleneck bars." data-ja="StallRadar for Jiraなら、タイムゾーン別の営業日滞在日数と工程ボトルネック内訳バーをダッシュボード上で毎朝自動算出します（10名まで無料）。">StallRadar for Jira computes rolling Mon–Fri business-day status duration automatically from changelogs.</div>
+        </div>
+        <a class="btn primary" href="https://sites.google.com/view/haraapps/stallradar-docs" target="_blank" rel="noopener noreferrer" data-en="See StallRadar for Jira →" data-ja="StallRadar の詳細を見る →">See StallRadar for Jira →</a>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    <div>
+      <strong>Hara Apps</strong> — Read-Only, Zero-Egress Atlassian Forge Utilities •
+      <a href="https://sites.google.com/view/haraapps" target="_blank" rel="noopener noreferrer">Home</a> •
+      <a href="https://sites.google.com/view/haraapps/trust" target="_blank" rel="noopener noreferrer">Trust &amp; Security FAQ</a> •
+      <a href="https://sites.google.com/view/haraapps/roi" target="_blank" rel="noopener noreferrer">ROI &amp; Pricing</a> •
+      <a href="https://sites.google.com/view/haraapps/privacy-policy" target="_blank" rel="noopener noreferrer">Privacy</a> •
+      <span>support@haraapps.com</span>
+    </div>
+  </footer>
+  <script src="./assets/tools-core.js"></script>
+</body>
+</html>

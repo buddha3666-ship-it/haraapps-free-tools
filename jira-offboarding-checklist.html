@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none';" />
+  <title>Jira Offboarding & Former User Audit Checklist (SOC 2 / ISO 27001)</title>
+  <meta name="description" content="Interactive SOC 2 and ISO 27001 offboarding checklist for Jira Cloud admins: track deactivated Project Leads, Shared Filters, Dashboards, and Open Issues with CSV/Markdown export." />
+  <meta property="og:title" content="Jira Offboarding & Former User Audit Checklist (SOC 2 / ISO 27001)" />
+  <meta property="og:description" content="Interactive SOC 2 and ISO 27001 offboarding checklist for Jira Cloud admins: track deactivated Project Leads, Shared Filters, Dashboards, and Open Issues with CSV/Markdown export." />
+  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="./assets/styles.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What happens in Jira Cloud when a Project Lead is deactivated?", "acceptedAnswer": {"@type": "Answer", "text": "New issues relying on Default Assignee = Project Lead can fail or assign to an inactive Former user, creating silent delivery and SOC 2 handover gaps."}}, {"@type": "Question", "name": "Why do Scrum and Kanban boards break after an admin leaves?", "acceptedAnswer": {"@type": "Answer", "text": "If the Shared Filter powering a board is owned solely by a deactivated user, remaining team members cannot edit the filter query without admin intervention."}}]}</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand-link" href="./index.html">
+        <span>Hara Apps</span>
+        <span class="brand-badge">100% Runs on Atlassian</span>
+      </a>
+      <nav class="nav-links" aria-label="Tools Navigation">
+        <a href="./index.html" class="" data-en="5-App Demo & Hub" data-ja="5アプリ体験＆一覧">5-App Demo & Hub</a>
+        <a href="./automation-step-calculator.html" class="" data-en="Automation Meter" data-ja="Automation上限試算">Automation Meter</a>
+        <a href="./jql-business-days.html" class="" data-en="Business-Day JQL" data-ja="営業日JQL生成">Business-Day JQL</a>
+        <a href="./jira-offboarding-checklist.html" class="active" data-en="Offboarding Audit" data-ja="退職者監査リスト">Offboarding Audit</a>
+        <a href="./jira-secret-regex-tester.html" class="" data-en="Secret/Card Tester" data-ja="機密・カード検証">Secret/Card Tester</a>
+        <a href="./confluence-rovo-readiness.html" class="" data-en="Rovo Readiness" data-ja="Rovo鮮度診断">Rovo Readiness</a>
+      </nav>
+      <div class="controls">
+        <select id="langSelect" aria-label="Language" style="width:auto;padding:5px 8px;">
+          <option value="en">EN</option>
+          <option value="ja">日本語</option>
+        </select>
+        <button id="themeToggleBtn" type="button" style="padding:5px 10px;">☾ Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1 data-en="SOC 2 / ISO 27001 Jira Offboarding Audit Checklist" data-ja="SOC 2 / ISO 27001 対応 Jira退職者オフボーディング監査チェックリスト">SOC 2 / ISO 27001 Jira Offboarding Audit Checklist</h1>
+      <p data-en="Deactivating an account in Okta / Entra ID stops login, but leaves broken Project Leads, uneditable Scrum Board filters, and orphaned issues inside Jira Cloud." data-ja="IdPでアカウントを停止しても、Jira内のプロジェクトリード・共有フィルター・ダッシュボード・未完了課題は自動では引き継がれません。監査証跡を作成しましょう。">Deactivating an account in Okta / Entra ID stops login, but leaves broken Project Leads, uneditable Scrum Board filters, and orphaned issues inside Jira Cloud.</p>
+      <div class="privacy-pill" data-en="🔒 100% Client-Side Browser Execution • Zero cookies • Zero network requests (connect-src 'none')" data-ja="🔒 100% ブラウザ内メモリ実行 • Cookieなし • 外部通信ゼロ（CSP connect-src 'none' 強制）">🔒 100% Client-Side Browser Execution • Zero cookies • Zero network requests (connect-src 'none')</div>
+    </section>
+
+    
+    <div class="card">
+      <div class="grid-2" style="align-items:end;">
+        <div>
+          <label class="field-label" for="offboardTargetName" data-en="Departing User Identifier / Ticket Ref (local only)" data-ja="対象アカウント識別子または管理チケット番号（ブラウザ内のみ）">Departing User / Ticket Ref</label>
+          <input type="text" id="offboardTargetName" value="IT-OFFBOARD-2026-11" />
+        </div>
+        <div>
+          <div class="kpi-label" data-en="Audit Handover Completion" data-ja="引き継ぎ監査 完了率">Audit Handover Completion</div>
+          <div style="font-size:20px;font-weight:700;" id="offboardPct">0%</div>
+          <div class="progress-track"><div class="progress-fill" id="offboardFill" style="width:14%;"></div></div>
+        </div>
+      </div>
+
+      <div id="offboardChecklistHost" style="margin:14px 0;"></div>
+
+      <pre class="code-out" id="offboardMdOut"></pre>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button class="primary" id="copyOffboardMdBtn" type="button" data-en="Copy Markdown Evidence" data-ja="監査証跡Markdownをコピー">Copy Markdown Evidence</button>
+        <button id="dlOffboardCsvBtn" type="button" data-en="Export SOC 2 Audit CSV" data-ja="監査提出用CSVをダウンロード">Export SOC 2 Audit CSV</button>
+      </div>
+
+      <div class="cta-banner">
+        <div>
+          <strong data-en="Scan 100+ projects & all Former users in 1 click (Read-Only)" data-ja="全プロジェクトの「Former user」放置資産を1クリックで横断検出">Scan 100+ projects &amp; all Former users in 1 click (Read-Only)</strong>
+          <div class="privacy-pill" data-en="OffboardClean for Jira audits deactivated Project Leads, Shared Filters, Dashboards & Open Issues automatically and opens flagged items in Jira Bulk Change." data-ja="OffboardClean for Jiraは読み取り専用権限のみで退職者の放置リード・共有フィルタ・未完了課題を一覧化し、Jira一括変更へ直結します。">OffboardClean for Jira audits deactivated Project Leads, Shared Filters, Dashboards &amp; Open Issues automatically.</div>
+        </div>
+        <a class="btn primary" href="https://sites.google.com/view/haraapps/offboardclean-docs" target="_blank" rel="noopener noreferrer" data-en="See OffboardClean for Jira →" data-ja="OffboardClean の詳細を見る →">See OffboardClean for Jira →</a>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    <div>
+      <strong>Hara Apps</strong> — Read-Only, Zero-Egress Atlassian Forge Utilities •
+      <a href="https://sites.google.com/view/haraapps" target="_blank" rel="noopener noreferrer">Home</a> •
+      <a href="https://sites.google.com/view/haraapps/trust" target="_blank" rel="noopener noreferrer">Trust &amp; Security FAQ</a> •
+      <a href="https://sites.google.com/view/haraapps/roi" target="_blank" rel="noopener noreferrer">ROI &amp; Pricing</a> •
+      <a href="https://sites.google.com/view/haraapps/privacy-policy" target="_blank" rel="noopener noreferrer">Privacy</a> •
+      <span>support@haraapps.com</span>
+    </div>
+  </footer>
+  <script src="./assets/tools-core.js"></script>
+</body>
+</html>

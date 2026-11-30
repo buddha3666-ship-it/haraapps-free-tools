@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none';" />
+  <title>Hara Apps — Free Jira & Confluence Admin Tools + Interactive Forge Sandbox</title>
+  <meta name="description" content="Try 5 free client-side calculators & JQL/CQL generators for Jira and Confluence Cloud admins, plus an interactive 30-second sandbox of Hara Apps (100% Runs on Atlassian)." />
+  <meta property="og:title" content="Hara Apps — Free Jira & Confluence Admin Tools + Interactive Forge Sandbox" />
+  <meta property="og:description" content="Try 5 free client-side calculators & JQL/CQL generators for Jira and Confluence Cloud admins, plus an interactive 30-second sandbox of Hara Apps (100% Runs on Atlassian)." />
+  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="./assets/styles.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Are these Jira and Confluence tools completely free and private?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Every calculator and generator runs 100% locally in your browser with Content-Security-Policy connect-src 'none', meaning zero data ever leaves your device."}}, {"@type": "Question", "name": "What does 100% Runs on Atlassian mean for Hara Apps?", "acceptedAnswer": {"@type": "Answer", "text": "All 5 Hara Apps run exclusively on Atlassian Forge with read-only host permissions and zero external server data egress."}}]}</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand-link" href="./index.html">
+        <span>Hara Apps</span>
+        <span class="brand-badge">100% Runs on Atlassian</span>
+      </a>
+      <nav class="nav-links" aria-label="Tools Navigation">
+        <a href="./index.html" class="active" data-en="5-App Demo & Hub" data-ja="5アプリ体験＆一覧">5-App Demo & Hub</a>
+        <a href="./automation-step-calculator.html" class="" data-en="Automation Meter" data-ja="Automation上限試算">Automation Meter</a>
+        <a href="./jql-business-days.html" class="" data-en="Business-Day JQL" data-ja="営業日JQL生成">Business-Day JQL</a>
+        <a href="./jira-offboarding-checklist.html" class="" data-en="Offboarding Audit" data-ja="退職者監査リスト">Offboarding Audit</a>
+        <a href="./jira-secret-regex-tester.html" class="" data-en="Secret/Card Tester" data-ja="機密・カード検証">Secret/Card Tester</a>
+        <a href="./confluence-rovo-readiness.html" class="" data-en="Rovo Readiness" data-ja="Rovo鮮度診断">Rovo Readiness</a>
+      </nav>
+      <div class="controls">
+        <select id="langSelect" aria-label="Language" style="width:auto;padding:5px 8px;">
+          <option value="en">EN</option>
+          <option value="ja">日本語</option>
+        </select>
+        <button id="themeToggleBtn" type="button" style="padding:5px 10px;">☾ Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1 data-en="Free Jira & Confluence Admin Utilities + Live Sandbox" data-ja="Jira・Confluence管理者向け 無料Webツール集 ＆ 30秒体験デモ">Free Jira & Confluence Admin Utilities + Live Sandbox</h1>
+      <p data-en="Instant client-side calculators for pooled Automation limits, business-day JQL, SOC 2 offboarding, DLP pattern checks, and Rovo AI readiness—plus an interactive preview of all 5 read-only Forge apps." data-ja="Automation月間ステップ試算・営業日JQL生成・SOC 2退職者監査・機密パターン検証・Rovo鮮度診断の無料5ツールと、5つの100% Runs on Atlassianアプリの操作デモ。">Instant client-side calculators for pooled Automation limits, business-day JQL, SOC 2 offboarding, DLP pattern checks, and Rovo AI readiness—plus an interactive preview of all 5 read-only Forge apps.</p>
+      <div class="privacy-pill" data-en="🔒 100% Client-Side Browser Execution • Zero cookies • Zero network requests (connect-src 'none')" data-ja="🔒 100% ブラウザ内メモリ実行 • Cookieなし • 外部通信ゼロ（CSP connect-src 'none' 強制）">🔒 100% Client-Side Browser Execution • Zero cookies • Zero network requests (connect-src 'none')</div>
+    </section>
+
+    
+    <div class="card">
+      <h2 style="margin-top:0;font-size:19px;" data-en="Interactive 30-Second Product Sandbox (Click Any App & Row)" data-ja="5アプリ 30秒インタラクティブ操作デモ（タブや確認ボタンを押せます）">Interactive 30-Second Product Sandbox (Click Any App & Row)</h2>
+      <div id="sandboxInteractiveHost"></div>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <span class="badge badge-info">Jira + Confluence</span>
+        <h3 style="margin:8px 0;" data-en="Automation Step & Overage Calculator" data-ja="Automation 月間ステップ上限＆従量課金シミュレーター">Automation Step & Overage Calculator</h3>
+        <p class="privacy-pill" data-en="Calculate your organization's pooled monthly step allowance (400/750/1,000 per Jira user; 100/250/500 per Confluence user) and scheduled loop burn." data-ja="2026年12月3日適用の合算ステップ上限（Jira 400/750/1000・Confluence 100/250/500）と定期ループ消費量を試算。">Calculate your organization's pooled monthly step allowance and scheduled loop burn.</p>
+        <a class="btn primary" href="./automation-step-calculator.html" data-en="Open Calculator →" data-ja="シミュレーターを開く →">Open Calculator →</a>
+      </div>
+      <div class="card">
+        <span class="badge badge-info">Jira JQL</span>
+        <h3 style="margin:8px 0;" data-en="Business-Day Stalled JQL Generator" data-ja="土日・祝日除外の営業日滞留JQLジェネレーター">Business-Day Stalled JQL Generator</h3>
+        <p class="privacy-pill" data-en="Generate exact weekend- and holiday-adjusted cutoff JQL using status history instead of comment-polluted updated dates." data-ja="コメント更新でリセットされる updated ではなく、土日・祝日を除いた正確な営業日基準日のJQLを自動生成。">Generate exact weekend- and holiday-adjusted cutoff JQL.</p>
+        <a class="btn primary" href="./jql-business-days.html" data-en="Open JQL Tool →" data-ja="JQLツールを開く →">Open JQL Tool →</a>
+      </div>
+      <div class="card">
+        <span class="badge badge-info">SOC 2 / ISO 27001</span>
+        <h3 style="margin:8px 0;" data-en="Jira Offboarding Audit Checklist" data-ja="SOC 2 / ISMS 退職者オフボーディング監査リスト">Jira Offboarding Audit Checklist</h3>
+        <p class="privacy-pill" data-en="Audit Former user Project Leads, Shared Filters, Dashboards, Rule Actors & Open Issues—and export timestamped CSV/Markdown evidence." data-ja="無効ユーザーのリード・共有フィルタ・ダッシュボード・未完了課題を点検し、監査証跡CSV/MDを出力。">Audit Former user gaps and export CSV/Markdown evidence.</p>
+        <a class="btn primary" href="./jira-offboarding-checklist.html" data-en="Open Checklist →" data-ja="監査リストを開く →">Open Checklist →</a>
+      </div>
+      <div class="card">
+        <span class="badge badge-info">DevSecOps / PCI</span>
+        <h3 style="margin:8px 0;" data-en="In-Browser Secret & Luhn Card Tester" data-ja="課題ログ向け 機密キー＆Luhnカード番号検証ベンチ">In-Browser Secret & Luhn Card Tester</h3>
+        <p class="privacy-pill" data-en="Test stack traces locally in browser memory for API/AI tokens and Luhn+BIN cards while rejecting 13-digit Unix timestamps." data-ja="外部通信ゼロのブラウザ内メモリでAPI/AI鍵やカード番号を検出し、13桁Unix秒の誤検知を自動除外。">Test stack traces locally in browser memory.</p>
+        <a class="btn primary" href="./jira-secret-regex-tester.html" data-en="Open Tester →" data-ja="検証ベンチを開く →">Open Tester →</a>
+      </div>
+      <div class="card">
+        <span class="badge badge-info">Confluence + Rovo AI</span>
+        <h3 style="margin:8px 0;" data-en="Rovo AI Readiness & Stale CQL Tool" data-ja="Confluence Rovo AI 鮮度スコア診断＆CQL生成">Rovo AI Readiness & Stale CQL Tool</h3>
+        <p class="privacy-pill" data-en="Build space-specific CQL for outdated pages and benchmark your wiki's AI readiness score without dummy page edits." data-ja="古い手順書を抽出するCQLを生成し、ダミー編集なしでスペースのRovo AI鮮度準備度を診断。">Build space-specific CQL and benchmark AI readiness.</p>
+        <a class="btn primary" href="./confluence-rovo-readiness.html" data-en="Open CQL Tool →" data-ja="診断ツールを開く →">Open CQL Tool →</a>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    <div>
+      <strong>Hara Apps</strong> — Read-Only, Zero-Egress Atlassian Forge Utilities •
+      <a href="https://sites.google.com/view/haraapps" target="_blank" rel="noopener noreferrer">Home</a> •
+      <a href="https://sites.google.com/view/haraapps/trust" target="_blank" rel="noopener noreferrer">Trust &amp; Security FAQ</a> •
+      <a href="https://sites.google.com/view/haraapps/roi" target="_blank" rel="noopener noreferrer">ROI &amp; Pricing</a> •
+      <a href="https://sites.google.com/view/haraapps/privacy-policy" target="_blank" rel="noopener noreferrer">Privacy</a> •
+      <span>support@haraapps.com</span>
+    </div>
+  </footer>
+  <script src="./assets/tools-core.js"></script>
+</body>
+</html>

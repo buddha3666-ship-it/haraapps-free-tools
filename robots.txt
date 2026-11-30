@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://buddha3666-ship-it.github.io/haraapps-free-tools/sitemap.xml

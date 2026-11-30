@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none';" />
+  <title>Confluence Rovo AI Readiness Score & Stale Page CQL Generator</title>
+  <meta name="description" content="Generate Confluence CQL queries to find outdated pages before they pollute Atlassian Rovo AI answers, and calculate your Space Freshness Score." />
+  <meta property="og:title" content="Confluence Rovo AI Readiness Score & Stale Page CQL Generator" />
+  <meta property="og:description" content="Generate Confluence CQL queries to find outdated pages before they pollute Atlassian Rovo AI answers, and calculate your Space Freshness Score." />
+  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="./assets/styles.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why shouldn't admins make dummy edits just to update Confluence lastModified dates?", "acceptedAnswer": {"@type": "Answer", "text": "Dummy edits create meaningless page revisions, pollute audit trails, and trigger email notifications to page watchers."}}, {"@type": "Question", "name": "How does DocPulse improve Atlassian Rovo AI search quality?", "acceptedAnswer": {"@type": "Answer", "text": "DocPulse tracks explicit maintainer verification cycles and reader outdated flags so teams archive or refresh stale pages before Rovo cites them."}}]}</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand-link" href="./index.html">
+        <span>Hara Apps</span>
+        <span class="brand-badge">100% Runs on Atlassian</span>
+      </a>
+      <nav class="nav-links" aria-label="Tools Navigation">
+        <a href="./index.html" class="" data-en="5-App Demo & Hub" data-ja="5アプリ体験＆一覧">5-App Demo & Hub</a>
+        <a href="./automation-step-calculator.html" class="" data-en="Automation Meter" data-ja="Automation上限試算">Automation Meter</a>
+        <a href="./jql-business-days.html" class="" data-en="Business-Day JQL" data-ja="営業日JQL生成">Business-Day JQL</a>
+        <a href="./jira-offboarding-checklist.html" class="" data-en="Offboarding Audit" data-ja="退職者監査リスト">Offboarding Audit</a>
+        <a href="./jira-secret-regex-tester.html" class="" data-en="Secret/Card Tester" data-ja="機密・カード検証">Secret/Card Tester</a>
+        <a href="./confluence-rovo-readiness.html" class="active" data-en="Rovo Readiness" data-ja="Rovo鮮度診断">Rovo Readiness</a>
+      </nav>
+      <div class="controls">
+        <select id="langSelect" aria-label="Language" style="width:auto;padding:5px 8px;">
+          <option value="en">EN</option>
+          <option value="ja">日本語</option>
+        </select>
+        <button id="themeToggleBtn" type="button" style="padding:5px 10px;">☾ Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1 data-en="Confluence Rovo AI Readiness & Stale CQL Generator" data-ja="Confluence Rovo AI ナレッジ鮮度診断 ＆ 期限切れ抽出CQLツール">Confluence Rovo AI Readiness & Stale CQL Generator</h1>
+      <p data-en="Outdated runbooks and policies cause enterprise AI search (Atlassian Rovo) to cite obsolete procedures. Generate targeted CQL and benchmark your space health." data-ja="古い手順書や廃止規程が放置されていると、Rovo AI検索が誤った手順を回答する原因になります。対象スペースの抽出CQLとAI鮮度準備度を算出します。">Outdated runbooks and policies cause enterprise AI search (Atlassian Rovo) to cite obsolete procedures. Generate targeted CQL and benchmark your space health.</p>
+      <div class="privacy-pill" data-en="🔒 100% Client-Side Browser Execution • Zero cookies • Zero network requests (connect-src 'none')" data-ja="🔒 100% ブラウザ内メモリ実行 • Cookieなし • 外部通信ゼロ（CSP connect-src 'none' 強制）">🔒 100% Client-Side Browser Execution • Zero cookies • Zero network requests (connect-src 'none')</div>
+    </section>
+
+    
+    <div class="card">
+      <div class="grid-3">
+        <div>
+          <label class="field-label" for="rovoSpaceKey" data-en="Confluence Space Key (optional)" data-ja="スペースキー（任意）">Confluence Space Key</label>
+          <input type="text" id="rovoSpaceKey" value="ENG" />
+        </div>
+        <div>
+          <label class="field-label" for="rovoCadence" data-en="Review Cadence (Days)" data-ja="見直し基準日数">Review Cadence (Days)</label>
+          <select id="rovoCadence">
+            <option value="30" data-en="30 days (Ops Runbooks)" data-ja="30日（障害対応・運用手順書）">30 days (Ops Runbooks)</option>
+            <option value="90" selected data-en="90 days (Engineering / Product)" data-ja="90日（開発・プロダクト標準）">90 days (Engineering / Product)</option>
+            <option value="180" data-en="180 days (HR / IT Policies)" data-ja="180日（情シス・社内規程）">180 days (HR / IT Policies)</option>
+            <option value="365" data-en="365 days (Annual Governance)" data-ja="365日（年次監査・ポリシー）">365 days (Annual Governance)</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label" for="rovoExcludeLabel" data-en="Excluded Archive Label" data-ja="除外ラベル名">Excluded Label</label>
+          <input type="text" id="rovoExcludeLabel" value="archive" />
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:14px;">
+        <div>
+          <label class="field-label" for="rovoTotalPages" data-en="Total Published Pages in Space" data-ja="スペース内の公開ページ総数">Total Published Pages</label>
+          <input type="number" id="rovoTotalPages" value="120" min="1" />
+        </div>
+        <div>
+          <label class="field-label" for="rovoStalePages" data-en="Pages Unverified Beyond Cadence" data-ja="基準日数を超えて未確認のページ数">Unverified Stale Pages</label>
+          <input type="number" id="rovoStalePages" value="28" min="0" />
+        </div>
+      </div>
+
+      <div class="kpi-row">
+        <div class="kpi">
+          <div class="kpi-label" data-en="Space Rovo AI Readiness Score" data-ja="スペース Rovo AI 鮮度準備度スコア">Space Rovo AI Readiness Score</div>
+          <div class="kpi-val" id="rovoPctVal">77%</div>
+          <div class="progress-track"><div class="progress-fill" id="rovoBarFill" style="width:77%;"></div></div>
+        </div>
+      </div>
+
+      <pre class="code-out" id="rovoCqlOut"></pre>
+      <button class="primary" id="copyRovoCqlBtn" type="button" data-en="Copy Confluence CQL" data-ja="Confluence CQLをコピー">Copy Confluence CQL</button>
+
+      <div class="cta-banner">
+        <div>
+          <strong data-en="Verify still-accurate pages in 1 click—without dummy edits or watcher spam" data-ja="内容が正しいページを「版履歴汚染・通知スパムなし」で1クリック確認済みに">Verify still-accurate pages in 1 click—without dummy edits or watcher spam</strong>
+          <div class="privacy-pill" data-en="DocPulse for Confluence lets maintainers confirm accuracy individually or in 40-page batches while collecting reader thumbs-up/down flags." data-ja="DocPulse for Confluenceならページ本文を書き換えずに1クリック（または最大40件一括）で最新確認を記録でき、閲覧者フィードバックも集計できます。">DocPulse for Confluence lets maintainers confirm accuracy individually or in batches.</div>
+        </div>
+        <a class="btn primary" href="https://sites.google.com/view/haraapps/docpulse-docs" target="_blank" rel="noopener noreferrer" data-en="See DocPulse for Confluence →" data-ja="DocPulse の詳細を見る →">See DocPulse for Confluence →</a>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    <div>
+      <strong>Hara Apps</strong> — Read-Only, Zero-Egress Atlassian Forge Utilities •
+      <a href="https://sites.google.com/view/haraapps" target="_blank" rel="noopener noreferrer">Home</a> •
+      <a href="https://sites.google.com/view/haraapps/trust" target="_blank" rel="noopener noreferrer">Trust &amp; Security FAQ</a> •
+      <a href="https://sites.google.com/view/haraapps/roi" target="_blank" rel="noopener noreferrer">ROI &amp; Pricing</a> •
+      <a href="https://sites.google.com/view/haraapps/privacy-policy" target="_blank" rel="noopener noreferrer">Privacy</a> •
+      <span>support@haraapps.com</span>
+    </div>
+  </footer>
+  <script src="./assets/tools-core.js"></script>
+</body>
+</html>
