@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none';" />
+  <title>Hara Apps — Architecture and Security Self-Assessment (25 Controls)</title>
+  <meta name="description" content="Factual 25-question architecture and security self-assessment for Hara Apps Atlassian Forge utilities: Forge-hosted compute, read-only host scopes, and no external egress." />
+  <link rel="stylesheet" href="./assets/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand-link" href="./index.html">
+        <span>Hara Apps</span>
+        <span class="brand-badge">Runs on Atlassian Forge</span>
+      </a>
+      <nav class="nav-links" aria-label="Tools Navigation">
+        <a href="./index.html" data-en="App Hub" data-ja="アプリ一覧">App Hub</a>
+        <a href="./automation-step-calculator.html" data-en="Automation Meter" data-ja="Automation上限試算">Automation Meter</a>
+        <a href="./jql-business-days.html" data-en="Business-Day JQL" data-ja="営業日JQL生成">Business-Day JQL</a>
+        <a href="./jira-offboarding-checklist.html" data-en="Offboarding Audit" data-ja="退職者監査リスト">Offboarding Audit</a>
+        <a href="./trust-matrix.html" class="active" data-en="Security Matrix (25 Q&amp;A)" data-ja="情シス自己評価表 (25項目)">Security Matrix (25 Q&amp;A)</a>
+      </nav>
+      <div class="controls">
+        <select id="langSelect" aria-label="Language" style="width:auto;padding:5px 8px;">
+          <option value="en">EN</option>
+          <option value="ja">日本語</option>
+        </select>
+        <button id="themeToggleBtn" type="button" style="padding:5px 10px;">Theme</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1 data-en="Architecture and Security Self-Assessment (25 Factual Controls)" data-ja="情シス・セキュリティ確認用 25項目アーキテクチャ自己評価表">Architecture and Security Self-Assessment (25 Factual Controls)</h1>
+      <p data-en="Factual vendor self-assessment for IT and security teams evaluating Hara Apps utilities on Atlassian Cloud. Not a third-party certification; all statements reflect actual Forge manifest permissions and runtime behavior." data-ja="Atlassian Cloud 上で Hara Apps 製品を評価される情報システム・セキュリティ担当者様向けの事実ベース自己評価表です（第三者認証の証明書ではなく、Forge マニフェスト権限と実動作に基づきます）。">Factual vendor self-assessment for IT and security teams evaluating Hara Apps utilities on Atlassian Cloud.</p>
+    </section>
+
+    <div class="card">
+      <div class="kpi-row">
+        <div class="kpi"><div class="kpi-label" data-en="Declared External Egress Domains" data-ja="マニフェスト上の外部通信先">Declared External Egress Domains</div><div class="kpi-val">None</div></div>
+        <div class="kpi"><div class="kpi-label" data-en="Host Product Scopes" data-ja="ホスト製品への権限">Host Product Scopes</div><div class="kpi-val" data-en="Read-Only" data-ja="読み取り専用">Read-Only</div></div>
+        <div class="kpi"><div class="kpi-label" data-en="Runtime Hosting" data-ja="実行・保存基盤">Runtime Hosting</div><div class="kpi-val">Atlassian Forge</div></div>
+        <div class="kpi"><div class="kpi-label" data-en="Support Response Target" data-ja="サポート回答目安">Support Response Target</div><div class="kpi-val" data-en="2 Business Days" data-ja="2営業日以内">2 Business Days</div></div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th data-en="Domain" data-ja="項目領域">Domain</th>
+            <th data-en="Security / Architecture Question" data-ja="主な確認質問">Security / Architecture Question</th>
+            <th data-en="Factual Implementation" data-ja="実装・運用事実">Factual Implementation</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong data-en="01. Hosting and Compute" data-ja="01. 実行基盤とホスティング">01. Hosting and Compute</strong></td>
+            <td data-en="Where does application code execute?" data-ja="アプリケーションのコードはどこで実行されますか？">Where does application code execute?</td>
+            <td data-en="All application resolvers execute inside Atlassian Cloud on the Atlassian Forge Node.js 22.x runtime. Hara Apps does not operate external application servers, containers, or third-party cloud databases." data-ja="すべてのサーバー側処理は Atlassian Cloud 内の Atlassian Forge（Node.js 22.x ランタイム）上で実行されます。Hara Apps 独自の外部サーバー、コンテナ、外部データベースは使用しません。">All application resolvers execute inside Atlassian Cloud on the Atlassian Forge Node.js 22.x runtime. Hara Apps does not operate external application servers, containers, or third-party cloud databases.</td>
+          </tr>
+          <tr>
+            <td><strong data-en="02. External Data Egress" data-ja="02. 外部へのデータ送信">02. External Data Egress</strong></td>
+            <td data-en="Does the app transmit customer content outside Atlassian Cloud?" data-ja="顧客データを Atlassian Cloud の外部へ送信しますか？">Does the app transmit customer content outside Atlassian Cloud?</td>
+            <td data-en="No. App manifests declare no external fetch or remote egress domains. Customer Jira issues and Confluence pages are processed within the Atlassian Forge runtime." data-ja="いいえ。各アプリの manifest.yml に外部通信先（external fetch / remote）の宣言はありません。Jira 課題や Confluence ページは Atlassian Forge 実行基盤内のみで処理されます。">No. App manifests declare no external fetch or remote egress domains. Customer Jira issues and Confluence pages are processed within the Atlassian Forge runtime.</td>
+          </tr>
+          <tr>
+            <td><strong data-en="03. Runs on Atlassian Program" data-ja="03. Runs on Atlassian プログラム適合">03. Runs on Atlassian Program</strong></td>
+            <td data-en="How does the app align with Atlassian's Runs on Atlassian criteria?" data-ja="Atlassian の「Runs on Atlassian」基準にはどのように適合しますか？">How does the app align with Atlassian's Runs on Atlassian criteria?</td>
+            <td data-en="Apps use Atlassian-hosted Forge compute and Forge KVS storage with no declared external egress. Eligibility is checked per app via `forge eligibility` and automatically applied by Atlassian Marketplace upon approval." data-ja="Atlassian 管理の Forge 実行基盤および Forge KVS ストレージのみを使用し、外部送信権限を持たない設計です。各アプリは `forge eligibility` で適合を確認しており、公開後に Atlassian 側で自動付与されます。">Apps use Atlassian-hosted Forge compute and Forge KVS storage with no declared external egress. Eligibility is checked per app via `forge eligibility` and automatically applied by Atlassian Marketplace upon approval.</td>
+          </tr>
+          <tr>
+            <td><strong data-en="04. Trust Badge Transition" data-ja="04. 信頼バッジ制度の移行への対応">04. Trust Badge Transition</strong></td>
+            <td data-en="How does this architecture compare as Cloud Fortified transitions to Atlassian Enterprise Certified (AEC)?" data-ja="旧 Cloud Fortified から Atlassian Enterprise Certified（AEC）への移行において、構造面の特徴は何ですか？">How does this architecture compare as Cloud Fortified transitions to Atlassian Enterprise Certified (AEC)?</td>
+            <td data-en="Atlassian is sunsetting the legacy Cloud Fortified program and introducing Atlassian Enterprise Certified (AEC) alongside the architectural Runs on Atlassian badge. Because Hara Apps runs natively on Forge without vendor-hosted servers, there is no vendor server infrastructure to audit or maintain." data-ja="Atlassian は旧 Cloud Fortified プログラムを終了し、Atlassian Enterprise Certified（AEC）およびアーキテクチャ基準の Runs on Atlassian バッジへ移行しています。Hara Apps はベンダー独自サーバーを持たない Forge ネイティブ構成のため、外部サーバー側のデータ保持リスクが生じません。">Atlassian is sunsetting the legacy Cloud Fortified program and introducing Atlassian Enterprise Certified (AEC) alongside the architectural Runs on Atlassian badge. Because Hara Apps runs natively on Forge without vendor-hosted servers, there is no vendor server infrastructure to audit or maintain.</td>
+          </tr>
+          <tr>
+            <td><strong data-en="05. Host Product Permissions" data-ja="05. ホスト製品への要求権限">05. Host Product Permissions</strong></td>
+            <td data-en="Does the app request write, delete, or admin-mutation scopes on Jira or Confluence?" data-ja="Jira や Confluence に対する書き込み・削除・設定変更の権限を要求しますか？">Does the app request write, delete, or admin-mutation scopes on Jira or Confluence?</td>
+            <td data-en="No. Every Hara Apps product declares read-only host product scopes (`read:*`) plus isolated Forge app storage (`storage:app`)." data-ja="いいえ。Hara Apps の各製品は、ホスト製品に対する読み取り専用スコープ（`read:*`）と隔離されたアプリ領域（`storage:app`）のみを宣言しています。">No. Every Hara Apps product declares read-only host product scopes (`read:*`) plus isolated Forge app storage (`storage:app`).</td>
+          </tr>
+          <tr>
+            <td><strong data-en="06. User Authorization and Scope Limits" data-ja="06. 利用者権限の遵守と検査範囲の限界">06. User Authorization and Scope Limits</strong></td>
+            <td data-en="How are Jira and Confluence access controls enforced during scans?" data-ja="スキャン実行時、Jira や Confluence の閲覧権限はどのように適用されますか？">How are Jira and Confluence access controls enforced during scans?</td>
+            <td data-en="Host product API requests run via `api.asUser()`, enforcing the signed-in user's native Jira project, issue-security, and Confluence space/page permissions. Consequently, items hidden from the current viewer (such as restricted pages or inaccessible spaces) are not inspected." data-ja="ホスト製品への API 呼び出しはすべて `api.asUser()` で実行され、ログイン中ユーザー本来の閲覧権限がそのまま適用されます。そのため、実行者が閲覧できないスペースや閲覧制限ページは検査対象外となります。">Host product API requests run via `api.asUser()`, enforcing the signed-in user's native Jira project, issue-security, and Confluence space/page permissions. Consequently, items hidden from the current viewer (such as restricted pages or inaccessible spaces) are not inspected.</td>
+          </tr>
+          <tr>
+            <td><strong data-en="07. Handling of Detected Secrets and Cards" data-ja="07. 検出した機密情報・カード番号の扱い">07. Handling of Detected Secrets and Cards</strong></td>
+            <td data-en="Are scanned API keys, tokens, or payment card numbers ever persisted?" data-ja="スキャンで検出した API キーやカード番号の生の値は保存されますか？">Are scanned API keys, tokens, or payment card numbers ever persisted?</td>
+            <td data-en="No. SecretSweep scans page and issue text transiently in memory, displays masked previews (showing only the trailing 2 to 4 characters for short strings, cards, and tax IDs), and stores only SHA-256 hashes for acknowledgment tracking." data-ja="いいえ。SecretSweep は本文やコメントをメモリ上でのみ一時検査し、画面とCSVには末尾2〜4桁のみを残したマスク表記のみを出力します。確認済み管理のために保存するのはSHA-256 ハッシュのみです。">No. SecretSweep scans page and issue text transiently in memory, displays masked previews (showing only the trailing 2 to 4 characters for short strings, cards, and tax IDs), and stores only SHA-256 hashes for acknowledgment tracking.</td>
+          </tr>
+          <tr>
+            <td><strong data-en="08. Personal Data Minimization" data-ja="08. 個人データの最小化">08. Personal Data Minimization</strong></td>
+            <td data-en="Does Forge app storage store raw Atlassian account IDs, user names, or email addresses?" data-ja="Forge アプリのストレージに生のアカウント ID・氏名・メールアドレスを保存しますか？">Does Forge app storage store raw Atlassian account IDs, user names, or email addresses?</td>
+            <td data-en="No. User language preferences and audit trail labels are derived from SHA-256 hashes (for example, `Admin #a1b2c3`), without storing raw account IDs, display names, or email addresses in KVS." data-ja="いいえ。個人の表示言語設定や監査証跡の操作者ラベル（例: `Admin #a1b2c3`）はSHA-256 ハッシュから生成しており、生のアカウント ID・表示名・メールアドレスは KVS に保存しません。">No. User language preferences and audit trail labels are derived from SHA-256 hashes (for example, `Admin #a1b2c3`), without storing raw account IDs, display names, or email addresses in KVS.</td>
+          </tr>
+          <tr>
+            <td><strong data-en="09. Tenant Isolation" data-ja="09. テナント分離">09. Tenant Isolation</strong></td>
+            <td data-en="How is customer data isolated between different Atlassian Cloud sites?" data-ja="異なる Atlassian Cloud サイト間のデータ分離はどのように担保されますか？">How is customer data isolated between different Atlassian Cloud sites?</td>
+            <td data-en="All persistent app state uses Atlassian Forge Key-Value Storage (`@forge/kvs`), which is isolated per installation (`cloudId`) by the Atlassian Forge platform." data-ja="永続データはすべて Atlassian Forge Key-Value Storage（`@forge/kvs`）のみを使用し、Atlassian プラットフォーム側でインストール（`cloudId`）ごとに隔離されます。">All persistent app state uses Atlassian Forge Key-Value Storage (`@forge/kvs`), which is isolated per installation (`cloudId`) by the Atlassian Forge platform.</td>
+          </tr>
+          <tr>
+            <td><strong data-en="10. Data Residency" data-ja="10. データレジデンシー">10. Data Residency</strong></td>
+            <td data-en="Does the app support Atlassian Cloud data residency?" data-ja="Atlassian Cloud のデータレジデンシーに対応していますか？">Does the app support Atlassian Cloud data residency?</td>
+            <td data-en="Apps store data only in Atlassian Forge storage and use no external database. Whether data residency applies, and where data is kept, is determined by the Atlassian platform for your site; please check Atlassian's documentation for your plan." data-ja="外部データベースは使わず、Atlassian Forge のストレージのみにデータを保存します。データレジデンシーが適用されるか、どこに保存されるかは、お客様のサイトに対する Atlassian プラットフォームの設定で決まります。ご契約プランについて Atlassian の資料でご確認ください。">Apps store data only in Atlassian Forge storage and use no external database. Whether data residency applies, and where data is kept, is determined by the Atlassian platform for your site; please check Atlassian's documentation for your plan.</td>
+          </tr>
+          <tr>
+            <td><strong data-en="11. Encryption in Transit and at Rest" data-ja="11. 通信および保存データの暗号化">11. Encryption in Transit and at Rest</strong></td>
+            <td data-en="How is data encrypted in transit and at rest?" data-ja="通信経路と保存データはどのように暗号化されますか？">How is data encrypted in transit and at rest?</td>
+            <td data-en="All traffic and Forge KVS storage rely on Atlassian Cloud platform encryption (TLS 1.2+ in transit and Atlassian-managed encryption at rest)." data-ja="すべての通信および Forge KVS ストレージは、Atlassian Cloud プラットフォーム標準の暗号化（通信時 TLS 1.2 以上、保存時暗号化）に準拠します。">All traffic and Forge KVS storage rely on Atlassian Cloud platform encryption (TLS 1.2+ in transit and Atlassian-managed encryption at rest).</td>
+          </tr>
+          <tr>
+            <td><strong data-en="12. External AI and Model Training" data-ja="12. 外部 AI 送信およびモデル学習への利用">12. External AI and Model Training</strong></td>
+            <td data-en="Is customer data sent to external AI/LLM APIs or used to train models?" data-ja="顧客データが外部の AI / LLM API へ送信されたり、モデル学習に使われたりしますか？">Is customer data sent to external AI/LLM APIs or used to train models?</td>
+            <td data-en="No. Hara Apps makes no external AI API calls and does not collect or train models on customer data." data-ja="いいえ。外部の AI API への通信は一切行わず、顧客データを収集したりモデル学習に利用したりすることもありません。">No. Hara Apps makes no external AI API calls and does not collect or train models on customer data.</td>
+          </tr>
+          <tr>
+            <td><strong data-en="13. Automation Quota Impact" data-ja="13. Automation 実行枠への影響">13. Automation Quota Impact</strong></td>
+            <td data-en="Does the app consume Jira or Confluence monthly pooled Automation rule executions?" data-ja="Jira や Confluence の月間 Automation 実行枠を消費しますか？">Does the app consume Jira or Confluence monthly pooled Automation rule executions?</td>
+            <td data-en="No. All calculations, rollups, and audits execute inside Forge resolvers without creating or triggering customer Automation rules." data-ja="いいえ。集計や監査処理はすべて Forge リゾルバー内で完結するため、顧客側の Automation ルールを作成・消費しません。">No. All calculations, rollups, and audits execute inside Forge resolvers without creating or triggering customer Automation rules.</td>
+          </tr>
+          <tr>
+            <td><strong data-en="14. Schema and Page Revision Hygiene" data-ja="14. カスタムフィールド・版履歴への影響">14. Schema and Page Revision Hygiene</strong></td>
+            <td data-en="Does the app add Jira custom fields or create Confluence page edits?" data-ja="Jira に独自カスタムフィールドを追加したり、Confluence のページ版履歴を増やしたりしますか？">Does the app add Jira custom fields or create Confluence page edits?</td>
+            <td data-en="No. Jira apps do not create custom fields, and Confluence apps do not modify page content or generate dummy page revisions." data-ja="いいえ。Jira アプリはカスタムフィールドを追加せず、Confluence アプリもページ本文の自動書き換えやダミーの版履歴作成を行いません。">No. Jira apps do not create custom fields, and Confluence apps do not modify page content or generate dummy page revisions.</td>
+          </tr>
+          <tr>
+            <td><strong data-en="15. Role-Based Governance Controls" data-ja="15. 管理者権限による操作制御">15. Role-Based Governance Controls</strong></td>
+            <td data-en="Can regular read-only users dismiss audit findings or alter shared app settings?" data-ja="一般閲覧ユーザーが監査指摘を「確認済み」にして隠したり、共通設定を変更したりできますか？">Can regular read-only users dismiss audit findings or alter shared app settings?</td>
+            <td data-en="No. Server-side resolvers verify Confluence/Jira Administrator or Space/Project Administrator permissions before allowing shared acknowledgment changes or shared policy updates, and bind finding IDs to their originating space/scope." data-ja="いいえ。サーバー側リゾルバーで Jira / Confluence 管理者または対象スペース・プロジェクト管理者の権限を検証し、対象スコープに一致する操作のみを許可しています。">No. Server-side resolvers verify Confluence/Jira Administrator or Space/Project Administrator permissions before allowing shared acknowledgment changes or shared policy updates, and bind finding IDs to their originating space/scope.</td>
+          </tr>
+          <tr>
+            <td><strong data-en="16. Input Validation and CSV Defense" data-ja="16. 入力検証および CSV 数式インジェクション対策">16. Input Validation and CSV Defense</strong></td>
+            <td data-en="How does the app protect against injection issues in queries and CSV exports?" data-ja="検索クエリや CSV 出力におけるインジェクション対策はどうなっていますか？">How does the app protect against injection issues in queries and CSV exports?</td>
+            <td data-en="Inputs such as space keys, project keys, and filter IDs are validated against strict allowlists, and CSV exports neutralize leading `=`, `+`, `-`, `@`, tab, and carriage return characters with a single quote prefix." data-ja="スペースキー・プロジェクトキー・フィルタ ID 等は厳格な許可文字パターンで検証し、CSV 出力時は先頭が `=`, `+`, `-`, `@`, タブ, 復帰文字のセルにシングルクォートを付与して無害化します。">Inputs such as space keys, project keys, and filter IDs are validated against strict allowlists, and CSV exports neutralize leading `=`, `+`, `-`, `@`, tab, and carriage return characters with a single quote prefix.</td>
+          </tr>
+          <tr>
+            <td><strong data-en="17. Logging Hygiene" data-ja="17. ログ出力時の機密・個人情報保護">17. Logging Hygiene</strong></td>
+            <td data-en="Are customer issue descriptions, Confluence page bodies, or personal identifiers written to logs?" data-ja="課題本文・ページ内容・個人識別子がアプリログに出力されますか？">Are customer issue descriptions, Confluence page bodies, or personal identifiers written to logs?</td>
+            <td data-en="No. Production resolvers do not log customer issue content, page content, or user personal identifiers." data-ja="いいえ。本番リゾルバーでは、顧客の課題本文・ページ本文・個人を特定できる識別子をログ出力しない実装としています。">No. Production resolvers do not log customer issue content, page content, or user personal identifiers.</td>
+          </tr>
+          <tr>
+            <td><strong data-en="18. Dependency Management and Testing" data-ja="18. 依存パッケージ管理とテスト体制">18. Dependency Management and Testing</strong></td>
+            <td data-en="How are third-party dependencies and releases verified?" data-ja="依存ライブラリやリリース前の品質はどのように確認していますか？">How are third-party dependencies and releases verified?</td>
+            <td data-en="Apps use minimal official `@forge/*` packages, TypeScript strict type checking (`tsc --noEmit`), `forge lint`, automated behavioral tests, and dependency vulnerability checks (`npm audit --omit=dev`) prior to deployment." data-ja="公式の `@forge/*` パッケージを中心とした最小依存構成とし、リリース前に TypeScript 型検査（`tsc --noEmit`）、`forge lint`、実動テスト、`npm audit --omit=dev` を実施しています。">Apps use minimal official `@forge/*` packages, TypeScript strict type checking (`tsc --noEmit`), `forge lint`, automated behavioral tests, and dependency vulnerability checks (`npm audit --omit=dev`) prior to deployment.</td>
+          </tr>
+          <tr>
+            <td><strong data-en="19. Vendor Account Security" data-ja="19. 開発者アカウントの保護">19. Vendor Account Security</strong></td>
+            <td data-en="Are developer, repository, and Marketplace vendor accounts protected with MFA?" data-ja="開発者・リポジトリ・Marketplace 管理アカウントは多要素認証（MFA）で保護されていますか？">Are developer, repository, and Marketplace vendor accounts protected with MFA?</td>
+            <td data-en="Yes. Two-step verification (MFA) is enforced on Atlassian Developer/Marketplace, GitHub source control, and support accounts." data-ja="はい。Atlassian 開発者・Marketplace アカウント、GitHub ソース管理、サポート窓口アカウントすべてで 2 段階認証（MFA）を有効化しています。">Yes. Two-step verification (MFA) is enforced on Atlassian Developer/Marketplace, GitHub source control, and support accounts.</td>
+          </tr>
+          <tr>
+            <td><strong data-en="20. Vendor Access to Customer Content" data-ja="20. ベンダー担当者による顧客データ閲覧の可否">20. Vendor Access to Customer Content</strong></td>
+            <td data-en="Can Hara Apps staff view customer Jira issues or Confluence pages?" data-ja="Hara Apps の運営者が顧客の Jira 課題や Confluence ページを閲覧できますか？">Can Hara Apps staff view customer Jira issues or Confluence pages?</td>
+            <td data-en="No. Because the apps execute inside the customer's Atlassian Cloud site with no external telemetry or vendor database, Hara Apps has no access to customer workspace content." data-ja="いいえ。アプリは顧客の Atlassian Cloud サイト内で動作し外部送信を行わないため、Hara Apps 側からは顧客ワークスペースの内容を一切閲覧できません。">No. Because the apps execute inside the customer's Atlassian Cloud site with no external telemetry or vendor database, Hara Apps has no access to customer workspace content.</td>
+          </tr>
+          <tr>
+            <td><strong data-en="21. Subprocessors" data-ja="21. 外部委託先（サブプロセッサ）">21. Subprocessors</strong></td>
+            <td data-en="Which subprocessors process runtime application data?" data-ja="アプリ実行時のデータを処理する外部委託先（サブプロセッサ）はありますか？">Which subprocessors process runtime application data?</td>
+            <td data-en="Runtime execution and app storage rely exclusively on Atlassian Pty Ltd (Atlassian Forge platform). No additional runtime data subprocessors are used." data-ja="実行環境およびデータ保存は Atlassian Pty Ltd（Atlassian Forge プラットフォーム）のみに依存しており、実行時データに関する追加の外部委託先はありません。">Runtime execution and app storage rely exclusively on Atlassian Pty Ltd (Atlassian Forge platform). No additional runtime data subprocessors are used.</td>
+          </tr>
+          <tr>
+            <td><strong data-en="22. Data Portability and Clean Uninstall" data-ja="22. データ持ち出しとクリーンなアンインストール">22. Data Portability and Clean Uninstall</strong></td>
+            <td data-en="How can customers export data and remove the app cleanly?" data-ja="データのエクスポートやアンインストール時の残骸はどうなりますか？">How can customers export data and remove the app cleanly?</td>
+            <td data-en="Apps provide copy-ready UTF-8 CSV exports in-app. Uninstalling removes the app cleanly without leaving broken custom fields or modified wiki pages, and Atlassian purges Forge app storage per platform lifecycle." data-ja="アプリ画面から UTF-8 形式の CSV テキストをコピー取得できます。アンインストール時に独自フィールドや編集残骸を残さず、Forge ストレージも Atlassian プラットフォームの仕様に従い削除されます。">Apps provide copy-ready UTF-8 CSV exports in-app. Uninstalling removes the app cleanly without leaving broken custom fields or modified wiki pages, and Atlassian purges Forge app storage per platform lifecycle.</td>
+          </tr>
+          <tr>
+            <td><strong data-en="23. Vulnerability Remediation Timeframes" data-ja="23. 脆弱性修正の対応期限">23. Vulnerability Remediation Timeframes</strong></td>
+            <td data-en="What vulnerability fix timelines do you follow?" data-ja="脆弱性が報告された場合の修正期限基準は何ですか？">What vulnerability fix timelines do you follow?</td>
+            <td data-en="Hara Apps follows the Atlassian Marketplace Security Bug Fix Policy for Cloud apps: Critical within 7 days, High within 30 days, Medium within 90 days, and Low within 180 days of a confirmed report (targets stated in our published Security Policy)." data-ja="Atlassian Marketplace Cloud アプリ向け Security Bug Fix Policy に準拠します（Critical: 7日以内、High: 30日以内、Medium: 90日以内、Low: 180日以内（脆弱性の確認から。当社のセキュリティポリシーに記載の目標））。">Hara Apps follows the Atlassian Marketplace Security Bug Fix Policy for Cloud apps: Critical within 7 days, High within 30 days, Medium within 90 days, and Low within 180 days of a confirmed report (targets stated in our published Security Policy).</td>
+          </tr>
+          <tr>
+            <td><strong data-en="24. Security Incident Reporting" data-ja="24. セキュリティインシデント報告体制">24. Security Incident Reporting</strong></td>
+            <td data-en="How are security incidents escalated and reported?" data-ja="セキュリティインシデント発生時の報告フローはどうなっていますか？">How are security incidents escalated and reported?</td>
+            <td data-en="In accordance with the Atlassian Marketplace Security Enforcement Policy, confirmed security incidents impacting a Marketplace app are reported to Atlassian via a P1 incident ticket within 24 hours of awareness, with prompt customer notification." data-ja="Atlassian Marketplace Security Enforcement Policy に従い、アプリに影響するセキュリティインシデントを認知した場合は 24 時間以内に Atlassian へ P1 チケットで報告し、影響を受ける顧客へ速やかに通知します。">In accordance with the Atlassian Marketplace Security Enforcement Policy, confirmed security incidents impacting a Marketplace app are reported to Atlassian via a P1 incident ticket within 24 hours of awareness, with prompt customer notification.</td>
+          </tr>
+          <tr>
+            <td><strong data-en="25. Billing, Licensing, and Support Contact" data-ja="25. 課金セキュリティおよびサポート連絡先">25. Billing, Licensing, and Support Contact</strong></td>
+            <td data-en="Does Hara Apps handle payment cards, and how do teams reach support?" data-ja="決済情報は Hara Apps 側で扱いますか？またサポート窓口はどこですか？">Does Hara Apps handle payment cards, and how do teams reach support?</td>
+            <td data-en="No. All quoting, invoicing, taxes, and payment processing are handled directly by Atlassian (Paid via Atlassian). For support or security inquiries, contact `support@haraapps.com` (standard response target: within 2 business days)." data-ja="いいえ。見積・請求・税務・決済はすべて Atlassian 側（Paid via Atlassian）で処理されます。サポートおよびセキュリティに関するお問い合わせは `support@haraapps.com` までご連絡ください（通常 2 営業日以内を目安に回答します）。">No. All quoting, invoicing, taxes, and payment processing are handled directly by Atlassian (Paid via Atlassian). For support or security inquiries, contact `support@haraapps.com` (standard response target: within 2 business days).</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div>
+      <strong>Hara Apps</strong> • <a href="https://sites.google.com/view/haraapps/trust" target="_blank" rel="noopener noreferrer">Trust Page</a> • <span>support@haraapps.com</span>
+    </div>
+  </footer>
+  <script src="./assets/tools-core.js"></script>
+</body>
+</html>
