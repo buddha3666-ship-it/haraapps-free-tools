@@ -21,8 +21,7 @@
 
   function sanitizeCsvCell(val) {
     var s = String(val == null ? '' : val);
-    return /^[\s]*[=+\-@	
-]/.test(s) ? "'" + s : s;
+    return /^[\s]*[=+\-@\t\r]/.test(s) ? "'" + s : s;
   }
 
   var memLang = null;
@@ -344,8 +343,7 @@
         '- Completion: ' + doneCnt + '/' + OFFBOARD_CHECKS.length + ' (' + pct + '%)'
       ].concat(OFFBOARD_CHECKS.map(function (c) {
         return '- [' + (checked[c.id] ? 'x' : ' ') + '] [' + c.sev + '] ' + (lang === 'ja' ? c.ja : c.en);
-      })).join('
-');
+      })).join('\n');
       document.getElementById('offboardMdOut').textContent = md;
 
       listHost.querySelectorAll('[data-cid]').forEach(function (chk) {
@@ -370,8 +368,7 @@
       );
       var csv = '﻿' + rows.map(function (r) {
         return r.map(function (v) { return '"' + String(v).replace(/"/g, '""') + '"'; }).join(',');
-      }).join('
-');
+      }).join('\n');
       downloadBlob('jira-offboarding-audit-' + dt + '.csv', csv, 'text/csv;charset=utf-8;');
     };
     window.__onHaraLangChange = render;
@@ -466,8 +463,7 @@
         'AWS_ACCESS_KEY_ID=' + 'AKIA' + 'IOSFODNN7EXAMPLE',
         'Atlassian token: ' + 'ATATT3xFfGF0' + 'mK9xSampleSyntheticTokenValue9988776655',
         'Test Visa Luhn sample: ' + '4532' + ' 0151 1283 0366'
-      ].join('
-');
+      ].join('\n');
       render();
     };
     window.__onHaraLangChange = render;
