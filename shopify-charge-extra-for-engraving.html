@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to charge extra for engraving on Shopify with a product option</title>
+<meta name="description" content="Charge an engraving fee with a normal Shopify option (Engraving: No / Yes), and ask for the text only when the shopper picks Yes. Steps, and what to watch for.">
+<link rel="canonical" href="https://buddha3666-ship-it.github.io/haraapps-free-tools/shopify-charge-extra-for-engraving.html">
+<link rel="alternate" hreflang="en" href="https://buddha3666-ship-it.github.io/haraapps-free-tools/shopify-charge-extra-for-engraving.html">
+<link rel="alternate" hreflang="ja" href="https://buddha3666-ship-it.github.io/haraapps-free-tools/shopify-naire-tsuika-ryokin.html">
+<meta property="og:title" content="How to charge extra for engraving on Shopify with a product option">
+<meta property="og:description" content="Charge an engraving fee with a normal Shopify option (Engraving: No / Yes), and ask for the text only when the shopper picks Yes. Steps, and what to watch for.">
+<meta property="og:type" content="article">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to charge extra for engraving on Shopify", "inLanguage": "en", "url": "https://buddha3666-ship-it.github.io/haraapps-free-tools/shopify-charge-extra-for-engraving.html", "author": {"@type": "Organization", "name": "Hara Apps"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I do this without an app?", "acceptedAnswer": {"@type": "Answer", "text": "Step 1, yes: the option and the price are standard Shopify. For step 2 you need a way to show a text field for one option only and to require it at checkout. Theme code can show a field, but it cannot stop an order that arrives without text."}}, {"@type": "Question", "name": "Can the fee depend on the number of characters?", "acceptedAnswer": {"@type": "Answer", "text": "Not with this method. An option has a fixed price for each value."}}, {"@type": "Question", "name": "Does it work with “Buy it now”?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The variant price is charged by Shopify, and the checkout rule asks for the text whichever button the shopper used."}}]}</script>
+<style>
+:root{--bg:#faf8f4;--card:#fff;--ink:#1d2433;--mute:#5d6676;--line:#dcd7cc;--accent:#1f2a44;--ok:#1b6b3a;--okbg:#e6f4ea;--bad:#a3261d;--badbg:#fdeceb;--warn:#7a4d00;--warnbg:#fdf3dc}
+@media (prefers-color-scheme:dark){:root{--bg:#14171d;--card:#1c212b;--ink:#eef0f4;--mute:#a4acba;--line:#333a48;--accent:#c9b274;--ok:#7fd49b;--okbg:#18301f;--bad:#ff9c93;--badbg:#3a1b19;--warn:#f1c877;--warnbg:#33290f}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI","Hiragino Sans","Noto Sans JP",sans-serif}
+main{max-width:860px;margin:0 auto;padding:28px 16px 56px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;color:var(--mute)}
+header.top a{color:inherit}h1{font-size:clamp(26px,5vw,36px);line-height:1.2;margin:18px 0 8px}h2{font-size:20px;margin:36px 0 10px}
+p.lead{color:var(--mute);margin:0 0 20px;max-width:62ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+label{font-weight:600;display:block;margin-bottom:6px}
+textarea,input[type=number]{width:100%;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+textarea{min-height:96px;font-size:20px;resize:vertical}textarea:focus,input:focus,button:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 45%,transparent);outline-offset:1px}
+.row{display:grid;grid-template-columns:160px 1fr;gap:14px;align-items:start;margin-top:14px}
+@media (max-width:560px){.row{grid-template-columns:1fr}}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button,.tools button{font:inherit;font-size:14px;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 12px;cursor:pointer}
+.chips button[aria-pressed=true]{border:2px solid var(--accent);padding:4px 11px;font-weight:600}
+.check{display:flex;gap:8px;align-items:center;font-weight:400;margin-top:12px;font-size:15px}
+#verdict{margin-top:16px;border-radius:12px;padding:14px 16px;font-size:22px;font-weight:700;background:var(--bg);color:var(--mute)}
+#verdict.ok{background:var(--okbg);color:var(--ok)}#verdict.bad{background:var(--badbg);color:var(--bad)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}@media (max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{border:1px solid var(--line);border-radius:10px;padding:8px 12px}.stat b{display:block;font-size:24px;font-variant-numeric:tabular-nums}.stat span{font-size:13px;color:var(--mute)}
+ul.flags{list-style:none;margin:0;padding:0}ul.flags li{background:var(--warnbg);color:var(--warn);border-radius:10px;padding:9px 12px;margin-top:8px}ul.flags li.none{background:transparent;color:var(--mute);padding-left:0}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.note{font-size:13px;color:var(--mute);margin:8px 0 0}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}th{font-size:13px;color:var(--mute);font-weight:600}
+.app{border-left:4px solid var(--accent)}.btn{display:inline-block;margin-top:8px;background:var(--accent);color:var(--bg);text-decoration:none;border-radius:10px;padding:10px 16px;font-weight:600}
+details{border-bottom:1px solid var(--line);padding:10px 0}summary{font-weight:600;cursor:pointer}footer{margin-top:40px;font-size:13px;color:var(--mute)}
+
+article li{margin:6px 0;max-width:68ch}article ul{padding-left:20px}</style>
+</head>
+<body>
+<main>
+<header class="top"><span>Hara Apps</span><a href="shopify-naire-tsuika-ryokin.html" hreflang="ja" lang="ja">日本語</a></header>
+<article>
+<h1>How to charge extra for engraving on Shopify</h1>
+<p class="lead">You do not need a pricing app for an engraving fee. Shopify can charge it with a normal product option. The harder part is asking for the text only when the shopper chose the paid option.</p>
+<h2>Step 1: let Shopify charge the fee</h2><ul><li>In Shopify, open the product and add an option, for example Engraving with the values No and Yes.</li><li>Give the Yes variants the higher price, for example the normal price plus your engraving fee.</li><li>Shopify itself charges the price, so taxes, currencies and discounts work as for any variant.</li></ul><h2>Step 2: ask for the text only for Yes</h2><ul><li>A text field that always shows confuses shoppers who picked No, and a required field would block their order.</li><li>With Namesake (Pro plan): open the product in the app, go to “Only when the shopper picks an option”, tick “Show the field only for one option” and pick Engraving: Yes.</li><li>The text box then shows only for Yes, and the checkout asks for the text only there. Shoppers who pick No check out without a text box.</li></ul><h2>Good to know before you start</h2><ul><li>Shopify counts stock separately for No and Yes. If you track stock, set it for both.</li><li>A product that already has 3 options cannot get a fourth.</li><li>In the app, pick the option word from the list. It must be exactly the same as in Shopify.</li></ul>
+<h2>Questions</h2>
+<details><summary>Can I do this without an app?</summary><p>Step 1, yes: the option and the price are standard Shopify. For step 2 you need a way to show a text field for one option only and to require it at checkout. Theme code can show a field, but it cannot stop an order that arrives without text.</p></details><details><summary>Can the fee depend on the number of characters?</summary><p>Not with this method. An option has a fixed price for each value.</p></details><details><summary>Does it work with “Buy it now”?</summary><p>Yes. The variant price is charged by Shopify, and the checkout rule asks for the text whichever button the shopper used.</p></details>
+</article>
+<h2>Set it up with Namesake</h2>
+<section class="card app"><p style="margin:0">Namesake adds the text field, a live preview and a checkout rule that refuses orders with missing text. Showing the field for one option only is part of the Pro plan, which has a free trial.</p><a class="btn" href="https://apps.shopify.com/text-personalizer" rel="noopener">See Namesake on the Shopify App Store</a></section>
+<footer>Made by Hara Apps.</footer>
+</main>
+</body>
+</html>

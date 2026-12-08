@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shopifyで名入れ・刻印の追加料金をいただく方法（商品オプションを使う）</title>
+<meta name="description" content="Shopify標準の商品オプション（刻印：なし / あり）で名入れの追加料金をいただき、「あり」を選んだお客様にだけ文字を入力してもらう方法と注意点。">
+<link rel="canonical" href="https://buddha3666-ship-it.github.io/haraapps-free-tools/shopify-naire-tsuika-ryokin.html">
+<link rel="alternate" hreflang="ja" href="https://buddha3666-ship-it.github.io/haraapps-free-tools/shopify-naire-tsuika-ryokin.html">
+<link rel="alternate" hreflang="en" href="https://buddha3666-ship-it.github.io/haraapps-free-tools/shopify-charge-extra-for-engraving.html">
+<meta property="og:title" content="Shopifyで名入れ・刻印の追加料金をいただく方法（商品オプションを使う）">
+<meta property="og:description" content="Shopify標準の商品オプション（刻印：なし / あり）で名入れの追加料金をいただき、「あり」を選んだお客様にだけ文字を入力してもらう方法と注意点。">
+<meta property="og:type" content="article">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Shopifyで名入れ・刻印の追加料金をいただく方法", "inLanguage": "ja", "url": "https://buddha3666-ship-it.github.io/haraapps-free-tools/shopify-naire-tsuika-ryokin.html", "author": {"@type": "Organization", "name": "Hara Apps"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "アプリなしでもできますか？", "acceptedAnswer": {"@type": "Answer", "text": "手順1はできます。オプションと価格はShopifyの標準機能です。手順2には、1つのオプションのときだけ入力欄を出し、チェックアウトで必須にする仕組みが必要です。テーマのコードで入力欄は出せますが、文字のない注文を止めることはできません。"}}, {"@type": "Question", "name": "文字数に応じて料金を変えられますか？", "acceptedAnswer": {"@type": "Answer", "text": "この方法ではできません。オプションは、値ごとに決まった価格になります。"}}, {"@type": "Question", "name": "「今すぐ購入」でも使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。バリエーションの価格はShopifyが請求し、チェックアウトのルールは、お客様がどのボタンから進んでも文字を求めます。"}}]}</script>
+<style>
+:root{--bg:#faf8f4;--card:#fff;--ink:#1d2433;--mute:#5d6676;--line:#dcd7cc;--accent:#1f2a44;--ok:#1b6b3a;--okbg:#e6f4ea;--bad:#a3261d;--badbg:#fdeceb;--warn:#7a4d00;--warnbg:#fdf3dc}
+@media (prefers-color-scheme:dark){:root{--bg:#14171d;--card:#1c212b;--ink:#eef0f4;--mute:#a4acba;--line:#333a48;--accent:#c9b274;--ok:#7fd49b;--okbg:#18301f;--bad:#ff9c93;--badbg:#3a1b19;--warn:#f1c877;--warnbg:#33290f}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI","Hiragino Sans","Noto Sans JP",sans-serif}
+main{max-width:860px;margin:0 auto;padding:28px 16px 56px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;color:var(--mute)}
+header.top a{color:inherit}h1{font-size:clamp(26px,5vw,36px);line-height:1.2;margin:18px 0 8px}h2{font-size:20px;margin:36px 0 10px}
+p.lead{color:var(--mute);margin:0 0 20px;max-width:62ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+label{font-weight:600;display:block;margin-bottom:6px}
+textarea,input[type=number]{width:100%;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+textarea{min-height:96px;font-size:20px;resize:vertical}textarea:focus,input:focus,button:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 45%,transparent);outline-offset:1px}
+.row{display:grid;grid-template-columns:160px 1fr;gap:14px;align-items:start;margin-top:14px}
+@media (max-width:560px){.row{grid-template-columns:1fr}}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button,.tools button{font:inherit;font-size:14px;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 12px;cursor:pointer}
+.chips button[aria-pressed=true]{border:2px solid var(--accent);padding:4px 11px;font-weight:600}
+.check{display:flex;gap:8px;align-items:center;font-weight:400;margin-top:12px;font-size:15px}
+#verdict{margin-top:16px;border-radius:12px;padding:14px 16px;font-size:22px;font-weight:700;background:var(--bg);color:var(--mute)}
+#verdict.ok{background:var(--okbg);color:var(--ok)}#verdict.bad{background:var(--badbg);color:var(--bad)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}@media (max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{border:1px solid var(--line);border-radius:10px;padding:8px 12px}.stat b{display:block;font-size:24px;font-variant-numeric:tabular-nums}.stat span{font-size:13px;color:var(--mute)}
+ul.flags{list-style:none;margin:0;padding:0}ul.flags li{background:var(--warnbg);color:var(--warn);border-radius:10px;padding:9px 12px;margin-top:8px}ul.flags li.none{background:transparent;color:var(--mute);padding-left:0}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.note{font-size:13px;color:var(--mute);margin:8px 0 0}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}th{font-size:13px;color:var(--mute);font-weight:600}
+.app{border-left:4px solid var(--accent)}.btn{display:inline-block;margin-top:8px;background:var(--accent);color:var(--bg);text-decoration:none;border-radius:10px;padding:10px 16px;font-weight:600}
+details{border-bottom:1px solid var(--line);padding:10px 0}summary{font-weight:600;cursor:pointer}footer{margin-top:40px;font-size:13px;color:var(--mute)}
+
+article li{margin:6px 0;max-width:68ch}article ul{padding-left:20px}</style>
+</head>
+<body>
+<main>
+<header class="top"><span>Hara Apps</span><a href="shopify-charge-extra-for-engraving.html" hreflang="en" lang="en">English</a></header>
+<article>
+<h1>Shopifyで名入れ・刻印の追加料金をいただく方法</h1>
+<p class="lead">名入れの追加料金に、料金用のアプリは要りません。Shopify標準の商品オプションで請求できます。むずかしいのは、有料のオプションを選んだお客様にだけ文字を入力してもらう部分です。</p>
+<h2>手順1：料金はShopifyに請求してもらう</h2><ul><li>Shopifyで商品を開き、オプションを追加します。たとえば「刻印」に「なし」と「あり」。</li><li>「あり」のバリエーションの価格を高くします。たとえば通常価格に名入れ料金を足した金額です。</li><li>料金はShopifyが請求するので、税金、通貨、割引も、ほかのバリエーションと同じように使えます。</li></ul><h2>手順2：「あり」のときだけ文字を聞く</h2><ul><li>入力欄がいつも出ていると、「なし」を選んだお客様が迷います。必須にすると、その注文が止まってしまいます。</li><li>Namesake（Proプラン）では、アプリで商品を開き、「お客様がオプションを選んだときだけ」で「特定のオプションのときだけ入力欄を表示する」にチェックを入れて、「刻印：あり」を選びます。</li><li>入力欄は「あり」のときだけ表示され、チェックアウトでも「あり」のときだけ文字を求めます。「なし」を選んだお客様は、入力欄なしでそのまま購入できます。</li></ul><h2>始める前に知っておくこと</h2><ul><li>在庫はShopifyで「なし」と「あり」別々に数えられます。在庫を管理している場合は、両方に設定してください。</li><li>オプションがすでに3つある商品には、4つ目を追加できません。</li><li>アプリでは、オプションの言葉を一覧から選んでください。Shopifyと完全に同じである必要があります。</li></ul>
+<h2>よくある質問</h2>
+<details><summary>アプリなしでもできますか？</summary><p>手順1はできます。オプションと価格はShopifyの標準機能です。手順2には、1つのオプションのときだけ入力欄を出し、チェックアウトで必須にする仕組みが必要です。テーマのコードで入力欄は出せますが、文字のない注文を止めることはできません。</p></details><details><summary>文字数に応じて料金を変えられますか？</summary><p>この方法ではできません。オプションは、値ごとに決まった価格になります。</p></details><details><summary>「今すぐ購入」でも使えますか？</summary><p>はい。バリエーションの価格はShopifyが請求し、チェックアウトのルールは、お客様がどのボタンから進んでも文字を求めます。</p></details>
+</article>
+<h2>Namesakeで設定する</h2>
+<section class="card app"><p style="margin:0">Namesakeは、文字入力欄、その場で見えるプレビュー、文字のない注文を止めるチェックアウトのルールを追加します。特定のオプションのときだけ入力欄を出す機能はProプランに含まれ、無料でお試しできます。</p><a class="btn" href="https://apps.shopify.com/text-personalizer" rel="noopener">Shopifyアプリストアで Namesake を見る</a></section>
+<footer>制作：Hara Apps</footer>
+</main>
+</body>
+</html>

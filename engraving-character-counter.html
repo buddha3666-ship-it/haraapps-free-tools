@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Engraving Character Counter: will the text fit? | Hara Apps</title>
+<meta name="description" content="Free tool for engravers, embroiderers and gift shops. Paste a customer&#x27;s text, set your limit and see at once if it fits. Flags emoji, double spaces and odd texts. Nothing is uploaded.">
+<link rel="canonical" href="https://buddha3666-ship-it.github.io/haraapps-free-tools/engraving-character-counter.html">
+<link rel="alternate" hreflang="en" href="https://buddha3666-ship-it.github.io/haraapps-free-tools/engraving-character-counter.html">
+<link rel="alternate" hreflang="ja" href="https://buddha3666-ship-it.github.io/haraapps-free-tools/naire-mojisu-counter.html">
+<meta property="og:title" content="Engraving Character Counter: will the text fit? | Hara Apps">
+<meta property="og:description" content="Free tool for engravers, embroiderers and gift shops. Paste a customer&#x27;s text, set your limit and see at once if it fits. Flags emoji, double spaces and odd texts. Nothing is uploaded.">
+<meta property="og:type" content="website">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Engraving character counter", "url": "https://buddha3666-ship-it.github.io/haraapps-free-tools/engraving-character-counter.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Hara Apps"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does a space count as a character for engraving?", "acceptedAnswer": {"@type": "Answer", "text": "Yes for the room it takes: a space between two words needs about as much width as a narrow letter. Most engravers and most order forms count it. Spaces at the start and end are ignored here."}}, {"@type": "Question", "name": "Do emoji count?", "acceptedAnswer": {"@type": "Answer", "text": "They count as one character here, but most engraving and embroidery fonts cannot produce them. The tool flags them so you can ask the customer before you start."}}, {"@type": "Question", "name": "Is my customer's text uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. The page works without a server. You can switch off your internet connection after loading it and it still works."}}]}</script>
+<style>
+:root{--bg:#faf8f4;--card:#fff;--ink:#1d2433;--mute:#5d6676;--line:#dcd7cc;--accent:#1f2a44;--ok:#1b6b3a;--okbg:#e6f4ea;--bad:#a3261d;--badbg:#fdeceb;--warn:#7a4d00;--warnbg:#fdf3dc}
+@media (prefers-color-scheme:dark){:root{--bg:#14171d;--card:#1c212b;--ink:#eef0f4;--mute:#a4acba;--line:#333a48;--accent:#c9b274;--ok:#7fd49b;--okbg:#18301f;--bad:#ff9c93;--badbg:#3a1b19;--warn:#f1c877;--warnbg:#33290f}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI","Hiragino Sans","Noto Sans JP",sans-serif}
+main{max-width:860px;margin:0 auto;padding:28px 16px 56px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;color:var(--mute)}
+header.top a{color:inherit}h1{font-size:clamp(26px,5vw,36px);line-height:1.2;margin:18px 0 8px}h2{font-size:20px;margin:36px 0 10px}
+p.lead{color:var(--mute);margin:0 0 20px;max-width:62ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+label{font-weight:600;display:block;margin-bottom:6px}
+textarea,input[type=number]{width:100%;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+textarea{min-height:96px;font-size:20px;resize:vertical}textarea:focus,input:focus,button:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 45%,transparent);outline-offset:1px}
+.row{display:grid;grid-template-columns:160px 1fr;gap:14px;align-items:start;margin-top:14px}
+@media (max-width:560px){.row{grid-template-columns:1fr}}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button,.tools button{font:inherit;font-size:14px;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 12px;cursor:pointer}
+.chips button[aria-pressed=true]{border:2px solid var(--accent);padding:4px 11px;font-weight:600}
+.check{display:flex;gap:8px;align-items:center;font-weight:400;margin-top:12px;font-size:15px}
+#verdict{margin-top:16px;border-radius:12px;padding:14px 16px;font-size:22px;font-weight:700;background:var(--bg);color:var(--mute)}
+#verdict.ok{background:var(--okbg);color:var(--ok)}#verdict.bad{background:var(--badbg);color:var(--bad)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}@media (max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{border:1px solid var(--line);border-radius:10px;padding:8px 12px}.stat b{display:block;font-size:24px;font-variant-numeric:tabular-nums}.stat span{font-size:13px;color:var(--mute)}
+ul.flags{list-style:none;margin:0;padding:0}ul.flags li{background:var(--warnbg);color:var(--warn);border-radius:10px;padding:9px 12px;margin-top:8px}ul.flags li.none{background:transparent;color:var(--mute);padding-left:0}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.note{font-size:13px;color:var(--mute);margin:8px 0 0}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}th{font-size:13px;color:var(--mute);font-weight:600}
+.app{border-left:4px solid var(--accent)}.btn{display:inline-block;margin-top:8px;background:var(--accent);color:var(--bg);text-decoration:none;border-radius:10px;padding:10px 16px;font-weight:600}
+details{border-bottom:1px solid var(--line);padding:10px 0}summary{font-weight:600;cursor:pointer}footer{margin-top:40px;font-size:13px;color:var(--mute)}
+</style>
+</head>
+<body>
+<main>
+<header class="top"><span>Hara Apps</span><a href="naire-mojisu-counter.html" hreflang="ja" lang="ja">日本語</a></header>
+<h1>Engraving character counter</h1>
+<p class="lead">Paste the text your customer sent. Set how many characters fit on the item. You see at once whether it fits, and what to check before you start the machine.</p>
+<section class="card">
+  <label for="t">Customer&#x27;s text</label>
+  <textarea id="t" placeholder="e.g. Emma &amp; Noah 2026" autocomplete="off" spellcheck="false"></textarea>
+  <div class="row">
+    <div><label for="max">Characters that fit</label><input id="max" type="number" min="1" max="2000" value="20" inputmode="numeric"></div>
+    <div><label id="pl">Quick picks</label><div class="chips" role="group" aria-labelledby="pl"><button type="button" data-n="3" aria-pressed="false">Initials (3)</button><button type="button" data-n="10" aria-pressed="false">Date (10)</button><button type="button" data-n="12" aria-pressed="false">Name (12)</button><button type="button" data-n="20" aria-pressed="false">Short engraving (20)</button><button type="button" data-n="40" aria-pressed="false">One line (40)</button><button type="button" data-n="150" aria-pressed="false">Gift message (150)</button></div>
+      <label class="check"><input id="per" type="checkbox"> Count each line on its own (the limit is per line)</label></div>
+  </div>
+  <div id="verdict" role="status" aria-live="polite"></div>
+  <div class="stats">
+    <div class="stat"><b id="c">0</b><span>Characters</span></div>
+    <div class="stat"><b id="ns">0</b><span>Without spaces</span></div>
+    <div class="stat"><b id="ln">0</b><span>Lines</span></div>
+    <div class="stat"><b id="lg">0</b><span>Longest line</span></div>
+  </div>
+  <h2 style="margin-top:22px">Worth a look before you engrave</h2>
+  <ul class="flags" id="flags" aria-live="polite"></ul>
+  <div class="tools"><button type="button" id="up">MAKE CAPITALS</button><button type="button" id="cp">Copy the cleaned text</button><button type="button" id="cl">Clear</button></div>
+  <p class="note">Cleaned text = spaces at both ends removed, double spaces made single.</p>
+</section>
+<h2>How the count works</h2>
+<ul><li>One character is what a person sees as one: &quot;é&quot; counts as 1, an emoji counts as 1.</li><li>Spaces between words count, because they take room on the item. Spaces at the very start and end do not.</li><li>A line break is not counted as a character. Tick the box above if your limit is per line.</li><li>Everything happens in your browser. The text is not sent or stored anywhere.</li></ul>
+<h2>Rough guide: how many characters fit?</h2>
+<table><thead><tr><th>Item</th><th>Characters</th></tr></thead><tbody><tr><td>Ring inside, pendant, small tag</td><td>10 to 20</td></tr><tr><td>Pen, knife handle, bar necklace</td><td>15 to 25</td></tr><tr><td>Cutting board, wallet, phone case</td><td>20 to 40 per line</td></tr><tr><td>Embroidered name on a towel or cap</td><td>8 to 12</td></tr><tr><td>Gift card or box lid message</td><td>100 to 150</td></tr></tbody></table>
+<p class="note">These are common starting points, not rules. Count on your own item with your own font and size.</p>
+<h2>Questions</h2>
+<details><summary>Does a space count as a character for engraving?</summary><p>Yes for the room it takes: a space between two words needs about as much width as a narrow letter. Most engravers and most order forms count it. Spaces at the start and end are ignored here.</p></details><details><summary>Do emoji count?</summary><p>They count as one character here, but most engraving and embroidery fonts cannot produce them. The tool flags them so you can ask the customer before you start.</p></details><details><summary>Is my customer&#x27;s text uploaded?</summary><p>No. The page works without a server. You can switch off your internet connection after loading it and it still works.</p></details>
+<h2>Selling on Shopify?</h2>
+<section class="card app"><p style="margin:0">Our app Namesake adds the text box to your product page with your limit built in, and stops the order at checkout when the text is missing or too long. There is a free plan.</p><a class="btn" href="https://apps.shopify.com/text-personalizer" rel="noopener">See Namesake on the Shopify App Store</a></section>
+<footer>A free tool by Hara Apps.</footer>
+</main>
+<script>
+(function(){
+var T={"count": "Characters", "fits": "Fits. {n} left.", "exact": "Fits exactly.", "over": "Too long by {n}.", "empty": "Type or paste a text above.", "none": "Nothing unusual found.", "f_emoji": "Contains emoji or symbols ({v}). Most machines and fonts cannot make them.", "f_accent": "Contains letters outside plain A to Z ({v}). Check that your font has them.", "f_double": "Two spaces in a row. Probably a typing slip.", "f_edge": "A space at the start or the end. It is not counted above, but check the original.", "f_caps": "Written in ALL CAPITALS. Ask whether that is wanted, if your style is mixed case.", "f_lower": "No capital letter at all. Names usually start with one.", "f_place": "Looks like a placeholder, not a wish (\"{v}\"). The customer may have meant no text.", "f_fullwidth": "Contains full-width letters or digits ({v}). They are wider than normal ones.", "f_breaks": "Line breaks: {n}. Make sure the item has room for {m} lines.", "copied": "Copied"}, $=function(i){return document.getElementById(i)};
+var seg=typeof Intl!=='undefined'&&Intl.Segmenter?new Intl.Segmenter(undefined,{granularity:'grapheme'}):null;
+function chars(s){return seg?Array.from(seg.segment(s),function(x){return x.segment}):Array.from(s)}
+function fmt(s,o){return s.replace(/\{(\w)\}/g,function(_,k){return o[k]})}
+function uniq(a){return a.filter(function(x,i){return a.indexOf(x)===i}).slice(0,8).join(' ')}
+var PLACE=/^(n\/?a|none|no|nil|null|test|x+|-+|\.+|なし|無し|不要|いらない|なしで|テスト)$/i;
+function run(){
+  var raw=$('t').value.replace(/\r\n?/g,'\n'), per=$('per').checked, max=parseInt($('max').value,10)||0;
+  var rows=raw.split('\n').map(function(r){return r.trim()}), body=rows.join('\n').replace(/^\n+|\n+$/g,'');
+  var lines=body?body.split('\n'):[], lens=lines.map(function(r){return chars(r).length});
+  var total=lens.reduce(function(a,b){return a+b},0), longest=lens.length?Math.max.apply(null,lens):0;
+  var nosp=chars(body.replace(/\s/g,'')).length;
+  $('c').textContent=total;$('ns').textContent=nosp;$('ln').textContent=lines.length;$('lg').textContent=longest;
+  var v=$('verdict'), n=per?longest:total;
+  if(!body){v.className='';v.textContent=T.empty}
+  else if(!max){v.className='';v.textContent=T.count+': '+n}
+  else if(n>max){v.className='bad';v.textContent=fmt(T.over,{n:n-max})}
+  else if(n===max){v.className='ok';v.textContent=T.exact}
+  else{v.className='ok';v.textContent=fmt(T.fits,{n:max-n})}
+  var f=[], cs=chars(body);
+  var emo=cs.filter(function(c){return /\p{Extended_Pictographic}/u.test(c)});
+  if(emo.length)f.push(fmt(T.f_emoji,{v:uniq(emo)}));
+  var acc=cs.filter(function(c){return /[À-ɏḀ-ỿ]/.test(c)});
+  if(acc.length)f.push(fmt(T.f_accent,{v:uniq(acc)}));
+  var fw=cs.filter(function(c){return /[０-９Ａ-Ｚａ-ｚ]/.test(c)});
+  if(fw.length)f.push(fmt(T.f_fullwidth,{v:uniq(fw)}));
+  if(fw.length&&/[0-9A-Za-z]/.test(body)&&T.f_mixed)f.push(T.f_mixed);
+  if(/[ 　]{2,}/.test(body))f.push(T.f_double);
+  if(raw!==''&&/^[ 　\t]|[ 　\t]$/m.test(raw))f.push(T.f_edge);
+  var letters=body.replace(/[^A-Za-z]/g,'');
+  if(letters.length>=3&&letters===letters.toUpperCase())f.push(T.f_caps);
+  else if(letters.length>=3&&letters===letters.toLowerCase()&&!/[^\x00-\x7F]/.test(body))f.push(T.f_lower);
+  var ph=lines.filter(function(r){return PLACE.test(r)});
+  if(ph.length)f.push(fmt(T.f_place,{v:ph[0]}));
+  if(lines.length>1)f.push(fmt(T.f_breaks,{n:lines.length-1,m:lines.length}));
+  var ul=$('flags');ul.innerHTML='';
+  if(!body){return}
+  if(!f.length){var li=document.createElement('li');li.className='none';li.textContent=T.none;ul.appendChild(li)}
+  f.forEach(function(x){var li=document.createElement('li');li.textContent=x;ul.appendChild(li)});
+  Array.prototype.forEach.call(document.querySelectorAll('.chips button'),function(b){b.setAttribute('aria-pressed',String(+b.dataset.n===max))});
+}
+function cleaned(){return $('t').value.replace(/\r\n?/g,'\n').split('\n').map(function(r){return r.trim().replace(/[ 　]{2,}/g,' ')}).join('\n').replace(/^\n+|\n+$/g,'')}
+$('t').addEventListener('input',run);$('max').addEventListener('input',run);$('per').addEventListener('change',run);
+Array.prototype.forEach.call(document.querySelectorAll('.chips button'),function(b){b.addEventListener('click',function(){$('max').value=b.dataset.n;run()})});
+$('up').addEventListener('click',function(){$('t').value=$('t').value.toUpperCase();run()});
+$('cl').addEventListener('click',function(){$('t').value='';run();$('t').focus()});
+$('cp').addEventListener('click',function(){var b=$('cp'),o=b.textContent,t=cleaned();
+  var done=function(){b.textContent=T.copied;setTimeout(function(){b.textContent=o},1400)};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){})}
+  else{var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}});
+run();
+})();
+</script>
+</body>
+</html>

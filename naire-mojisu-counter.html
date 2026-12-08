@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>名入れ・刻印の文字数カウンター：その文字、入りますか？ | Hara Apps</title>
+<meta name="description" content="名入れ・刻印・刺繍のお店のための無料ツール。お客様の文字を貼り付けて、入る文字数を決めるだけで、収まるかどうかがすぐ分かります。絵文字や空白の打ちまちがいも知らせます。文字はどこにも送信されません。">
+<link rel="canonical" href="https://buddha3666-ship-it.github.io/haraapps-free-tools/naire-mojisu-counter.html">
+<link rel="alternate" hreflang="ja" href="https://buddha3666-ship-it.github.io/haraapps-free-tools/naire-mojisu-counter.html">
+<link rel="alternate" hreflang="en" href="https://buddha3666-ship-it.github.io/haraapps-free-tools/engraving-character-counter.html">
+<meta property="og:title" content="名入れ・刻印の文字数カウンター：その文字、入りますか？ | Hara Apps">
+<meta property="og:description" content="名入れ・刻印・刺繍のお店のための無料ツール。お客様の文字を貼り付けて、入る文字数を決めるだけで、収まるかどうかがすぐ分かります。絵文字や空白の打ちまちがいも知らせます。文字はどこにも送信されません。">
+<meta property="og:type" content="website">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "名入れ・刻印の文字数カウンター", "url": "https://buddha3666-ship-it.github.io/haraapps-free-tools/naire-mojisu-counter.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "ja", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Hara Apps"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "空白（スペース）は1文字に数えますか？", "acceptedAnswer": {"@type": "Answer", "text": "文字のあいだの空白は場所を取るので、1文字に数えるお店がほとんどです。このツールも数えます。先頭と末尾の空白は数えません。"}}, {"@type": "Question", "name": "全角と半角で数え方は変わりますか？", "acceptedAnswer": {"@type": "Answer", "text": "このツールはどちらも1文字と数えます。ただし全角の英数字は半角より幅を取るので、入っているときはお知らせします。"}}, {"@type": "Question", "name": "貼り付けた文字はどこかに送られますか？", "acceptedAnswer": {"@type": "Answer", "text": "送られません。このページはサーバーなしで動きます。読み込んだあとにインターネットを切っても使えます。"}}]}</script>
+<style>
+:root{--bg:#faf8f4;--card:#fff;--ink:#1d2433;--mute:#5d6676;--line:#dcd7cc;--accent:#1f2a44;--ok:#1b6b3a;--okbg:#e6f4ea;--bad:#a3261d;--badbg:#fdeceb;--warn:#7a4d00;--warnbg:#fdf3dc}
+@media (prefers-color-scheme:dark){:root{--bg:#14171d;--card:#1c212b;--ink:#eef0f4;--mute:#a4acba;--line:#333a48;--accent:#c9b274;--ok:#7fd49b;--okbg:#18301f;--bad:#ff9c93;--badbg:#3a1b19;--warn:#f1c877;--warnbg:#33290f}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI","Hiragino Sans","Noto Sans JP",sans-serif}
+main{max-width:860px;margin:0 auto;padding:28px 16px 56px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;color:var(--mute)}
+header.top a{color:inherit}h1{font-size:clamp(26px,5vw,36px);line-height:1.2;margin:18px 0 8px}h2{font-size:20px;margin:36px 0 10px}
+p.lead{color:var(--mute);margin:0 0 20px;max-width:62ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+label{font-weight:600;display:block;margin-bottom:6px}
+textarea,input[type=number]{width:100%;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+textarea{min-height:96px;font-size:20px;resize:vertical}textarea:focus,input:focus,button:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 45%,transparent);outline-offset:1px}
+.row{display:grid;grid-template-columns:160px 1fr;gap:14px;align-items:start;margin-top:14px}
+@media (max-width:560px){.row{grid-template-columns:1fr}}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button,.tools button{font:inherit;font-size:14px;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 12px;cursor:pointer}
+.chips button[aria-pressed=true]{border:2px solid var(--accent);padding:4px 11px;font-weight:600}
+.check{display:flex;gap:8px;align-items:center;font-weight:400;margin-top:12px;font-size:15px}
+#verdict{margin-top:16px;border-radius:12px;padding:14px 16px;font-size:22px;font-weight:700;background:var(--bg);color:var(--mute)}
+#verdict.ok{background:var(--okbg);color:var(--ok)}#verdict.bad{background:var(--badbg);color:var(--bad)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}@media (max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{border:1px solid var(--line);border-radius:10px;padding:8px 12px}.stat b{display:block;font-size:24px;font-variant-numeric:tabular-nums}.stat span{font-size:13px;color:var(--mute)}
+ul.flags{list-style:none;margin:0;padding:0}ul.flags li{background:var(--warnbg);color:var(--warn);border-radius:10px;padding:9px 12px;margin-top:8px}ul.flags li.none{background:transparent;color:var(--mute);padding-left:0}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.note{font-size:13px;color:var(--mute);margin:8px 0 0}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}th{font-size:13px;color:var(--mute);font-weight:600}
+.app{border-left:4px solid var(--accent)}.btn{display:inline-block;margin-top:8px;background:var(--accent);color:var(--bg);text-decoration:none;border-radius:10px;padding:10px 16px;font-weight:600}
+details{border-bottom:1px solid var(--line);padding:10px 0}summary{font-weight:600;cursor:pointer}footer{margin-top:40px;font-size:13px;color:var(--mute)}
+</style>
+</head>
+<body>
+<main>
+<header class="top"><span>Hara Apps</span><a href="engraving-character-counter.html" hreflang="en" lang="en">English</a></header>
+<h1>名入れ・刻印の文字数カウンター</h1>
+<p class="lead">お客様から届いた文字を貼り付けて、商品に入る文字数を入れてください。収まるかどうかと、作業の前に確認したほうがよい点がすぐ分かります。</p>
+<section class="card">
+  <label for="t">お客様の文字</label>
+  <textarea id="t" placeholder="例：ゆい 2026.12.24" autocomplete="off" spellcheck="false"></textarea>
+  <div class="row">
+    <div><label for="max">入る文字数</label><input id="max" type="number" min="1" max="2000" value="20" inputmode="numeric"></div>
+    <div><label id="pl">かんたん設定</label><div class="chips" role="group" aria-labelledby="pl"><button type="button" data-n="3" aria-pressed="false">イニシャル (3)</button><button type="button" data-n="10" aria-pressed="false">日付 (10)</button><button type="button" data-n="12" aria-pressed="false">名前 (12)</button><button type="button" data-n="20" aria-pressed="false">短い刻印 (20)</button><button type="button" data-n="40" aria-pressed="false">1行の文章 (40)</button><button type="button" data-n="150" aria-pressed="false">ギフトメッセージ (150)</button></div>
+      <label class="check"><input id="per" type="checkbox"> 1行ごとに数える（上限は1行あたり）</label></div>
+  </div>
+  <div id="verdict" role="status" aria-live="polite"></div>
+  <div class="stats">
+    <div class="stat"><b id="c">0</b><span>文字数</span></div>
+    <div class="stat"><b id="ns">0</b><span>空白を除く</span></div>
+    <div class="stat"><b id="ln">0</b><span>行数</span></div>
+    <div class="stat"><b id="lg">0</b><span>いちばん長い行</span></div>
+  </div>
+  <h2 style="margin-top:22px">作業の前に確認したい点</h2>
+  <ul class="flags" id="flags" aria-live="polite"></ul>
+  <div class="tools"><button type="button" id="up">大文字にする</button><button type="button" id="cp">整えた文字をコピー</button><button type="button" id="cl">消す</button></div>
+  <p class="note">整えた文字＝前後の空白を取り、続いた空白を1つにしたものです。</p>
+</section>
+<h2>数え方</h2>
+<ul><li>見た目の1文字を1と数えます。ひらがな・漢字・英数字・絵文字、どれも1文字です。</li><li>文字のあいだの空白は数えます（商品の上で場所を取るため）。先頭と末尾の空白は数えません。</li><li>改行は文字数に入れません。上限が1行あたりのときは、上のチェックを入れてください。</li><li>すべてお使いのブラウザの中で動きます。文字はどこにも送信・保存されません。</li></ul>
+<h2>目安：何文字入る？</h2>
+<table><thead><tr><th>商品</th><th>文字数</th></tr></thead><tbody><tr><td>指輪の内側、ペンダント、小さなタグ</td><td>10〜20文字（英数字）</td></tr><tr><td>ペン、箸、バーネックレス</td><td>漢字6〜10文字／英数字15〜25文字</td></tr><tr><td>まな板、財布、スマホケース</td><td>1行20〜40文字</td></tr><tr><td>タオルや帽子の刺繍ネーム</td><td>漢字4〜6文字／英字8〜12文字</td></tr><tr><td>メッセージカード、箱のふた</td><td>100〜150文字</td></tr></tbody></table>
+<p class="note">よくある目安です。決まりではありません。実際の商品とフォント、大きさで数えてください。</p>
+<h2>よくある質問</h2>
+<details><summary>空白（スペース）は1文字に数えますか？</summary><p>文字のあいだの空白は場所を取るので、1文字に数えるお店がほとんどです。このツールも数えます。先頭と末尾の空白は数えません。</p></details><details><summary>全角と半角で数え方は変わりますか？</summary><p>このツールはどちらも1文字と数えます。ただし全角の英数字は半角より幅を取るので、入っているときはお知らせします。</p></details><details><summary>貼り付けた文字はどこかに送られますか？</summary><p>送られません。このページはサーバーなしで動きます。読み込んだあとにインターネットを切っても使えます。</p></details>
+<h2>Shopifyでお店をしている方へ</h2>
+<section class="card app"><p style="margin:0">私たちのアプリ「Namesake」は、文字数の上限つきの入力欄を商品ページに追加し、文字の入力もれや文字数オーバーの注文をチェックアウトで止めます。無料プランがあります。</p><a class="btn" href="https://apps.shopify.com/text-personalizer" rel="noopener">ShopifyアプリストアでNamesakeを見る</a></section>
+<footer>Hara Apps が作った無料ツールです。</footer>
+</main>
+<script>
+(function(){
+var T={"count": "文字数", "fits": "収まります。あと{n}文字。", "exact": "ぴったり収まります。", "over": "{n}文字オーバーです。", "empty": "上の欄に文字を入力するか、貼り付けてください。", "none": "気になる点は見つかりませんでした。", "f_emoji": "絵文字や記号が入っています（{v}）。多くの機械やフォントでは作れません。", "f_accent": "アクセント付きなどの特殊な文字が入っています（{v}）。フォントにあるか確認してください。", "f_double": "空白が2つ続いています。打ちまちがいかもしれません。", "f_edge": "先頭か末尾に空白があります。上の文字数には数えていませんが、元の文字を確認してください。", "f_caps": "すべて大文字で書かれています。大文字と小文字を混ぜる書体のときは、希望を確認してください。", "f_lower": "大文字がひとつもありません。名前はふつう大文字で始まります。", "f_place": "希望の文字ではなく、「なし」の意味かもしれません（「{v}」）。", "f_fullwidth": "全角の英数字が入っています（{v}）。半角より幅を取ります。", "f_breaks": "改行が{n}つあります。{m}行分の場所があるか確認してください。", "f_mixed": "全角と半角の英数字が混ざっています。そろえるかどうか確認してください。", "copied": "コピーしました"}, $=function(i){return document.getElementById(i)};
+var seg=typeof Intl!=='undefined'&&Intl.Segmenter?new Intl.Segmenter(undefined,{granularity:'grapheme'}):null;
+function chars(s){return seg?Array.from(seg.segment(s),function(x){return x.segment}):Array.from(s)}
+function fmt(s,o){return s.replace(/\{(\w)\}/g,function(_,k){return o[k]})}
+function uniq(a){return a.filter(function(x,i){return a.indexOf(x)===i}).slice(0,8).join(' ')}
+var PLACE=/^(n\/?a|none|no|nil|null|test|x+|-+|\.+|なし|無し|不要|いらない|なしで|テスト)$/i;
+function run(){
+  var raw=$('t').value.replace(/\r\n?/g,'\n'), per=$('per').checked, max=parseInt($('max').value,10)||0;
+  var rows=raw.split('\n').map(function(r){return r.trim()}), body=rows.join('\n').replace(/^\n+|\n+$/g,'');
+  var lines=body?body.split('\n'):[], lens=lines.map(function(r){return chars(r).length});
+  var total=lens.reduce(function(a,b){return a+b},0), longest=lens.length?Math.max.apply(null,lens):0;
+  var nosp=chars(body.replace(/\s/g,'')).length;
+  $('c').textContent=total;$('ns').textContent=nosp;$('ln').textContent=lines.length;$('lg').textContent=longest;
+  var v=$('verdict'), n=per?longest:total;
+  if(!body){v.className='';v.textContent=T.empty}
+  else if(!max){v.className='';v.textContent=T.count+': '+n}
+  else if(n>max){v.className='bad';v.textContent=fmt(T.over,{n:n-max})}
+  else if(n===max){v.className='ok';v.textContent=T.exact}
+  else{v.className='ok';v.textContent=fmt(T.fits,{n:max-n})}
+  var f=[], cs=chars(body);
+  var emo=cs.filter(function(c){return /\p{Extended_Pictographic}/u.test(c)});
+  if(emo.length)f.push(fmt(T.f_emoji,{v:uniq(emo)}));
+  var acc=cs.filter(function(c){return /[À-ɏḀ-ỿ]/.test(c)});
+  if(acc.length)f.push(fmt(T.f_accent,{v:uniq(acc)}));
+  var fw=cs.filter(function(c){return /[０-９Ａ-Ｚａ-ｚ]/.test(c)});
+  if(fw.length)f.push(fmt(T.f_fullwidth,{v:uniq(fw)}));
+  if(fw.length&&/[0-9A-Za-z]/.test(body)&&T.f_mixed)f.push(T.f_mixed);
+  if(/[ 　]{2,}/.test(body))f.push(T.f_double);
+  if(raw!==''&&/^[ 　\t]|[ 　\t]$/m.test(raw))f.push(T.f_edge);
+  var letters=body.replace(/[^A-Za-z]/g,'');
+  if(letters.length>=3&&letters===letters.toUpperCase())f.push(T.f_caps);
+  else if(letters.length>=3&&letters===letters.toLowerCase()&&!/[^\x00-\x7F]/.test(body))f.push(T.f_lower);
+  var ph=lines.filter(function(r){return PLACE.test(r)});
+  if(ph.length)f.push(fmt(T.f_place,{v:ph[0]}));
+  if(lines.length>1)f.push(fmt(T.f_breaks,{n:lines.length-1,m:lines.length}));
+  var ul=$('flags');ul.innerHTML='';
+  if(!body){return}
+  if(!f.length){var li=document.createElement('li');li.className='none';li.textContent=T.none;ul.appendChild(li)}
+  f.forEach(function(x){var li=document.createElement('li');li.textContent=x;ul.appendChild(li)});
+  Array.prototype.forEach.call(document.querySelectorAll('.chips button'),function(b){b.setAttribute('aria-pressed',String(+b.dataset.n===max))});
+}
+function cleaned(){return $('t').value.replace(/\r\n?/g,'\n').split('\n').map(function(r){return r.trim().replace(/[ 　]{2,}/g,' ')}).join('\n').replace(/^\n+|\n+$/g,'')}
+$('t').addEventListener('input',run);$('max').addEventListener('input',run);$('per').addEventListener('change',run);
+Array.prototype.forEach.call(document.querySelectorAll('.chips button'),function(b){b.addEventListener('click',function(){$('max').value=b.dataset.n;run()})});
+$('up').addEventListener('click',function(){$('t').value=$('t').value.toUpperCase();run()});
+$('cl').addEventListener('click',function(){$('t').value='';run();$('t').focus()});
+$('cp').addEventListener('click',function(){var b=$('cp'),o=b.textContent,t=cleaned();
+  var done=function(){b.textContent=T.copied;setTimeout(function(){b.textContent=o},1400)};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){})}
+  else{var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}});
+run();
+})();
+</script>
+</body>
+</html>
