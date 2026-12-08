@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shopify custom text field: free code generator and order-gap test | Hara Apps</title>
+<meta name="description" content="Free generator for a custom text field (engraving, name, gift message) on a Shopify product page, without an app. Copy the code into a Custom Liquid block, then run the 6-step test that shows where orders can still arrive without the text.">
+<link rel="canonical" href="https://buddha3666-ship-it.github.io/haraapps-free-tools/shopify-custom-text-field-code.html">
+<link rel="alternate" hreflang="en" href="https://buddha3666-ship-it.github.io/haraapps-free-tools/shopify-custom-text-field-code.html">
+<link rel="alternate" hreflang="ja" href="https://buddha3666-ship-it.github.io/haraapps-free-tools/shopify-naire-nyuryokuran-code.html">
+<meta property="og:title" content="Shopify custom text field: free code generator and order-gap test | Hara Apps">
+<meta property="og:description" content="Free generator for a custom text field (engraving, name, gift message) on a Shopify product page, without an app. Copy the code into a Custom Liquid block, then run the 6-step test that shows where orders can still arrive without the text.">
+<meta property="og:type" content="website">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Custom text field for Shopify: code generator", "url": "https://buddha3666-ship-it.github.io/haraapps-free-tools/shopify-custom-text-field-code.html", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Hara Apps"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does “required” not work on my Shopify text field?", "acceptedAnswer": {"@type": "Answer", "text": "In many themes, Dawn among them, the product form is marked “novalidate”, so the browser never runs its own required check. The code from this page checks the field itself before the form is sent."}}, {"@type": "Question", "name": "Where does the shopper’s text end up?", "acceptedAnswer": {"@type": "Answer", "text": "On the order line as an order property: you see it under the product on the order page in your Shopify admin, and in the order confirmation e-mail if your template prints properties."}}, {"@type": "Question", "name": "Does it work on every theme?", "acceptedAnswer": {"@type": "Answer", "text": "It looks for the product’s buy form in the same section, which is how most themes are built. We have not tested every theme. That is what the test list on this page is for."}}, {"@type": "Question", "name": "Is anything sent to you?", "acceptedAnswer": {"@type": "Answer", "text": "No. The page works without a server, and the generated code talks to nobody."}}]}</script>
+<style>
+:root{--bg:#faf8f4;--card:#fff;--ink:#1d2433;--mute:#5d6676;--line:#dcd7cc;--accent:#1f2a44;--ok:#1b6b3a;--okbg:#e6f4ea;--bad:#a3261d;--badbg:#fdeceb;--warn:#7a4d00;--warnbg:#fdf3dc}
+@media (prefers-color-scheme:dark){:root{--bg:#14171d;--card:#1c212b;--ink:#eef0f4;--mute:#a4acba;--line:#333a48;--accent:#c9b274;--ok:#7fd49b;--okbg:#18301f;--bad:#ff9c93;--badbg:#3a1b19;--warn:#f1c877;--warnbg:#33290f}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI","Hiragino Sans","Noto Sans JP",sans-serif}
+main{max-width:860px;margin:0 auto;padding:28px 16px 56px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;color:var(--mute)}
+header.top a{color:inherit}h1{font-size:clamp(26px,5vw,36px);line-height:1.2;margin:18px 0 8px}h2{font-size:20px;margin:36px 0 10px}
+p.lead{color:var(--mute);margin:0 0 20px;max-width:62ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+label{font-weight:600;display:block;margin-bottom:6px}
+textarea,input[type=number]{width:100%;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+textarea{min-height:96px;font-size:20px;resize:vertical}textarea:focus,input:focus,button:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 45%,transparent);outline-offset:1px}
+.row{display:grid;grid-template-columns:160px 1fr;gap:14px;align-items:start;margin-top:14px}
+@media (max-width:560px){.row{grid-template-columns:1fr}}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button,.tools button{font:inherit;font-size:14px;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 12px;cursor:pointer}
+.chips button[aria-pressed=true]{border:2px solid var(--accent);padding:4px 11px;font-weight:600}
+.check{display:flex;gap:8px;align-items:center;font-weight:400;margin-top:12px;font-size:15px}
+#verdict{margin-top:16px;border-radius:12px;padding:14px 16px;font-size:22px;font-weight:700;background:var(--bg);color:var(--mute)}
+#verdict.ok{background:var(--okbg);color:var(--ok)}#verdict.bad{background:var(--badbg);color:var(--bad)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}@media (max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{border:1px solid var(--line);border-radius:10px;padding:8px 12px}.stat b{display:block;font-size:24px;font-variant-numeric:tabular-nums}.stat span{font-size:13px;color:var(--mute)}
+ul.flags{list-style:none;margin:0;padding:0}ul.flags li{background:var(--warnbg);color:var(--warn);border-radius:10px;padding:9px 12px;margin-top:8px}ul.flags li.none{background:transparent;color:var(--mute);padding-left:0}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.note{font-size:13px;color:var(--mute);margin:8px 0 0}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}th{font-size:13px;color:var(--mute);font-weight:600}
+.app{border-left:4px solid var(--accent)}.btn{display:inline-block;margin-top:8px;background:var(--accent);color:var(--bg);text-decoration:none;border-radius:10px;padding:10px 16px;font-weight:600}
+details{border-bottom:1px solid var(--line);padding:10px 0}summary{font-weight:600;cursor:pointer}footer{margin-top:40px;font-size:13px;color:var(--mute)}
+
+pre{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;overflow:auto;font-size:13px;line-height:1.5;max-height:420px;white-space:pre}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media (max-width:560px){.grid{grid-template-columns:1fr}}
+.grid input[type=text],.grid input[type=number],.grid select{width:100%;box-sizing:border-box}
+.grid input[type=text],.grid select{font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:inherit}
+ul.tests{list-style:none;margin:0;padding:0}ul.tests li{padding:8px 0;border-bottom:1px solid var(--line)}
+ul.tests label{display:flex;gap:10px;align-items:flex-start;font-weight:400}
+ol.fix{padding-left:20px}ol.fix li{margin-top:8px}
+</style>
+</head>
+<body>
+<main>
+<header class="top"><span>Hara Apps</span><a href="shopify-naire-nyuryokuran-code.html" hreflang="ja" lang="ja">日本語</a></header>
+<h1>Custom text field for Shopify: code generator</h1>
+<p class="lead">Make a text field for engraving, a name or a gift message without an app. Fill in the form, copy the code into a “Custom Liquid” block on your product page, then run the short test below to see where an order can still arrive without the text.</p>
+<h2>1. Your field</h2>
+<section class="card">
+  <div class="grid">
+    <div><label for="g-label">Label shown to the shopper</label><input id="g-label" type="text" value="Engraving" maxlength="60"></div>
+    <div><label for="g-prop">Name on the order</label><input id="g-prop" type="text" value="Engraving" maxlength="40"></div>
+    <div><label for="g-kind">The shopper types</label><select id="g-kind"><option value="1">One line</option><option value="n">Several lines</option></select></div>
+    <div><label for="g-max">Most characters</label><input id="g-max" type="number" min="1" max="2000" value="20" inputmode="numeric"></div>
+    <div id="g-rowsw" hidden><label for="g-rows">Lines shown</label><input id="g-rows" type="number" min="2" max="8" value="3" inputmode="numeric"></div>
+    <div><label for="g-msg">Message when it is missing</label><input id="g-msg" type="text" value="Please enter your text." maxlength="120"></div>
+    <div><label for="g-help">Small note under the field (optional)</label><input id="g-help" type="text" value="Up to {max} characters." maxlength="120"></div>
+  </div>
+  <label class="check"><input id="g-req" type="checkbox" checked> The text is required</label>
+  <label class="check"><input id="g-cnt" type="checkbox" checked> Show a character counter</label>
+  <label class="check"><input id="g-up" type="checkbox"> Turn the text into CAPITALS</label>
+  <p class="note">This name appears next to the text on the order, the cart and the packing slip. Letters, numbers and spaces.</p>
+</section>
+<h2>2. Your code</h2>
+<pre id="code" tabindex="0" aria-label="2. Your code"></pre>
+<div class="tools"><button type="button" id="g-copy">Copy the code</button></div>
+<h2>3. Where to paste it</h2>
+<ol><li>In your Shopify admin open Online Store &gt; Themes &gt; Customize, and choose the product template at the top.</li><li>In the product information section press “Add block” and choose “Custom Liquid”. Drag it above the buy buttons.</li><li>Paste the code, save, and open a product page in a new tab (the script does not run inside the editor preview).</li><li>Add the product to the cart with a text. The text must show under the product in the cart. If it does not, your theme’s cart does not print order properties; the text is still on the order.</li></ol>
+<h2>What this code does</h2>
+<ul><li>It finds the product’s buy form on the page and attaches the field to it, so the text travels with the order line.</li><li>It stops “Add to cart” and the “Buy it now” button on that page while a required text is missing, and shows your message at the field.</li><li>It stops typing at your limit and can count the characters.</li></ul>
+<h2>What it cannot do</h2>
+<ul><li>It works only on the page where you pasted it. A product that is added from somewhere else (quick add on a collection page, a featured product on the home page, a recommendations widget, a direct checkout link) goes into the cart without the text.</li><li>It is a check in the shopper’s browser. Nothing checks the order at checkout. If a theme update changes the buttons, or the script does not load, orders arrive without the text and nobody is told.</li><li>Every product that uses this template gets the field. For some products only, make a second product template and assign it to them.</li><li>No preview on the product photo, no list of texts to work through, no warning for texts like “none” or “N/A”.</li></ul>
+<h2>4. Test your store: can an order arrive without the text?</h2>
+<section class="card">
+  <p style="margin-top:0">Try each way on your own store with the field left empty. Tick every way where the product went into the cart or to checkout without a text.</p>
+  <ul class="tests"><li><label><input type="checkbox" data-test="page"> <span>Product page: “Add to cart” with the field empty</span></label></li><li><label><input type="checkbox" data-test="buy"> <span>Product page: “Buy it now” (or Shop Pay, PayPal, Apple Pay button) with the field empty</span></label></li><li><label><input type="checkbox" data-test="quick"> <span>Collection page or search results: “Quick add” / “Choose options” button</span></label></li><li><label><input type="checkbox" data-test="home"> <span>Home page: a featured product section with its own buy button</span></label></li><li><label><input type="checkbox" data-test="rec"> <span>“You may also like” or a cart drawer offer with an add button</span></label></li><li><label><input type="checkbox" data-test="link"> <span>A direct checkout link: your-store.com/cart/VARIANT_ID:1 (links like this are used in e-mails, ads and social posts)</span></label></li></ul>
+  <div id="verdict-wrap"><div id="res" role="status" aria-live="polite" style="margin-top:14px;border-radius:10px;padding:10px 12px"></div></div>
+  <div id="fixw" hidden><h3>How to close each gap</h3><ol class="fix" id="fixes"></ol></div>
+</section>
+<h2>The gap that code cannot close</h2>
+<section class="card app"><p style="margin:0">A product page script cannot check an order that never passed through the product page. Our app Namesake adds the same kind of field as an app block and puts one checkout rule into Shopify: an order for a product marked “text required” is refused at checkout when the text is missing or too long, whichever button the shopper used. The Free plan covers one product. Shopify’s checkout rules do not run for POS, subscriptions and bundles.</p><p class="note">The listing has a “View demo store” button: you can try the field there without installing anything.</p><a class="btn" href="https://apps.shopify.com/text-personalizer" rel="noopener">See Namesake on the Shopify App Store</a></section>
+<h2>Questions</h2>
+<details><summary>Why does “required” not work on my Shopify text field?</summary><p>In many themes, Dawn among them, the product form is marked “novalidate”, so the browser never runs its own required check. The code from this page checks the field itself before the form is sent.</p></details><details><summary>Where does the shopper’s text end up?</summary><p>On the order line as an order property: you see it under the product on the order page in your Shopify admin, and in the order confirmation e-mail if your template prints properties.</p></details><details><summary>Does it work on every theme?</summary><p>It looks for the product’s buy form in the same section, which is how most themes are built. We have not tested every theme. That is what the test list on this page is for.</p></details><details><summary>Is anything sent to you?</summary><p>No. The page works without a server, and the generated code talks to nobody.</p></details>
+<style>
+nav.more{margin-top:36px;border-top:1px solid var(--line);padding-top:8px}nav.more ul{list-style:none;padding:0;margin:0}
+nav.more li{margin:8px 0}nav.more a{font-weight:600}nav.more span{display:block;font-size:13px;color:var(--mute)}
+</style><nav class="more" aria-label="More for Shopify shops"><h2>More for Shopify shops</h2><ul><li><a href="engraving-character-counter.html">Engraving character counter</a><span>Paste a customer&#x27;s text and see at once whether it fits.</span></li><li><a href="shopify-charge-extra-for-engraving.html">How to charge extra for engraving on Shopify</a><span>A paid choice on the product, and a text field that shows only for it.</span></li><li><a href="shopify-replace-custom-text-field-code.html">From a hand-made text field to an app block</a><span>Switch without two fields on the page and without changing the name on your orders.</span></li><li><a href="namesake-setup-dawn-horizon.html">Namesake on Dawn and Horizon: setup in three steps</a><span>The whole setup, with the things that most often go wrong.</span></li><li><a href="namesake-what-it-changes.html">What Namesake changes in your store, and how to switch it off</a><span>What the app adds, what it never touches, three ways out.</span></li><li><a href="shopify-engraving-tools.html">All tools and guides</a></li></ul></nav>
+<footer>A free tool by Hara Apps.</footer>
+</main>
+<script>
+(function(){
+var T={"labelV": "Engraving", "reqMsgV": "Please enter your text.", "copied": "Copied", "res0": "Tick the ways that let an empty order through.", "resOk": "None ticked: on the ways you tested, an order without text was stopped. Test again after every theme update.", "resN": "{n} of 6 ways let an order through without the text.", "fixes": {"page": "Product page: the script is not running there. Check that the Custom Liquid block sits inside the product information section, and look for an error in the browser console.", "buy": "“Buy it now”: either switch the button off (theme editor > product template > Buy buttons block > “Show dynamic checkout buttons”), or use a rule that checks at checkout.", "quick": "Quick add: switch it off for the collection and search grids in the theme editor, or use a rule that checks at checkout.", "home": "Featured product: remove the buy button from that section (link to the product page instead), or use a rule that checks at checkout.", "rec": "Recommendations and cart drawer offers: leave products that need a text out of them, or use a rule that checks at checkout.", "link": "Direct checkout links: there is nothing a product page script can do. Only a rule that checks at checkout covers them."}}, $=function(i){return document.getElementById(i)};
+function esc(s){return String(s).replace(/[{}]/g,'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function js(s){return JSON.stringify(String(s).replace(/[{}]/g,'')).replace(/</g,'\\u003c')}
+function propName(s){s=String(s).replace(/[\[\]{}%"'<>&\\]/g,'').replace(/^[_\s]+/,'').trim();return s||'Text'}
+function S(){
+  var max=Math.max(1,Math.min(2000,parseInt($('g-max').value,10)||20));
+  var many=$('g-kind').value==='n', rows=Math.max(2,Math.min(8,parseInt($('g-rows').value,10)||3));
+  var req=$('g-req').checked, cnt=$('g-cnt').checked, up=$('g-up').checked;
+  var label=esc($('g-label').value||T.labelV), prop=esc(propName($('g-prop').value||$('g-label').value));
+  var help=esc(($('g-help').value||'').replace('{max}',max));
+  var common='id="ct-{{ section.id }}" name="properties['+prop+']" maxlength="'+max+'" data-ct-input'+(req?' aria-required="true"':'')+' autocomplete="off"';
+  var field=many?'<textarea '+common+' rows="'+rows+'"></textarea>':'<input type="text" '+common+'>';
+  var L=[];
+  L.push('<div class="ct-field" data-ct>');
+  L.push('  <label for="ct-{{ section.id }}">'+label+'</label>');
+  L.push('  '+field);
+  if(help)L.push('  <p class="ct-note">'+help+'</p>');
+  if(cnt)L.push('  <p class="ct-note" data-ct-count aria-hidden="true"></p>');
+  L.push('  <p class="ct-error" data-ct-error role="alert" hidden></p>');
+  L.push('  <style>');
+  L.push('    .ct-field{margin:0 0 1.5rem}.ct-field label{display:block;margin-bottom:.4rem}');
+  L.push('    .ct-field input,.ct-field textarea{width:100%;box-sizing:border-box;padding:.8rem 1rem;font:inherit;border:1px solid currentColor;border-radius:4px;background:transparent;color:inherit'+(up?';text-transform:uppercase':'')+'}');
+  L.push('    .ct-note{margin:.3rem 0 0;font-size:.85em;opacity:.75}.ct-error{margin:.4rem 0 0;color:#b3261e;font-weight:600}');
+  L.push('  </style>');
+  L.push('  <script>');
+  L.push('  (function () {');
+  L.push('    var box = document.currentScript.parentNode;');
+  L.push('    var el = box.querySelector("[data-ct-input]");');
+  L.push('    var err = box.querySelector("[data-ct-error]");');
+  L.push('    var count = box.querySelector("[data-ct-count]");');
+  L.push('    var section = box.closest(".shopify-section") || document;');
+  L.push('    var required = '+(req?'true':'false')+', max = '+max+', message = '+js($('g-msg').value||T.reqMsgV)+';');
+  L.push('    // The buy form of this product: same section, not the installments form.');
+  L.push('    var form = null;');
+  L.push('    function attach() {');
+  L.push('      var forms = [].filter.call(section.querySelectorAll(\'form[action*="/cart/add"]\'), function (f) {');
+  L.push('        return !/installment/.test(f.getAttribute("id") || "");');
+  L.push('      });');
+  L.push('      form = forms[0] || null;');
+  L.push('      if (!form) return;');
+  L.push('      if (!form.getAttribute("id")) form.setAttribute("id", "ct-form-" + Date.now());');
+  L.push('      el.setAttribute("form", form.getAttribute("id"));');
+  L.push('    }');
+  L.push('    // The buy form can come later in the page than this block, so wait until the page is read.');
+  L.push('    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", attach); else attach();');
+  L.push('    function show() {');
+  if(up)L.push('      if (el.value !== el.value.toUpperCase()) { var p = el.selectionStart; el.value = el.value.toUpperCase(); el.setSelectionRange(p, p); }');
+  L.push('      if (count) count.textContent = el.value.length + " / " + max;');
+  L.push('      if (el.value.trim()) { err.hidden = true; el.removeAttribute("aria-invalid"); }');
+  L.push('    }');
+  L.push('    function ok() {');
+  L.push('      if (!required || el.value.trim()) return true;');
+  L.push('      err.textContent = message; err.hidden = false;');
+  L.push('      el.setAttribute("aria-invalid", "true"); el.focus();');
+  L.push('      return false;');
+  L.push('    }');
+  L.push('    function stop(e) { e.preventDefault(); e.stopImmediatePropagation(); }');
+  L.push('    el.addEventListener("input", show); show();');
+  L.push('    // "Add to cart": the form is sent.');
+  L.push('    window.addEventListener("submit", function (e) { if (form && e.target === form && !ok()) stop(e); }, true);');
+  L.push('    // "Buy it now" and wallet buttons, and themes that add to the cart on click.');
+  L.push('    window.addEventListener("click", function (e) {');
+  L.push('      var t = e.target.closest && e.target.closest("shopify-accelerated-checkout, .shopify-payment-button, button[type=submit], [name=add]");');
+  L.push('      if (!form || !t || !section.contains(t)) return;');
+  L.push('      var fast = t.matches("shopify-accelerated-checkout, .shopify-payment-button");');
+  L.push('      if ((fast || t.form === form) && !ok()) stop(e);');
+  L.push('    }, true);');
+  L.push('  })();');
+  L.push('  <\/script>');
+  L.push('</div>');
+  return L.join('\n');
+}
+function draw(){ $('g-rowsw').hidden=$('g-kind').value!=='n'; $('code').textContent=S(); }
+['g-label','g-prop','g-kind','g-rows','g-max','g-req','g-msg','g-help','g-cnt','g-up'].forEach(function(i){$(i).addEventListener('input',draw);$(i).addEventListener('change',draw)});
+$('g-copy').addEventListener('click',function(){var b=$('g-copy'),o=b.textContent,t=S();
+  var done=function(){b.textContent=T.copied;setTimeout(function(){b.textContent=o},1400)};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){})}
+  else{var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}});
+function test(){
+  var on=[].filter.call(document.querySelectorAll('[data-test]'),function(c){return c.checked}).map(function(c){return c.dataset.test});
+  var touched=document.body.dataset.tested==='1', r=$('res'), fx=$('fixes');
+  fx.innerHTML='';
+  if(!on.length){r.className='';r.textContent=touched?T.resOk:T.res0;if(touched)r.className='ok';$('fixw').hidden=true;return}
+  r.className='bad';r.textContent=T.resN.replace('{n}',on.length);
+  on.forEach(function(k){var li=document.createElement('li');li.textContent=T.fixes[k];fx.appendChild(li)});
+  $('fixw').hidden=false;
+}
+[].forEach.call(document.querySelectorAll('[data-test]'),function(c){c.addEventListener('change',function(){document.body.dataset.tested='1';test()})});
+draw();test();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add a custom text field to Shopify&#x27;s Dawn or Horizon theme with Namesake: the three steps</title>
+<meta name="description" content="Step by step: set up Namesake&#x27;s text field for one product, add the block to your Dawn or Horizon product page, and run the built-in test. With the things that most often go wrong.">
+<link rel="canonical" href="https://buddha3666-ship-it.github.io/haraapps-free-tools/namesake-setup-dawn-horizon.html">
+<link rel="alternate" hreflang="en" href="https://buddha3666-ship-it.github.io/haraapps-free-tools/namesake-setup-dawn-horizon.html">
+<link rel="alternate" hreflang="ja" href="https://buddha3666-ship-it.github.io/haraapps-free-tools/namesake-settei-guide.html">
+<meta property="og:title" content="Add a custom text field to Shopify&#x27;s Dawn or Horizon theme with Namesake: the three steps">
+<meta property="og:description" content="Step by step: set up Namesake&#x27;s text field for one product, add the block to your Dawn or Horizon product page, and run the built-in test. With the things that most often go wrong.">
+<meta property="og:type" content="article">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Namesake on Dawn and Horizon: setup in three steps", "inLanguage": "en", "url": "https://buddha3666-ship-it.github.io/haraapps-free-tools/namesake-setup-dawn-horizon.html", "author": {"@type": "Organization", "name": "Hara Apps"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many products can I set up on the Free plan?", "acceptedAnswer": {"@type": "Answer", "text": "One product at a time, with up to 3 text boxes. The checkout rule and the work list are part of the Free plan."}}, {"@type": "Question", "name": "Where do I see the shopper's text?", "acceptedAnswer": {"@type": "Answer", "text": "On the order line in your Shopify admin, and in the app's work list, where you tick each text off when it is done."}}, {"@type": "Question", "name": "How do I take it out again?", "acceptedAnswer": {"@type": "Answer", "text": "Switch the product off in the app, or uninstall the app. Shopify then removes the field and the checkout rule by itself."}}]}</script>
+<style>
+:root{--bg:#faf8f4;--card:#fff;--ink:#1d2433;--mute:#5d6676;--line:#dcd7cc;--accent:#1f2a44;--ok:#1b6b3a;--okbg:#e6f4ea;--bad:#a3261d;--badbg:#fdeceb;--warn:#7a4d00;--warnbg:#fdf3dc}
+@media (prefers-color-scheme:dark){:root{--bg:#14171d;--card:#1c212b;--ink:#eef0f4;--mute:#a4acba;--line:#333a48;--accent:#c9b274;--ok:#7fd49b;--okbg:#18301f;--bad:#ff9c93;--badbg:#3a1b19;--warn:#f1c877;--warnbg:#33290f}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI","Hiragino Sans","Noto Sans JP",sans-serif}
+main{max-width:860px;margin:0 auto;padding:28px 16px 56px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;color:var(--mute)}
+header.top a{color:inherit}h1{font-size:clamp(26px,5vw,36px);line-height:1.2;margin:18px 0 8px}h2{font-size:20px;margin:36px 0 10px}
+p.lead{color:var(--mute);margin:0 0 20px;max-width:62ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+label{font-weight:600;display:block;margin-bottom:6px}
+textarea,input[type=number]{width:100%;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+textarea{min-height:96px;font-size:20px;resize:vertical}textarea:focus,input:focus,button:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 45%,transparent);outline-offset:1px}
+.row{display:grid;grid-template-columns:160px 1fr;gap:14px;align-items:start;margin-top:14px}
+@media (max-width:560px){.row{grid-template-columns:1fr}}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button,.tools button{font:inherit;font-size:14px;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 12px;cursor:pointer}
+.chips button[aria-pressed=true]{border:2px solid var(--accent);padding:4px 11px;font-weight:600}
+.check{display:flex;gap:8px;align-items:center;font-weight:400;margin-top:12px;font-size:15px}
+#verdict{margin-top:16px;border-radius:12px;padding:14px 16px;font-size:22px;font-weight:700;background:var(--bg);color:var(--mute)}
+#verdict.ok{background:var(--okbg);color:var(--ok)}#verdict.bad{background:var(--badbg);color:var(--bad)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}@media (max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{border:1px solid var(--line);border-radius:10px;padding:8px 12px}.stat b{display:block;font-size:24px;font-variant-numeric:tabular-nums}.stat span{font-size:13px;color:var(--mute)}
+ul.flags{list-style:none;margin:0;padding:0}ul.flags li{background:var(--warnbg);color:var(--warn);border-radius:10px;padding:9px 12px;margin-top:8px}ul.flags li.none{background:transparent;color:var(--mute);padding-left:0}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.note{font-size:13px;color:var(--mute);margin:8px 0 0}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}th{font-size:13px;color:var(--mute);font-weight:600}
+.app{border-left:4px solid var(--accent)}.btn{display:inline-block;margin-top:8px;background:var(--accent);color:var(--bg);text-decoration:none;border-radius:10px;padding:10px 16px;font-weight:600}
+details{border-bottom:1px solid var(--line);padding:10px 0}summary{font-weight:600;cursor:pointer}footer{margin-top:40px;font-size:13px;color:var(--mute)}
+
+article li{margin:6px 0;max-width:68ch}article ul{padding-left:20px}</style>
+</head>
+<body>
+<main>
+<header class="top"><span>Hara Apps</span><a href="namesake-settei-guide.html" hreflang="ja" lang="ja">日本語</a></header>
+<article>
+<h1>Namesake on Dawn and Horizon: setup in three steps</h1>
+<p class="lead">This is the whole setup, in the order the app&#x27;s own guide asks for it. We ran it on Shopify&#x27;s Dawn and Horizon themes. Other themes whose editor has “Add block” and “Apps” work the same way.</p>
+<h2>Before you start</h2><ul><li>Use a computer or a tablet. The theme editor is hard to use on a phone.</li><li>Your theme editor needs “Add block” with an “Apps” tab on the product page. Dawn and Horizon have it. If yours does not, the app&#x27;s guide has a page for that case.</li><li>You change no theme code, and the app writes nothing into your theme files.</li></ul><h2>Step 1: set up the field for one product</h2><ul><li>In the app, press “Choose a product” and pick the product.</li><li>Give the field a name (for example Engraving), set the most characters that fit on the item, and say whether the text is required.</li><li>Save, and switch the product on.</li></ul><h2>Step 2: add the block to your product page</h2><ul><li>Press “Open the theme editor”. The editor opens with the block “Personalisation field” already added to the product page.</li><li>In the left list, drag “Personalisation field” above “Buy buttons”. Left below them, shoppers may not see it.</li><li>Press Save at the top right and go back to the app.</li></ul><h2>Step 3: try it on your store</h2><ul><li>Open the product page on your live store once. The preview inside the theme editor does not count.</li><li>Press “Test on my store” in the app. A small check panel puts a test text into a cart, checks it, and removes it again.</li><li>Until a product&#x27;s page has shown the field once, the app never blocks checkout for that product. After that first visit, an order without a required text is refused at checkout.</li></ul><h2>When something does not show</h2><ul><li>The field is missing on a product: the block was added to the product template that the editor had open. Products that use another template need the block there too.</li><li>The step “Try it on your store” does not tick: if your store has a password page, open the product page in the same browser where you entered the password.</li><li>The typed text is not on the big product photo: that is how it works. The preview is drawn inside the field (a small copy of the photo with the text on it).</li><li>After an uninstall and a new install, add the block again. Shopify removes app blocks with the app.</li></ul>
+<h2>Questions</h2>
+<details><summary>How many products can I set up on the Free plan?</summary><p>One product at a time, with up to 3 text boxes. The checkout rule and the work list are part of the Free plan.</p></details><details><summary>Where do I see the shopper&#x27;s text?</summary><p>On the order line in your Shopify admin, and in the app&#x27;s work list, where you tick each text off when it is done.</p></details><details><summary>How do I take it out again?</summary><p>Switch the product off in the app, or uninstall the app. Shopify then removes the field and the checkout rule by itself.</p></details>
+</article>
+<h2>Try the field before you install</h2>
+<section class="card app"><p style="margin:0">The listing on the Shopify App Store has a “View demo store” button. It opens a product page with the field, so you can type a text and see what your shoppers would see.</p><a class="btn" href="https://apps.shopify.com/text-personalizer" rel="noopener">See Namesake on the Shopify App Store</a></section>
+<style>
+nav.more{margin-top:36px;border-top:1px solid var(--line);padding-top:8px}nav.more ul{list-style:none;padding:0;margin:0}
+nav.more li{margin:8px 0}nav.more a{font-weight:600}nav.more span{display:block;font-size:13px;color:var(--mute)}
+</style><nav class="more" aria-label="More for Shopify shops"><h2>More for Shopify shops</h2><ul><li><a href="shopify-custom-text-field-code.html">Custom text field: code generator and order-gap test</a><span>Make a text field without an app, then test where orders still arrive without the text.</span></li><li><a href="engraving-character-counter.html">Engraving character counter</a><span>Paste a customer&#x27;s text and see at once whether it fits.</span></li><li><a href="shopify-charge-extra-for-engraving.html">How to charge extra for engraving on Shopify</a><span>A paid choice on the product, and a text field that shows only for it.</span></li><li><a href="shopify-replace-custom-text-field-code.html">From a hand-made text field to an app block</a><span>Switch without two fields on the page and without changing the name on your orders.</span></li><li><a href="namesake-what-it-changes.html">What Namesake changes in your store, and how to switch it off</a><span>What the app adds, what it never touches, three ways out.</span></li><li><a href="shopify-engraving-tools.html">All tools and guides</a></li></ul></nav>
+<footer>Made by Hara Apps.</footer>
+</main>
+</body>
+</html>

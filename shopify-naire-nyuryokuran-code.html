@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shopifyの名入れ入力欄を自分で作る：コード作成ツールと抜けの診断 | Hara Apps</title>
+<meta name="description" content="アプリなしで、Shopifyの商品ページに名入れ・刻印・ギフトメッセージの入力欄を作る無料ツール。できたコードを「カスタムLiquid」に貼るだけ。文字のない注文がどこから入るかを確かめる6つのテスト付き。">
+<link rel="canonical" href="https://buddha3666-ship-it.github.io/haraapps-free-tools/shopify-naire-nyuryokuran-code.html">
+<link rel="alternate" hreflang="ja" href="https://buddha3666-ship-it.github.io/haraapps-free-tools/shopify-naire-nyuryokuran-code.html">
+<link rel="alternate" hreflang="en" href="https://buddha3666-ship-it.github.io/haraapps-free-tools/shopify-custom-text-field-code.html">
+<meta property="og:title" content="Shopifyの名入れ入力欄を自分で作る：コード作成ツールと抜けの診断 | Hara Apps">
+<meta property="og:description" content="アプリなしで、Shopifyの商品ページに名入れ・刻印・ギフトメッセージの入力欄を作る無料ツール。できたコードを「カスタムLiquid」に貼るだけ。文字のない注文がどこから入るかを確かめる6つのテスト付き。">
+<meta property="og:type" content="website">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Shopifyの名入れ入力欄：コード作成ツール", "url": "https://buddha3666-ship-it.github.io/haraapps-free-tools/shopify-naire-nyuryokuran-code.html", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "inLanguage": "ja", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Hara Apps"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Shopifyの入力欄に「required」を付けたのに、必須になりません。なぜですか？", "acceptedAnswer": {"@type": "Answer", "text": "Dawnをはじめ多くのテーマでは、商品フォームに「novalidate」が付いていて、ブラウザ自身の必須チェックが動きません。このページのコードは、フォームを送る前に自分で欄を確認します。"}}, {"@type": "Question", "name": "お客様が入れた文字は、どこに届きますか？", "acceptedAnswer": {"@type": "Answer", "text": "注文の商品行に「追加情報」として付きます。Shopify管理画面の注文ページで、商品名の下に表示されます。注文確認メールには、テンプレートが追加情報を表示する作りなら出ます。"}}, {"@type": "Question", "name": "どのテーマでも動きますか？", "acceptedAnswer": {"@type": "Answer", "text": "同じセクションの中にある購入フォームを探す作りで、多くのテーマはこの形です。すべてのテーマを試したわけではありません。このページのテストは、そのためにあります。"}}, {"@type": "Question", "name": "入力した内容は送信されますか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。このページはサーバーなしで動き、できたコードもどこにも通信しません。"}}]}</script>
+<style>
+:root{--bg:#faf8f4;--card:#fff;--ink:#1d2433;--mute:#5d6676;--line:#dcd7cc;--accent:#1f2a44;--ok:#1b6b3a;--okbg:#e6f4ea;--bad:#a3261d;--badbg:#fdeceb;--warn:#7a4d00;--warnbg:#fdf3dc}
+@media (prefers-color-scheme:dark){:root{--bg:#14171d;--card:#1c212b;--ink:#eef0f4;--mute:#a4acba;--line:#333a48;--accent:#c9b274;--ok:#7fd49b;--okbg:#18301f;--bad:#ff9c93;--badbg:#3a1b19;--warn:#f1c877;--warnbg:#33290f}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI","Hiragino Sans","Noto Sans JP",sans-serif}
+main{max-width:860px;margin:0 auto;padding:28px 16px 56px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;color:var(--mute)}
+header.top a{color:inherit}h1{font-size:clamp(26px,5vw,36px);line-height:1.2;margin:18px 0 8px}h2{font-size:20px;margin:36px 0 10px}
+p.lead{color:var(--mute);margin:0 0 20px;max-width:62ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+label{font-weight:600;display:block;margin-bottom:6px}
+textarea,input[type=number]{width:100%;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+textarea{min-height:96px;font-size:20px;resize:vertical}textarea:focus,input:focus,button:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 45%,transparent);outline-offset:1px}
+.row{display:grid;grid-template-columns:160px 1fr;gap:14px;align-items:start;margin-top:14px}
+@media (max-width:560px){.row{grid-template-columns:1fr}}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button,.tools button{font:inherit;font-size:14px;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 12px;cursor:pointer}
+.chips button[aria-pressed=true]{border:2px solid var(--accent);padding:4px 11px;font-weight:600}
+.check{display:flex;gap:8px;align-items:center;font-weight:400;margin-top:12px;font-size:15px}
+#verdict{margin-top:16px;border-radius:12px;padding:14px 16px;font-size:22px;font-weight:700;background:var(--bg);color:var(--mute)}
+#verdict.ok{background:var(--okbg);color:var(--ok)}#verdict.bad{background:var(--badbg);color:var(--bad)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}@media (max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{border:1px solid var(--line);border-radius:10px;padding:8px 12px}.stat b{display:block;font-size:24px;font-variant-numeric:tabular-nums}.stat span{font-size:13px;color:var(--mute)}
+ul.flags{list-style:none;margin:0;padding:0}ul.flags li{background:var(--warnbg);color:var(--warn);border-radius:10px;padding:9px 12px;margin-top:8px}ul.flags li.none{background:transparent;color:var(--mute);padding-left:0}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.note{font-size:13px;color:var(--mute);margin:8px 0 0}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}th{font-size:13px;color:var(--mute);font-weight:600}
+.app{border-left:4px solid var(--accent)}.btn{display:inline-block;margin-top:8px;background:var(--accent);color:var(--bg);text-decoration:none;border-radius:10px;padding:10px 16px;font-weight:600}
+details{border-bottom:1px solid var(--line);padding:10px 0}summary{font-weight:600;cursor:pointer}footer{margin-top:40px;font-size:13px;color:var(--mute)}
+
+pre{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;overflow:auto;font-size:13px;line-height:1.5;max-height:420px;white-space:pre}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media (max-width:560px){.grid{grid-template-columns:1fr}}
+.grid input[type=text],.grid input[type=number],.grid select{width:100%;box-sizing:border-box}
+.grid input[type=text],.grid select{font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:inherit}
+ul.tests{list-style:none;margin:0;padding:0}ul.tests li{padding:8px 0;border-bottom:1px solid var(--line)}
+ul.tests label{display:flex;gap:10px;align-items:flex-start;font-weight:400}
+ol.fix{padding-left:20px}ol.fix li{margin-top:8px}
+</style>
+</head>
+<body>
+<main>
+<header class="top"><span>Hara Apps</span><a href="shopify-custom-text-field-code.html" hreflang="en" lang="en">English</a></header>
+<h1>Shopifyの名入れ入力欄：コード作成ツール</h1>
+<p class="lead">名入れ・刻印・ギフトメッセージの入力欄を、アプリなしで作れます。下の項目を埋めて、できたコードを商品ページの「カスタムLiquid」ブロックに貼ってください。そのあと下のテストで、文字のない注文がまだ入ってしまう道がないかを確かめられます。</p>
+<h2>1. 入力欄の内容</h2>
+<section class="card">
+  <div class="grid">
+    <div><label for="g-label">お客様に見せる見出し</label><input id="g-label" type="text" value="名入れ" maxlength="60"></div>
+    <div><label for="g-prop">注文に付く名前</label><input id="g-prop" type="text" value="名入れ" maxlength="40"></div>
+    <div><label for="g-kind">お客様が入力するのは</label><select id="g-kind"><option value="1">1行</option><option value="n">複数行</option></select></div>
+    <div><label for="g-max">文字数の上限</label><input id="g-max" type="number" min="1" max="2000" value="20" inputmode="numeric"></div>
+    <div id="g-rowsw" hidden><label for="g-rows">表示する行数</label><input id="g-rows" type="number" min="2" max="8" value="3" inputmode="numeric"></div>
+    <div><label for="g-msg">空のときのメッセージ</label><input id="g-msg" type="text" value="文字を入力してください。" maxlength="120"></div>
+    <div><label for="g-help">欄の下の小さな注意書き（なくても可）</label><input id="g-help" type="text" value="{max}文字まで。" maxlength="120"></div>
+  </div>
+  <label class="check"><input id="g-req" type="checkbox" checked> 入力を必須にする</label>
+  <label class="check"><input id="g-cnt" type="checkbox" checked> 文字数を表示する</label>
+  <label class="check"><input id="g-up" type="checkbox"> 英字を大文字にそろえる</label>
+  <p class="note">注文・カート・納品書で、文字の横に出る名前です。</p>
+</section>
+<h2>2. できたコード</h2>
+<pre id="code" tabindex="0" aria-label="2. できたコード"></pre>
+<div class="tools"><button type="button" id="g-copy">コードをコピー</button></div>
+<h2>3. 貼る場所</h2>
+<ol><li>Shopify管理画面で「オンラインストア」＞「テーマ」＞「カスタマイズ」を開き、上のメニューで商品のテンプレートを選びます。</li><li>商品情報のセクションで「ブロックを追加」を押し、「カスタムLiquid」を選びます。購入ボタンの上に移動します。</li><li>コードを貼って保存し、商品ページを別のタブで開きます（編集画面のプレビューの中ではスクリプトは動きません）。</li><li>文字を入れてカートに追加します。カートの商品名の下に文字が出れば成功です。出ない場合は、テーマのカートが注文の追加情報を表示しない作りです。その場合も、注文には文字が付きます。</li></ol>
+<h2>このコードがすること</h2>
+<ul><li>ページの中の購入フォームを探して入力欄をつなぎます。入力された文字は、注文の商品行に付いて届きます。</li><li>必須の文字が空のあいだは、そのページの「カートに追加」と「今すぐ購入」を止めて、欄のところにメッセージを出します。</li><li>上限の文字数で入力を止めます。文字数の表示もできます。</li></ul>
+<h2>このコードにできないこと</h2>
+<ul><li>貼ったページでしか働きません。ほかの場所（コレクションページの「クイック追加」、トップページのおすすめ商品、関連商品の表示、チェックアウトへの直接リンク）から入った商品は、文字なしでカートに入ります。</li><li>お客様のブラウザの中だけの確認です。チェックアウトでは何も確認されません。テーマの更新でボタンの作りが変わったり、スクリプトが読み込まれなかったりすると、文字のない注文がそのまま届き、だれにも知らされません。</li><li>このテンプレートを使うすべての商品に欄が出ます。一部の商品だけにしたいときは、商品テンプレートをもう1つ作って、その商品に割り当ててください。</li><li>商品写真の上のプレビュー、作業用の文字の一覧、「なし」「N/A」のような文字への注意はありません。</li></ul>
+<h2>4. お店でテスト：文字のない注文は入りますか？</h2>
+<section class="card">
+  <p style="margin-top:0">ご自分のお店で、欄を空にしたまま、下のそれぞれを試してください。文字なしでカートやチェックアウトに進めてしまったものに、チェックを入れます。</p>
+  <ul class="tests"><li><label><input type="checkbox" data-test="page"> <span>商品ページ：欄が空のまま「カートに追加」</span></label></li><li><label><input type="checkbox" data-test="buy"> <span>商品ページ：欄が空のまま「今すぐ購入」（Shop Pay、PayPal、Apple Payなどのボタン）</span></label></li><li><label><input type="checkbox" data-test="quick"> <span>コレクションページや検索結果：「クイック追加」「オプションを選択」ボタン</span></label></li><li><label><input type="checkbox" data-test="home"> <span>トップページ：購入ボタンの付いた「おすすめ商品」セクション</span></label></li><li><label><input type="checkbox" data-test="rec"> <span>「こちらもおすすめ」やカートの追加提案にある追加ボタン</span></label></li><li><label><input type="checkbox" data-test="link"> <span>チェックアウトへの直接リンク：お店のURL/cart/バリエーションID:1（メール、広告、SNSの投稿で使われる形のリンク）</span></label></li></ul>
+  <div id="verdict-wrap"><div id="res" role="status" aria-live="polite" style="margin-top:14px;border-radius:10px;padding:10px 12px"></div></div>
+  <div id="fixw" hidden><h3>それぞれのふさぎ方</h3><ol class="fix" id="fixes"></ol></div>
+</section>
+<h2>コードではふさげない穴</h2>
+<section class="card app"><p style="margin:0">商品ページのスクリプトは、商品ページを通らなかった注文を確認できません。私たちのアプリNamesakeは、同じような入力欄をアプリブロックとして追加し、Shopifyにチェックアウトのルールを1つ入れます。「文字が必須」にした商品の注文は、文字が空か長すぎるとき、どのボタンから進んでもチェックアウトで止まります。無料プランは1商品まで使えます。ShopifyのチェックアウトのルールはPOS、定期購入、バンドルでは動きません。</p><p class="note">掲載ページの「デモストアを表示する」から、入れる前に入力欄を試せます。</p><a class="btn" href="https://apps.shopify.com/text-personalizer" rel="noopener">ShopifyアプリストアでNamesakeを見る</a></section>
+<h2>よくある質問</h2>
+<details><summary>Shopifyの入力欄に「required」を付けたのに、必須になりません。なぜですか？</summary><p>Dawnをはじめ多くのテーマでは、商品フォームに「novalidate」が付いていて、ブラウザ自身の必須チェックが動きません。このページのコードは、フォームを送る前に自分で欄を確認します。</p></details><details><summary>お客様が入れた文字は、どこに届きますか？</summary><p>注文の商品行に「追加情報」として付きます。Shopify管理画面の注文ページで、商品名の下に表示されます。注文確認メールには、テンプレートが追加情報を表示する作りなら出ます。</p></details><details><summary>どのテーマでも動きますか？</summary><p>同じセクションの中にある購入フォームを探す作りで、多くのテーマはこの形です。すべてのテーマを試したわけではありません。このページのテストは、そのためにあります。</p></details><details><summary>入力した内容は送信されますか？</summary><p>いいえ。このページはサーバーなしで動き、できたコードもどこにも通信しません。</p></details>
+<style>
+nav.more{margin-top:36px;border-top:1px solid var(--line);padding-top:8px}nav.more ul{list-style:none;padding:0;margin:0}
+nav.more li{margin:8px 0}nav.more a{font-weight:600}nav.more span{display:block;font-size:13px;color:var(--mute)}
+</style><nav class="more" aria-label="Shopifyのお店向けのページ"><h2>Shopifyのお店向けのページ</h2><ul><li><a href="naire-mojisu-counter.html">名入れ・刻印の文字数カウンター</a><span>お客様の文字を貼り付けて、収まるかどうかをすぐ確認できます。</span></li><li><a href="shopify-naire-tsuika-ryokin.html">Shopifyで名入れの追加料金を取る方法</a><span>有料の選択肢を商品に作り、選んだ人にだけ入力欄を出します。</span></li><li><a href="shopify-jisaku-code-norikae.html">自作コードの入力欄から、アプリのブロックへ</a><span>入力欄を2つ出さず、注文に付く名前も変えずに乗り換える手順。</span></li><li><a href="namesake-settei-guide.html">Dawn・HorizonでのNamesakeの設定：3ステップ</a><span>設定のすべてと、つまずきやすい点。</span></li><li><a href="namesake-anzen.html">Namesakeがストアに加えるものと、オフにする方法</a><span>追加するもの、触らないもの、元に戻す3つの方法。</span></li><li><a href="shopify-naire-tools.html">ツールとガイドの一覧</a></li></ul></nav>
+<footer>Hara Apps の無料ツールです。</footer>
+</main>
+<script>
+(function(){
+var T={"labelV": "名入れ", "reqMsgV": "文字を入力してください。", "copied": "コピーしました", "res0": "文字なしで通ってしまったものにチェックを入れてください。", "resOk": "チェックなし：試した範囲では、文字のない注文は止まっています。テーマを更新したら、もう一度試してください。", "resN": "6つのうち{n}つで、文字のない注文が通ります。", "fixes": {"page": "商品ページ：スクリプトが動いていません。カスタムLiquidブロックが商品情報のセクションの中にあるか、ブラウザのコンソールにエラーが出ていないかを確認してください。", "buy": "「今すぐ購入」：ボタンを消す（テーマ編集＞商品テンプレート＞購入ボタンのブロック＞「動的チェックアウトボタンを表示する」をオフ）か、チェックアウトで確認するルールを使います。", "quick": "クイック追加：テーマ編集で、コレクションと検索結果のクイック追加をオフにするか、チェックアウトで確認するルールを使います。", "home": "おすすめ商品：そのセクションから購入ボタンを外す（商品ページへのリンクにする）か、チェックアウトで確認するルールを使います。", "rec": "関連商品やカートの追加提案：文字が必要な商品をそこに出さないようにするか、チェックアウトで確認するルールを使います。", "link": "直接リンク：商品ページのスクリプトでは防げません。チェックアウトで確認するルールだけが防げます。"}}, $=function(i){return document.getElementById(i)};
+function esc(s){return String(s).replace(/[{}]/g,'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function js(s){return JSON.stringify(String(s).replace(/[{}]/g,'')).replace(/</g,'\\u003c')}
+function propName(s){s=String(s).replace(/[\[\]{}%"'<>&\\]/g,'').replace(/^[_\s]+/,'').trim();return s||'Text'}
+function S(){
+  var max=Math.max(1,Math.min(2000,parseInt($('g-max').value,10)||20));
+  var many=$('g-kind').value==='n', rows=Math.max(2,Math.min(8,parseInt($('g-rows').value,10)||3));
+  var req=$('g-req').checked, cnt=$('g-cnt').checked, up=$('g-up').checked;
+  var label=esc($('g-label').value||T.labelV), prop=esc(propName($('g-prop').value||$('g-label').value));
+  var help=esc(($('g-help').value||'').replace('{max}',max));
+  var common='id="ct-{{ section.id }}" name="properties['+prop+']" maxlength="'+max+'" data-ct-input'+(req?' aria-required="true"':'')+' autocomplete="off"';
+  var field=many?'<textarea '+common+' rows="'+rows+'"></textarea>':'<input type="text" '+common+'>';
+  var L=[];
+  L.push('<div class="ct-field" data-ct>');
+  L.push('  <label for="ct-{{ section.id }}">'+label+'</label>');
+  L.push('  '+field);
+  if(help)L.push('  <p class="ct-note">'+help+'</p>');
+  if(cnt)L.push('  <p class="ct-note" data-ct-count aria-hidden="true"></p>');
+  L.push('  <p class="ct-error" data-ct-error role="alert" hidden></p>');
+  L.push('  <style>');
+  L.push('    .ct-field{margin:0 0 1.5rem}.ct-field label{display:block;margin-bottom:.4rem}');
+  L.push('    .ct-field input,.ct-field textarea{width:100%;box-sizing:border-box;padding:.8rem 1rem;font:inherit;border:1px solid currentColor;border-radius:4px;background:transparent;color:inherit'+(up?';text-transform:uppercase':'')+'}');
+  L.push('    .ct-note{margin:.3rem 0 0;font-size:.85em;opacity:.75}.ct-error{margin:.4rem 0 0;color:#b3261e;font-weight:600}');
+  L.push('  </style>');
+  L.push('  <script>');
+  L.push('  (function () {');
+  L.push('    var box = document.currentScript.parentNode;');
+  L.push('    var el = box.querySelector("[data-ct-input]");');
+  L.push('    var err = box.querySelector("[data-ct-error]");');
+  L.push('    var count = box.querySelector("[data-ct-count]");');
+  L.push('    var section = box.closest(".shopify-section") || document;');
+  L.push('    var required = '+(req?'true':'false')+', max = '+max+', message = '+js($('g-msg').value||T.reqMsgV)+';');
+  L.push('    // The buy form of this product: same section, not the installments form.');
+  L.push('    var form = null;');
+  L.push('    function attach() {');
+  L.push('      var forms = [].filter.call(section.querySelectorAll(\'form[action*="/cart/add"]\'), function (f) {');
+  L.push('        return !/installment/.test(f.getAttribute("id") || "");');
+  L.push('      });');
+  L.push('      form = forms[0] || null;');
+  L.push('      if (!form) return;');
+  L.push('      if (!form.getAttribute("id")) form.setAttribute("id", "ct-form-" + Date.now());');
+  L.push('      el.setAttribute("form", form.getAttribute("id"));');
+  L.push('    }');
+  L.push('    // The buy form can come later in the page than this block, so wait until the page is read.');
+  L.push('    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", attach); else attach();');
+  L.push('    function show() {');
+  if(up)L.push('      if (el.value !== el.value.toUpperCase()) { var p = el.selectionStart; el.value = el.value.toUpperCase(); el.setSelectionRange(p, p); }');
+  L.push('      if (count) count.textContent = el.value.length + " / " + max;');
+  L.push('      if (el.value.trim()) { err.hidden = true; el.removeAttribute("aria-invalid"); }');
+  L.push('    }');
+  L.push('    function ok() {');
+  L.push('      if (!required || el.value.trim()) return true;');
+  L.push('      err.textContent = message; err.hidden = false;');
+  L.push('      el.setAttribute("aria-invalid", "true"); el.focus();');
+  L.push('      return false;');
+  L.push('    }');
+  L.push('    function stop(e) { e.preventDefault(); e.stopImmediatePropagation(); }');
+  L.push('    el.addEventListener("input", show); show();');
+  L.push('    // "Add to cart": the form is sent.');
+  L.push('    window.addEventListener("submit", function (e) { if (form && e.target === form && !ok()) stop(e); }, true);');
+  L.push('    // "Buy it now" and wallet buttons, and themes that add to the cart on click.');
+  L.push('    window.addEventListener("click", function (e) {');
+  L.push('      var t = e.target.closest && e.target.closest("shopify-accelerated-checkout, .shopify-payment-button, button[type=submit], [name=add]");');
+  L.push('      if (!form || !t || !section.contains(t)) return;');
+  L.push('      var fast = t.matches("shopify-accelerated-checkout, .shopify-payment-button");');
+  L.push('      if ((fast || t.form === form) && !ok()) stop(e);');
+  L.push('    }, true);');
+  L.push('  })();');
+  L.push('  <\/script>');
+  L.push('</div>');
+  return L.join('\n');
+}
+function draw(){ $('g-rowsw').hidden=$('g-kind').value!=='n'; $('code').textContent=S(); }
+['g-label','g-prop','g-kind','g-rows','g-max','g-req','g-msg','g-help','g-cnt','g-up'].forEach(function(i){$(i).addEventListener('input',draw);$(i).addEventListener('change',draw)});
+$('g-copy').addEventListener('click',function(){var b=$('g-copy'),o=b.textContent,t=S();
+  var done=function(){b.textContent=T.copied;setTimeout(function(){b.textContent=o},1400)};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){})}
+  else{var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}});
+function test(){
+  var on=[].filter.call(document.querySelectorAll('[data-test]'),function(c){return c.checked}).map(function(c){return c.dataset.test});
+  var touched=document.body.dataset.tested==='1', r=$('res'), fx=$('fixes');
+  fx.innerHTML='';
+  if(!on.length){r.className='';r.textContent=touched?T.resOk:T.res0;if(touched)r.className='ok';$('fixw').hidden=true;return}
+  r.className='bad';r.textContent=T.resN.replace('{n}',on.length);
+  on.forEach(function(k){var li=document.createElement('li');li.textContent=T.fixes[k];fx.appendChild(li)});
+  $('fixw').hidden=false;
+}
+[].forEach.call(document.querySelectorAll('[data-test]'),function(c){c.addEventListener('change',function(){document.body.dataset.tested='1';test()})});
+draw();test();
+})();
+</script>
+</body>
+</html>

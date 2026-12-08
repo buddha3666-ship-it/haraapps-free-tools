@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>自作コードの名入れ入力欄から、アプリのブロックへ乗り換える手順（Shopify）</title>
+<meta name="description" content="テーマに貼ったコード（注文の追加情報）で名入れの入力欄を作っているお店向け。入力欄を2つ出さず、注文に付く名前も変えずに、アプリのブロックへ移る手順です。">
+<link rel="canonical" href="https://buddha3666-ship-it.github.io/haraapps-free-tools/shopify-jisaku-code-norikae.html">
+<link rel="alternate" hreflang="ja" href="https://buddha3666-ship-it.github.io/haraapps-free-tools/shopify-jisaku-code-norikae.html">
+<link rel="alternate" hreflang="en" href="https://buddha3666-ship-it.github.io/haraapps-free-tools/shopify-replace-custom-text-field-code.html">
+<meta property="og:title" content="自作コードの名入れ入力欄から、アプリのブロックへ乗り換える手順（Shopify）">
+<meta property="og:description" content="テーマに貼ったコード（注文の追加情報）で名入れの入力欄を作っているお店向け。入力欄を2つ出さず、注文に付く名前も変えずに、アプリのブロックへ移る手順です。">
+<meta property="og:type" content="article">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "自作コードの入力欄から、アプリのブロックへ", "inLanguage": "ja", "url": "https://buddha3666-ship-it.github.io/haraapps-free-tools/shopify-jisaku-code-norikae.html", "author": {"@type": "Organization", "name": "Hara Apps"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "前の注文は変わりますか？", "acceptedAnswer": {"@type": "Answer", "text": "変わりません。注文の文字は、Shopifyのその注文の中に保存されています。切り替えてもアンインストールしても、そこには触れません。"}}, {"@type": "Question", "name": "コードがもう手元にありません。名前はどうやって調べますか？", "acceptedAnswer": {"@type": "Answer", "text": "Shopify管理画面で前の注文を開いてください。商品名の下の、文字の前にある言葉が名前です（例：「名入れ：ゆい」）。"}}, {"@type": "Question", "name": "まず自分で入力欄を作ってみたいです。", "acceptedAnswer": {"@type": "Answer", "text": "無料のコード作成ツールで、カスタムLiquidブロック用のコードを作れます。そのコードでは確認できないことも一覧にしています。"}}]}</script>
+<style>
+:root{--bg:#faf8f4;--card:#fff;--ink:#1d2433;--mute:#5d6676;--line:#dcd7cc;--accent:#1f2a44;--ok:#1b6b3a;--okbg:#e6f4ea;--bad:#a3261d;--badbg:#fdeceb;--warn:#7a4d00;--warnbg:#fdf3dc}
+@media (prefers-color-scheme:dark){:root{--bg:#14171d;--card:#1c212b;--ink:#eef0f4;--mute:#a4acba;--line:#333a48;--accent:#c9b274;--ok:#7fd49b;--okbg:#18301f;--bad:#ff9c93;--badbg:#3a1b19;--warn:#f1c877;--warnbg:#33290f}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI","Hiragino Sans","Noto Sans JP",sans-serif}
+main{max-width:860px;margin:0 auto;padding:28px 16px 56px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;color:var(--mute)}
+header.top a{color:inherit}h1{font-size:clamp(26px,5vw,36px);line-height:1.2;margin:18px 0 8px}h2{font-size:20px;margin:36px 0 10px}
+p.lead{color:var(--mute);margin:0 0 20px;max-width:62ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+label{font-weight:600;display:block;margin-bottom:6px}
+textarea,input[type=number]{width:100%;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+textarea{min-height:96px;font-size:20px;resize:vertical}textarea:focus,input:focus,button:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 45%,transparent);outline-offset:1px}
+.row{display:grid;grid-template-columns:160px 1fr;gap:14px;align-items:start;margin-top:14px}
+@media (max-width:560px){.row{grid-template-columns:1fr}}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button,.tools button{font:inherit;font-size:14px;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 12px;cursor:pointer}
+.chips button[aria-pressed=true]{border:2px solid var(--accent);padding:4px 11px;font-weight:600}
+.check{display:flex;gap:8px;align-items:center;font-weight:400;margin-top:12px;font-size:15px}
+#verdict{margin-top:16px;border-radius:12px;padding:14px 16px;font-size:22px;font-weight:700;background:var(--bg);color:var(--mute)}
+#verdict.ok{background:var(--okbg);color:var(--ok)}#verdict.bad{background:var(--badbg);color:var(--bad)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}@media (max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{border:1px solid var(--line);border-radius:10px;padding:8px 12px}.stat b{display:block;font-size:24px;font-variant-numeric:tabular-nums}.stat span{font-size:13px;color:var(--mute)}
+ul.flags{list-style:none;margin:0;padding:0}ul.flags li{background:var(--warnbg);color:var(--warn);border-radius:10px;padding:9px 12px;margin-top:8px}ul.flags li.none{background:transparent;color:var(--mute);padding-left:0}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.note{font-size:13px;color:var(--mute);margin:8px 0 0}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}th{font-size:13px;color:var(--mute);font-weight:600}
+.app{border-left:4px solid var(--accent)}.btn{display:inline-block;margin-top:8px;background:var(--accent);color:var(--bg);text-decoration:none;border-radius:10px;padding:10px 16px;font-weight:600}
+details{border-bottom:1px solid var(--line);padding:10px 0}summary{font-weight:600;cursor:pointer}footer{margin-top:40px;font-size:13px;color:var(--mute)}
+
+article li{margin:6px 0;max-width:68ch}article ul{padding-left:20px}</style>
+</head>
+<body>
+<main>
+<header class="top"><span>Hara Apps</span><a href="shopify-replace-custom-text-field-code.html" hreflang="en" lang="en">English</a></header>
+<article>
+<h1>自作コードの入力欄から、アプリのブロックへ</h1>
+<p class="lead">テーマにコードを貼って入力欄を作るお店は多くあります。文字のない注文が届くまでは、それで足ります。入力欄を2つ出さず、注文に付く名前も変えずに、Namesakeの入力欄へ移る手順をまとめました。</p>
+<h2>自作コードで確認できること、できないこと</h2><ul><li>テーマの入力欄は、コードを貼ったページの上で、お客様のブラウザの中で確認されます。</li><li>そのページを通らなかった注文（クイック追加、おすすめ商品、チェックアウトへの直接リンク）は、どこでも確認されません。</li><li>チェックアウトのルールは、商品がどこからカートに入っても、Shopifyの中でチェックアウトのときに動きます。テーマのコードでは足せないのは、この部分です。</li></ul><h2>注文に付く名前を同じにする</h2><ul><li>いまのコードの中の名前を確かめます。角かっこの中の言葉です。properties[名入れ] なら、名前は「名入れ」です。</li><li>Namesakeの入力欄に、それとまったく同じ名前を付けます。アプリは、入力欄の名前を注文の商品行に付く名前として使います。</li><li>こうすると、前の注文も新しい注文も同じ見え方になり、その名前を表示している納品書やメールのテンプレートもそのまま使えます。</li></ul><h2>入力欄を2つ出さずに切り替える</h2><ul><li>アプリでその商品の入力欄を設定し、アプリからテーマエディターを開いて「パーソナライズ入力欄」のブロックを追加します。</li><li>エディターで「保存」を押す前に、自作の「カスタムLiquid」ブロック（または商品テンプレートの中のコード）を削除するか非表示にします。同じ名前の入力欄が2つあると、お客様が迷ううえ、どちらの文字が注文に届くかが分からなくなります。</li><li>保存して、公開中のお店で商品ページを開き、テスト注文をします。文字を入れた注文を1回、空のままの注文を1回試してください。</li></ul><h2>名入れの商品がいくつもある場合</h2><ul><li>無料プランは1商品までです。ほかの商品は、アプリの入力欄を使う商品とは別の商品テンプレートにしておけば、自作コードのまま使えます。</li><li>アプリのブロックは、アプリで入力欄を設定していない商品では何も表示しません。共通のテンプレートに置いても問題ありません。</li></ul><h2>元に戻すとき</h2><ul><li>アプリでその商品をオフにするか、アンインストールして、カスタムLiquidのブロックを戻します。過去の注文の文字は、その注文に残ります。</li></ul>
+<h2>よくある質問</h2>
+<details><summary>前の注文は変わりますか？</summary><p>変わりません。注文の文字は、Shopifyのその注文の中に保存されています。切り替えてもアンインストールしても、そこには触れません。</p></details><details><summary>コードがもう手元にありません。名前はどうやって調べますか？</summary><p>Shopify管理画面で前の注文を開いてください。商品名の下の、文字の前にある言葉が名前です（例：「名入れ：ゆい」）。</p></details><details><summary>まず自分で入力欄を作ってみたいです。</summary><p>無料のコード作成ツールで、カスタムLiquidブロック用のコードを作れます。そのコードでは確認できないことも一覧にしています。</p></details>
+</article>
+<h2>乗り換える前に入力欄を見る</h2>
+<section class="card app"><p style="margin:0">掲載ページの「デモストアを表示する」から、入力欄の付いた商品ページを開けます。無料プランは1商品まで使え、チェックアウトのルールも含まれます。</p><a class="btn" href="https://apps.shopify.com/text-personalizer" rel="noopener">ShopifyアプリストアでNamesakeを見る</a></section>
+<style>
+nav.more{margin-top:36px;border-top:1px solid var(--line);padding-top:8px}nav.more ul{list-style:none;padding:0;margin:0}
+nav.more li{margin:8px 0}nav.more a{font-weight:600}nav.more span{display:block;font-size:13px;color:var(--mute)}
+</style><nav class="more" aria-label="Shopifyのお店向けのページ"><h2>Shopifyのお店向けのページ</h2><ul><li><a href="shopify-naire-nyuryokuran-code.html">名入れ入力欄を自分で作る：コード作成ツールと抜けの診断</a><span>アプリなしで入力欄を作り、文字のない注文がどこから入るかを確かめます。</span></li><li><a href="naire-mojisu-counter.html">名入れ・刻印の文字数カウンター</a><span>お客様の文字を貼り付けて、収まるかどうかをすぐ確認できます。</span></li><li><a href="shopify-naire-tsuika-ryokin.html">Shopifyで名入れの追加料金を取る方法</a><span>有料の選択肢を商品に作り、選んだ人にだけ入力欄を出します。</span></li><li><a href="namesake-settei-guide.html">Dawn・HorizonでのNamesakeの設定：3ステップ</a><span>設定のすべてと、つまずきやすい点。</span></li><li><a href="namesake-anzen.html">Namesakeがストアに加えるものと、オフにする方法</a><span>追加するもの、触らないもの、元に戻す3つの方法。</span></li><li><a href="shopify-naire-tools.html">ツールとガイドの一覧</a></li></ul></nav>
+<footer>制作：Hara Apps</footer>
+</main>
+</body>
+</html>
