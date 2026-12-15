@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'none'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none';" />
+  <title>StallRadar Docs - Hara Apps</title>
+  <link rel="canonical" href="https://buddha3666-ship-it.github.io/haraapps-free-tools/docs/stallradar-docs.html" />
+  <link rel="stylesheet" href="../assets/styles.css" />
+  <style>
+    .doc { max-width: 860px; margin: 0 auto; padding: 24px 20px 64px; line-height: 1.65; }
+    .doc h1 { font-size: 2rem; margin: 8px 0 16px; }
+    .doc h2 { font-size: 1.35rem; margin: 28px 0 10px; }
+    .doc h3 { font-size: 1.05rem; margin: 24px 0 8px; letter-spacing: .02em; }
+    .doc table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+    .doc td { border: 1px solid #ccc; padding: 6px 8px; vertical-align: top; }
+    .doc-nav { display: flex; gap: 16px; flex-wrap: wrap; font-size: .95rem; }
+    .doc-foot { margin-top: 40px; font-size: .9rem; opacity: .8; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand-link" href="./index.html"><span>Hara Apps</span><span class="brand-badge">Documentation</span></a>
+      <nav class="doc-nav" aria-label="Documentation"><a href="./terms.html">Terms (EULA)</a> <a href="./privacy-policy.html">Privacy Policy</a> <a href="./support.html">Support</a></nav>
+    </div>
+  </header>
+  <main class="doc">
+<h1>StallRadar Docs</h1>
+<h2>StallRadar: Time in Status &amp; Stale Gadget for Jira - Documentation</h2>
+<p>Vendor: Hara Apps. Support: support@haraapps.com. Platform: Jira Cloud (built on Atlassian Forge, Runs on Atlassian).</p>
+<h3>OVERVIEW</h3>
+<p>StallRadar is a Jira dashboard gadget and issue panel that shows which open issues are stuck right now: time in the current status, days since the last update, due-date state and a risk level.</p>
+<h3>SWITCH IN 60 SECONDS, WITHOUT RISK TO YOUR LIVE SETUP</h3>
+<p>Installing StallRadar sends no emails, creates no custom fields and changes no workflows, so you can try it on one pilot dashboard while your current gadgets keep running.</p>
+<p>Step 1: Open a Jira dashboard and choose Edit, then Add gadget, search for StallRadar and add it.</p>
+<p>Step 2: In the gadget choose Settings and pick a quick-start preset: Daily standup (default), Wallboard / TV screen or Strict SLA &amp; escalation. A preset fills the thresholds; choose Save to apply it.</p>
+<p>Step 3: Already have a Jira filter? Enter its ID (for example 10042) in Existing Jira saved filter ID and StallRadar uses it as the scope, so you do not rewrite any JQL.</p>
+<p>To roll out to other dashboards, choose Show config to copy, copy the text, then on the other gadget paste it into the config box and choose Apply pasted config and Save.</p>
+<h3>SETTINGS</h3>
+<p>Project: the statuses offered are the ones that project actually uses.</p>
+<p>Statuses: choose which statuses to track, or leave all open issues.</p>
+<p>Exclude weekends: count business days so Friday updates do not look like a Monday stall.</p>
+<p>Extra JQL (optional): narrow the list further.</p>
+<p>Standup wallboard: a compact layout for daily standups.</p>
+<h3>READING THE LIST</h3>
+<p>Each row shows days in the current status, days since the last update, due-date state and a risk level. Tabs: All, Overdue, Stalled, Stale To Do, Unassigned. Next to the risk badges StallRadar shows how the Stalled count changed since the last check.</p>
+<h3>FROM LIST TO ACTION</h3>
+<p>StallRadar stays read-only. Choose Open in Jira search / bulk change to open the issues in the current tab (up to 50) in Jira's own search, then use Jira's native Bulk Change to assign or transition them. Choose Show standup summary for a short text you can select and copy into Slack or Teams.</p>
+<h3>ISSUE PANEL</h3>
+<p>Open an issue, choose the gear next to the "+" under the title, and add StallRadar Time in Status &amp; Due Health.</p>
+<h3>CSV EXPORT AND NO LOCK-IN</h3>
+<p>Choose Export CSV to show the filtered list as CSV text for reviews. Zero custom fields, zero workflow edits. Uninstalling leaves nothing behind in Jira.</p>
+<h3>SECURITY AND PRIVACY</h3>
+<p>Runs on Atlassian: no external servers and no external data egress. StallRadar reads only what the viewing user is allowed to see in Jira. It stores only gadget settings and a small count snapshot per gadget in Atlassian-hosted Forge storage. See the Privacy Policy for details.</p>
+<h3>LANGUAGES</h3>
+<p>English, Japanese, German, French, Spanish, Portuguese and Korean follow your Jira language. Newer buttons are available in English and Japanese and fall back to English in the other languages.</p>
+<h3>SUPPORT</h3>
+<p>Email support@haraapps.com. Support hours: Monday to Friday, 10:00-18:00 Japan Standard Time (UTC+9).</p>
+    <p class="doc-foot">Hara Apps &middot; <a href="mailto:support@haraapps.com">support@haraapps.com</a></p>
+  </main>
+</body>
+</html>

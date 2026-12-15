@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'none'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none';" />
+  <title>OffboardClean Confluence Docs - Hara Apps</title>
+  <link rel="canonical" href="https://buddha3666-ship-it.github.io/haraapps-free-tools/docs/offboardclean-confluence-docs.html" />
+  <link rel="stylesheet" href="../assets/styles.css" />
+  <style>
+    .doc { max-width: 860px; margin: 0 auto; padding: 24px 20px 64px; line-height: 1.65; }
+    .doc h1 { font-size: 2rem; margin: 8px 0 16px; }
+    .doc h2 { font-size: 1.35rem; margin: 28px 0 10px; }
+    .doc h3 { font-size: 1.05rem; margin: 24px 0 8px; letter-spacing: .02em; }
+    .doc table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+    .doc td { border: 1px solid #ccc; padding: 6px 8px; vertical-align: top; }
+    .doc-nav { display: flex; gap: 16px; flex-wrap: wrap; font-size: .95rem; }
+    .doc-foot { margin-top: 40px; font-size: .9rem; opacity: .8; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand-link" href="./index.html"><span>Hara Apps</span><span class="brand-badge">Documentation</span></a>
+      <nav class="doc-nav" aria-label="Documentation"><a href="./terms.html">Terms (EULA)</a> <a href="./privacy-policy.html">Privacy Policy</a> <a href="./support.html">Support</a></nav>
+    </div>
+  </header>
+  <main class="doc">
+<h1>OffboardClean Confluence Docs</h1>
+<p>Vendor: Hara Apps | Support: support@haraapps.com | Platform: Atlassian Forge (Confluence Cloud)</p>
+<p>OffboardClean for Confluence finds what deactivated accounts, and accounts that no longer have access to Confluence, still hold in Confluence: spaces whose only admin is such an account, restricted pages that list them, personal spaces and pages that still belong to former users, and spaces that allow anonymous access. It only reads. It never changes permissions, pages or spaces; each row links to the Confluence screen where you fix the problem yourself.</p>
+<p>What it checks</p>
+<p>The app reports six kinds of findings.</p>
+<p>Finding (label on screen) — Meaning — Severity</p>
+<p>Only space admin is deactivated or has no access — Every user listed as a space admin is deactivated or has no access to Confluence, and no group has admin rights, so nobody can administer the space — Critical</p>
+<p>Space admin is deactivated or has no access — A deactivated account, or an account without access, still has space admin rights, but another admin exists (or another admin could not be verified) — High</p>
+<p>Locked restricted page — Everyone listed in the page restrictions (for viewing or for editing) is deactivated or has no access, and no group is listed for that kind of access — Critical</p>
+<p>Locked restricted page (partly) — Some deactivated accounts or accounts without access are still listed in the page restrictions, but not everyone is. Shown with the same label, with the detail "N deactivated accounts are still listed in the page restrictions." (or the same sentence naming accounts without access, or both kinds) — High</p>
+<p>Personal space of a deactivated or no-access account — The personal space of such an account still exists — Medium</p>
+<p>Pages owned by a deactivated or no-access account — Pages in a space that such an account still owns (High from 5 pages, Medium for fewer) — High or Medium</p>
+<p>Anonymous access to a space — The space grants permissions to anonymous visitors. Critical when they can do more than read, High when they can only read — Critical or High</p>
+<p>A "deactivated" account is a person's Atlassian account that Confluence reports as inactive or closed. An account "without access" is one that Confluence still reports as active but that no longer has access to Confluence, for example because the site admin suspended it. The app recognises it by the label Confluence itself adds to the person's name (today "(Unlicensed)"); the app removes that label from the name it shows and writes "(no Confluence access)" instead. A person who was only removed from every group but still has access is not listed. App accounts and customer accounts are not flagged.</p>
+<p>How to open it</p>
+<p>• Whole site: in Confluence, open Apps and choose OffboardClean Audit.</p>
+<p>• One space: open the space, then choose OffboardClean Space Audit in the space sidebar.</p>
+<p>You need an active license. The app is free for sites with up to 10 users; larger sites can start a 30-day trial or subscribe in the Atlassian Marketplace. Without a license the screen shows "License needed".</p>
+<p>How to run a check</p>
+<p>The scan starts when you open the screen. You do not need to click anything.</p>
+<p>1. While it runs you see a progress line ("Scanning... checked so far - spaces: N, pages: N") and results appear as they are found.</p>
+<p>2. Stop pauses the scan. Resume scan continues from where it stopped, and Rescan starts again from the beginning.</p>
+<p>3. When the scan finishes, the line "Checked: N spaces, N pages, restrictions of N pages." tells you how much was covered.</p>
+<p>What each screen covers:</p>
+<p>• OffboardClean Audit (whole site) walks through every space you can view, a few at a time. For each space it checks the 25 most recently updated pages. Pages inside personal spaces are not checked on this screen (the personal space itself is).</p>
+<p>• OffboardClean Space Audit reads every page of that one space. Use it for the full depth.</p>
+<p>The screen is read-only for everyone. Marking items as reviewed is limited to admins (see below).</p>
+<p>The screen</p>
+<p>Top area</p>
+<p>• Health score (0 to 100): starts at 100 and goes down for every open item (critical 14 points, high 7, medium 3).</p>
+<p>• Open items, Critical, Deactivated or no-access accounts (distinct former users with open items) and Spaces open to anonymous. After a complete scan, a line such as "+2 since your last full scan" compares with your previous complete scan of the same scope.</p>
+<p>• Language: Auto, English, Japanese, German, French, Spanish, Portuguese or Korean. The choice is saved per user.</p>
+<p>• Hide guide / Show guide: hides or shows the "How to use this screen" box.</p>
+<p>Controls</p>
+<p>• By item and By former user: two views of the same results. By former user lists each deactivated or no-access account with its risk, the number of affected items and the number of spaces.</p>
+<p>• Open items only: hides reviewed items.</p>
+<p>• Search by user, space or page.</p>
+<p>• Check anonymous access (Confluence admins only): turns the anonymous-access check on or off for the whole site. The scan runs again after you change it.</p>
+<p>• Rescan.</p>
+<p>• Summary for records and CSV: show text boxes to copy from (see Exports).</p>
+<p>Item rows (By item)</p>
+<p>• Who: the former account (shown as "Name (deactivated)" or "Name (no Confluence access)", or "Former user" when no name is available), or "Anonymous users", with a severity label (Critical, High or Medium).</p>
+<p>• Type, Where (page or space, with the space name and key) and What is wrong (the detail text).</p>
+<p>• Actions: Space permissions or Open page opens the Confluence screen where you fix it. Admins also see Mark reviewed (and Undo for a reviewed item).</p>
+<p>Status of an item</p>
+<p>• Open: needs attention.</p>
+<p>• Reviewed: an admin marked it reviewed. The row shows "Reviewed by Admin #a1b2c3, reason: ..., on &lt;date&gt;".</p>
+<p>• Reopened ("Count went up - check again"): the item was reviewed earlier, but the number of affected pages or accounts has grown since.</p>
+<p>Reviewing an item</p>
+<p>Fix the problem in Confluence first. Then, as an admin, choose a reason in the list "Reason saved when you mark an item reviewed" and press Mark reviewed. The reasons are:</p>
+<p>• Fixed or handed over</p>
+<p>• Risk accepted</p>
+<p>• Not a real problem</p>
+<p>Who may review: Confluence admins for any item; space admins for items in their own space (on that space's screen). Everyone else can look but not mark, and the screen says so.</p>
+<p>Exports</p>
+<p>• Summary for records shows a short text: date (UTC), scope, whether the scan is complete, how much was checked, health score, counts, and a note that the scan was read-only.</p>
+<p>• CSV shows all items as CSV text. Cells that begin with a spreadsheet formula character are prefixed so a spreadsheet does not run them.</p>
+<p>Both appear as text boxes. Click in the box, press Ctrl+A (Mac: Cmd+A), then Ctrl+C, and paste into your document or spreadsheet. The app does not download a file. If the scan is not complete, the summary says "INCOMPLETE".</p>
+<p>What the notes on screen mean</p>
+<p>If something could not be checked, the screen says so and never shows "Nothing found" for an incomplete scan. Notes you may see:</p>
+<p>• Permissions of N spaces could not be read</p>
+<p>• The page list of N spaces could not be read</p>
+<p>• Restrictions of N pages could not be read, or were not checked because time ran out</p>
+<p>• Looking up N accounts failed, or N accounts were not found in the user directory and could not be verified</p>
+<p>• "The scan is incomplete" (after Stop or an error): use Resume scan or Rescan</p>
+<p>"Nothing found" appears only when a scan finished and nothing needed a warning.</p>
+<p>What it does not do</p>
+<p>• It does not change permissions, restrictions, pages, spaces or accounts, and it does not delete anything.</p>
+<p>• It does not run on a timer and does not send e-mail or chat notifications. It checks only while someone has the screen open.</p>
+<p>• It does not see what the viewer cannot see. Spaces you cannot view, and pages hidden from you by view restrictions, are not included. For a complete picture, run it as a Confluence admin who can view all spaces.</p>
+<p>• On the whole-site screen it checks only the newest 25 pages of each space.</p>
+<p>• It does not check page text, attachments, blog posts or page history.</p>
+<p>• It does not list a person who was only removed from every group but still has access, and it does not recognise a no-access account whose name carries no label from Confluence.</p>
+<p>• It does not make your site compliant with any law, standard or certification.</p>
+<p>Permissions the app asks for, and why</p>
+<p>All Confluence permissions are read-only. Every request is made as the person looking at the screen.</p>
+<p>Permission — Why</p>
+<p>Read spaces — List spaces and find out if you are a space admin</p>
+<p>Read space permissions — See who holds space admin rights and whether anonymous access is granted</p>
+<p>Read pages — List pages of a space and who owns them</p>
+<p>Read content details / content restrictions — See which users and groups a page is restricted to, and whether you are a Confluence admin</p>
+<p>Read users — Check whether an account is deactivated or has no access (name and status)</p>
+<p>App storage — Keep the data listed below</p>
+<p>Data handling</p>
+<p>• The app runs on Atlassian Forge. It has no servers of its own and sends nothing outside Atlassian.</p>
+<p>• It reads page titles, owners and restrictions, but not page text.</p>
+<p>• It stores, in Forge storage: review marks (a hashed item id, the reason, the date, a pseudonymous label such as "Admin #a1b2c3", and the item count at review time), one site setting (anonymous check on or off), and per user the language, the guide choice, the number of open items after your last complete scan, and, shared for the site and for each space screen, one set of counts per week (open items by severity and per space key, and how many parts the scan could not read) after a complete scan by an admin. The per-user values are removed 180 days after your last use; the weekly counts and review marks are not removed.</p>
+<p>• It does not store names, e-mail addresses, raw account ids or page content. Names of deactivated and no-access accounts appear on screen from the live response and are not saved.</p>
+<p>• Details: see the Privacy Policy at <a href="./privacy-policy.html">https://buddha3666-ship-it.github.io/haraapps-free-tools/docs/privacy-policy.html</a>.</p>
+<p>Limits</p>
+<p>• Each review mark is stored on its own, so two admins marking at the same moment do not overwrite each other. Marks do not expire.</p>
+<p>• Spaces with a very large number of permission entries (more than 10,000 for one space) are reported as "could not be read".</p>
+<p>• A scan is limited by what Confluence returns and by time; long scans continue in short steps while the screen stays open.</p>
+<p>Support</p>
+<p>Email support@haraapps.com. Support hours: Monday to Friday, 10:00-18:00 Japan Standard Time (UTC+9). Please include what you clicked, what you expected and what you saw, but do not send page content or account details.</p>
+<p>Uninstall</p>
+<p>A site admin removes the app under Apps &gt; Manage apps in Confluence. It creates no custom fields and does not change your spaces or pages. What the platform does with the app's stored data after removal is handled by Atlassian. To ask us to delete anything we hold about a support request, write to support@haraapps.com.</p>
+    <p class="doc-foot">Hara Apps &middot; <a href="mailto:support@haraapps.com">support@haraapps.com</a></p>
+  </main>
+</body>
+</html>
