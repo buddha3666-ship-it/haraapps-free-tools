@@ -40,16 +40,16 @@
 <p>ScopePulse: Epic Rollup &amp; Scope Creep for Jira</p>
 <p>OffboardClean: Former User &amp; Space Audit for Confluence</p>
 <p>SecretSweep: Secret &amp; API Key Scanner for Confluence</p>
-<p>2. 100% RUNS ON ATLASSIAN (ZERO EXTERNAL DATA EGRESS)</p>
+<p>2. RUNS ON ATLASSIAN (NO EXTERNAL DATA EGRESS)</p>
 <p>All Hara Apps products run exclusively on Atlassian Forge serverless infrastructure inside Atlassian Cloud:</p>
-<p>Zero External Servers: We operate no external backend servers, external databases, or third-party trackers.</p>
-<p>Zero External Egress: Customer Jira issues, Confluence pages, and user data never leave Atlassian Cloud.</p>
+<p>No external servers: We operate no external backend servers, external databases, or third-party trackers.</p>
+<p>No external egress: The apps send no customer Jira issues, Confluence pages or user data outside Atlassian Cloud.</p>
 <p>3. DATA PROCESSING &amp; FORGE KEY-VALUE STORAGE (@FORGE/KVS)</p>
 <p>Real-Time In-Memory Evaluation: Host product APIs are queried in real time under authorized Forge scopes (asUser() / read scopes). Issue bodies, comments, Confluence page contents, and raw credentials/PII are never stored externally.</p>
 <p>Tenant-Scoped Minimal State (storage:app):</p>
 <p>StallRadar: Stores gadget settings (project, thresholds and filters) and a count-only snapshot of the last scan.</p>
 <p>ScopePulse: Stores each user's display and filter settings (language, hints, project or saved filter, story point field), Epic baseline records (Epic key, child count and pin date), and the count of at-risk Epics from the last scan.</p>
-<p>DocPulse: Stores space review cadence settings and, per page, the last verification date, the verifying user's Atlassian account ID and display name, an optional short verification note, a snooze date, and reader feedback (helpful or needs fix, a reason tag, and an optional comment of up to 280 characters with personal details masked).</p>
+<p>DocPulse: Stores space review cadence settings and, per page, the last verification date, a hashed identifier of the verifying user and a pseudonymous label derived from it (not the raw account ID or display name), an optional short verification note, a snooze date, and reader feedback (helpful or needs fix, a reason tag, and an optional comment of up to 280 characters with personal details masked).</p>
 <p>OffboardClean: Stores audit preferences, reviewed finding IDs, and the count of unreviewed findings from the last scan.</p>
 <p>SecretSweep: Renders masked previews (AKIA••••7F9Q) in memory only and stores irreversible SHA-256 finding status hashes, each user's scan settings, and the count of open findings from the last scan—never raw secrets or plaintext PII.</p>
 <p>OffboardClean for Confluence: Reads spaces, space permissions, page owners, page restrictions, account status and account display names as the signed-in user, in memory. Stores review marks (a hashed finding ID, a reason code, a date and a pseudonymous label such as Admin #a1b2c3), one site setting (anonymous-access check on or off), and per-user language, guide and last-scan count under hashed keys. Page text, names, e-mail addresses and raw account IDs are never stored.</p>
