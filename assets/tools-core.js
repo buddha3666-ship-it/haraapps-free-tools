@@ -1,4 +1,4 @@
-/* Hara Apps Free Admin Tools & Interactive 5-App Sandbox (100% Client-Side, Zero Network Calls) */
+/* Hara Apps Free Admin Tools & Interactive 5-App Sandbox (runs in the browser, no network calls) */
 (function () {
   'use strict';
 
@@ -567,7 +567,7 @@
       badge: 'Runs on Atlassian • No custom fields',
       docUrl: APP_LINKS.home,
       enDesc: 'Auto-sums Story Points & Hours across Company- and Team-Managed Epics, pins kickoff baselines for Scope Creep %, and warns on early Burn-Rate divergence.',
-      jaDesc: 'カスタムフィールド追加ゼロでエピック配下のSP・工数を自動合算。初期基準値からのスコープ膨張率と「工数消化ペース乖離（Burn Risk）」を早期警告。',
+      jaDesc: 'カスタムフィールドを追加せずにエピック配下のSP・工数を自動合算。初期基準値からのスコープ膨張率と「工数消化ペース乖離（Burn Risk）」を早期警告。',
       headers: { en: ['Epic', 'Progress (SP)', 'Hours & Burn Alert', 'Scope Creep'], ja: ['エピック', '完了進捗 (SP)', '工数実績・消化ペース警告', 'スコープ膨張'] },
       rows: [
         { a: 'PLAT-10 • Q1 Cloud Migration', c: '35% (14 / 40 SP)', i: '68h / 80h (🔥 Burn 85% vs 35% prog)', s: 'HIGH' },
