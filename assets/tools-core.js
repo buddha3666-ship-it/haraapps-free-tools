@@ -525,7 +525,7 @@
   var SANDBOX_APPS = {
     offboardclean: {
       name: 'OffboardClean for Jira',
-      badge: '100% Runs on Atlassian • Read-Only',
+      badge: 'Runs on Atlassian • Read-Only',
       docUrl: APP_LINKS.offboardclean,
       enDesc: 'Finds deactivated Former users across Project Leads, Shared Filters, Dashboards & Open Issues—with 1-click switch between By-Asset and By-Employee views.',
       jaDesc: '無効アカウント（Former user）に紐づくプロジェクトリード・共有フィルタ・ダッシュボード・未完了課題を一括検出し、資産別⇄退職者別を1クリック切替。',
@@ -538,7 +538,7 @@
     },
     secretsweep: {
       name: 'SecretSweep for Jira',
-      badge: '100% Runs on Atlassian • Zero Raw Secrets Stored',
+      badge: 'Runs on Atlassian • No raw secrets stored',
       docUrl: APP_LINKS.trust,
       enDesc: 'Scans descriptions, environment fields, and comments in memory for leaked API/AI keys and Luhn+BIN payment cards—storing only SHA-256 review hashes.',
       jaDesc: '課題本文・環境欄・コメントをメモリ内走査し、API/AI鍵やLuhn検証済みカード番号を検出。生データは一切保存せずSHA-256ハッシュのみ記録。',
@@ -551,7 +551,7 @@
     },
     stallradar: {
       name: 'StallRadar for Jira',
-      badge: '100% Runs on Atlassian • Mon–Fri Business Days',
+      badge: 'Runs on Atlassian • Mon–Fri Business Days',
       docUrl: APP_LINKS.stallradar,
       enDesc: 'Calculates true Mon–Fri business-day status duration from changelogs (immune to comment noise) and highlights workflow status bottlenecks.',
       jaDesc: 'コメント更新に惑わされず遷移履歴から「土日を除いた営業日滞在日数」を算出し、どのステータスが詰まっているか視覚バーで特定。',
@@ -564,7 +564,7 @@
     },
     scopepulse: {
       name: 'ScopePulse for Jira',
-      badge: '100% Runs on Atlassian • Zero Custom Fields',
+      badge: 'Runs on Atlassian • No custom fields',
       docUrl: APP_LINKS.home,
       enDesc: 'Auto-sums Story Points & Hours across Company- and Team-Managed Epics, pins kickoff baselines for Scope Creep %, and warns on early Burn-Rate divergence.',
       jaDesc: 'カスタムフィールド追加ゼロでエピック配下のSP・工数を自動合算。初期基準値からのスコープ膨張率と「工数消化ペース乖離（Burn Risk）」を早期警告。',
@@ -577,7 +577,7 @@
     },
     docpulse: {
       name: 'DocPulse for Confluence',
-      badge: '100% Runs on Atlassian • Zero Dummy Revisions',
+      badge: 'Runs on Atlassian • No dummy revisions',
       docUrl: APP_LINKS.docpulse,
       enDesc: '1-click and batch page accuracy verification without creating noisy page versions—keeping Confluence spaces clean and Rovo AI answers accurate.',
       jaDesc: '版履歴や通知スパムを増やさず1クリック（または最大40件一括）で「最新確認済み」を記録し、Rovo AIが古い手順書を参照する事故を防止。',
