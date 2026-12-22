@@ -31,7 +31,7 @@
 <p>Vendor: Hara Apps. Support: support@haraapps.com. Platform: Jira Cloud (built on Atlassian Forge, Runs on Atlassian).</p>
 <h3>OVERVIEW</h3>
 <p>StallRadar is a Jira dashboard gadget and issue panel that shows which open issues are stuck right now: time in the current status, days since the last update, due-date state and a risk level.</p>
-<h3>SWITCH IN 60 SECONDS, WITHOUT RISK TO YOUR LIVE SETUP</h3>
+<h3>TRY IT ON ONE DASHBOARD FIRST</h3>
 <p>Installing StallRadar sends no emails, creates no custom fields and changes no workflows, so you can try it on one pilot dashboard while your current gadgets keep running.</p>
 <p>Step 1: Open a Jira dashboard and choose Edit, then Add gadget, search for StallRadar and add it.</p>
 <p>Step 2: In the gadget choose Settings and pick a quick-start preset: Daily standup (default), Wallboard / TV screen or Strict SLA &amp; escalation. A preset fills the thresholds; choose Save to apply it.</p>
@@ -40,23 +40,23 @@
 <h3>SETTINGS</h3>
 <p>Project: the statuses offered are the ones that project actually uses.</p>
 <p>Statuses: choose which statuses to track, or leave all open issues.</p>
-<p>Exclude weekends: count business days so Friday updates do not look like a Monday stall.</p>
+<p>Exclude weekends: Saturdays and Sundays are not counted. Public holidays are counted as working days.</p>
 <p>Extra JQL (optional): narrow the list further.</p>
 <p>Standup wallboard: a compact layout for daily standups.</p>
 <h3>READING THE LIST</h3>
-<p>Each row shows days in the current status, days since the last update, due-date state and a risk level. Tabs: All, Overdue, Stalled, Stale To Do, Unassigned. Next to the risk badges StallRadar shows how the Stalled count changed since the last check.</p>
+<p>Each row shows days in the current status, days since the last update, due-date state and a risk level. Epics and subtasks are listed as their own rows; to leave epics out, enter issuetype not in (Epic) in Extra JQL. A line under the title shows the scope in use (project, statuses, saved filter, extra JQL) and the time the data was read; Reload reads it again. Tabs: All, Overdue, Stalled, Stale To Do, Unassigned. Next to the risk badges StallRadar shows how the Stalled count changed since the last check.</p>
 <h3>FROM LIST TO ACTION</h3>
 <p>StallRadar stays read-only. Choose Open in Jira search / bulk change to open the issues in the current tab (up to 50) in Jira's own search, then use Jira's native Bulk Change to assign or transition them. Choose Show standup summary for a short text you can select and copy into Slack or Teams.</p>
 <h3>ISSUE PANEL</h3>
 <p>Open an issue, choose the gear next to the "+" under the title, and add StallRadar Time in Status &amp; Due Health.</p>
-<h3>CSV EXPORT AND NO LOCK-IN</h3>
-<p>Choose Export CSV to show the filtered list as CSV text for reviews. Zero custom fields, zero workflow edits. Uninstalling leaves nothing behind in Jira.</p>
+<h3>CSV EXPORT</h3>
+<p>Choose Export CSV to show the loaded list as CSV text for reviews. The CSV holds every issue the gadget loaded, not only the current tab or search. The app creates no custom fields and edits no workflows.</p>
 <h3>SECURITY AND PRIVACY</h3>
-<p>Runs on Atlassian: no external servers and no external data egress. StallRadar reads only what the viewing user is allowed to see in Jira. It stores only gadget settings and a small count snapshot per gadget in Atlassian-hosted Forge storage. See the Privacy Policy for details.</p>
+<p>Runs on Atlassian: no external servers and no external data egress. StallRadar reads only what the viewing user is allowed to see in Jira. It stores gadget settings (project, statuses, saved filter ID, extra JQL and limits), a count snapshot per gadget (kept 180 days after the last check), weekly counts by status (kept 420 days) and each person's language, hint and view choices under a one-way code, in Atlassian-hosted Forge storage. No issue text and no names are stored. See the Privacy Policy for details.</p>
 <h3>LANGUAGES</h3>
-<p>English, Japanese, German, French, Spanish, Portuguese and Korean follow your Jira language. Newer buttons are available in English and Japanese and fall back to English in the other languages.</p>
+<p>English, Japanese, German, French, Spanish, Portuguese and Korean follow your Jira language. All buttons are translated into these 7 languages.</p>
 <h3>SUPPORT</h3>
-<p>Email support@haraapps.com. Support hours: Monday to Friday, 10:00-18:00 Japan Standard Time (UTC+9).</p>
+<p>Email support@haraapps.com. We reply within 2 business days (Monday to Friday, Japan time).</p>
     <p class="doc-foot">Hara Apps &middot; <a href="mailto:support@haraapps.com">support@haraapps.com</a></p>
   </main>
 </body>

@@ -28,7 +28,7 @@
   <main class="doc">
 <h1>Privacy Policy</h1>
 <p>Privacy Policy — Hara Apps (All 7 Atlassian Forge Applications)</p>
-<p>Effective Date: December 7, 2026</p>
+<p>Effective Date: December 22, 2026</p>
 <p>Vendor: Hara Apps</p>
 <p>Contact Email: support@haraapps.com</p>
 <p>1. COVERED APPLICATIONS</p>
@@ -41,19 +41,20 @@
 <p>OffboardClean: Former User &amp; Space Audit for Confluence</p>
 <p>SecretSweep: Secret &amp; API Key Scanner for Confluence</p>
 <p>2. RUNS ON ATLASSIAN (NO EXTERNAL DATA EGRESS)</p>
-<p>All Hara Apps products run exclusively on Atlassian Forge serverless infrastructure inside Atlassian Cloud:</p>
+<p>All Hara Apps products run on Atlassian Forge serverless infrastructure inside Atlassian Cloud:</p>
 <p>No external servers: We operate no external backend servers, external databases, or third-party trackers.</p>
 <p>No external egress: The apps send no customer Jira issues, Confluence pages or user data outside Atlassian Cloud.</p>
 <p>3. DATA PROCESSING &amp; FORGE KEY-VALUE STORAGE (@FORGE/KVS)</p>
 <p>Real-Time In-Memory Evaluation: Host product APIs are queried in real time under authorized Forge scopes (asUser() / read scopes). Issue bodies, comments, Confluence page contents, and raw credentials/PII are never stored externally.</p>
-<p>Tenant-Scoped Minimal State (storage:app):</p>
-<p>StallRadar: Stores gadget settings (project, thresholds and filters) and a count-only snapshot of the last scan.</p>
-<p>ScopePulse: Stores each user's display and filter settings (language, hints, project or saved filter, story point field), Epic baseline records (Epic key, child count and pin date), and the count of at-risk Epics from the last scan.</p>
-<p>DocPulse: Stores space review cadence settings and, per page, the last verification date, a hashed identifier of the verifying user and a pseudonymous label derived from it (not the raw account ID or display name), an optional short verification note, a snooze date, and reader feedback (helpful or needs fix, a reason tag, and an optional comment of up to 280 characters with personal details masked).</p>
-<p>OffboardClean: Stores audit preferences, reviewed finding IDs, and the count of unreviewed findings from the last scan.</p>
-<p>SecretSweep: Renders masked previews (AKIA••••7F9Q) in memory only and stores irreversible SHA-256 finding status hashes, each user's scan settings, and the count of open findings from the last scan—never raw secrets or plaintext PII.</p>
-<p>OffboardClean for Confluence: Reads spaces, space permissions, page owners, page restrictions, account status and account display names as the signed-in user, in memory. Stores review marks (a hashed finding ID, a reason code, a date and a pseudonymous label such as Admin #a1b2c3), one site setting (anonymous-access check on or off), and per-user language, guide and last-scan count under hashed keys. Page text, names, e-mail addresses and raw account IDs are never stored.</p>
-<p>SecretSweep for Confluence: Reads page titles, page text and comments as the signed-in user, in memory, and shows found values masked only. Stores handled marks (a keyed hash of the finding, a reason code, a date and a pseudonymous label such as Admin #a1b2c3), the site-wide check settings, a random per-installation key used for those hashes, and per-user language, guide and last-check count under hashed keys. Page text, comment text, titles, found values, names, e-mail addresses and raw account IDs are never stored.</p>
+<p>What each app stores, in Forge storage on your own site (storage:app): "One-way code" below means a shortened hash of an account ID; it is used instead of the account ID or name.</p>
+<p>All apps: each person's language, hint and view choices and "Don't show again" choices, under a one-way code.</p>
+<p>StallRadar: gadget settings (project, statuses, saved filter ID, extra JQL, limits), a count snapshot per gadget and viewer (kept 180 days after the last check) and weekly counts per status (kept 420 days). No issue text and no names.</p>
+<p>ScopePulse: each person's filter and alert settings, Epic baselines shared by the site (Epic key, number of issues, Story Points, date), a log of who pinned or reset a baseline (one-way code), each person's last check (counts per Epic key) and weekly counts per Epic key.</p>
+<p>DocPulse: per space: review period, excluded pages and labels, a health snapshot and weekly counts. Per page: verification dates with an optional note and a label made from a one-way code of the person, snooze dates with the same kind of label, and reader feedback (helpful or needs fix, a reason, an optional comment of up to 280 characters in which e-mail addresses and some number patterns are masked, and a one-way code of the reader so that each reader counts once). Please do not write personal details in notes or comments. A space admin can remove a space's data with "Clear Space Data".</p>
+<p>OffboardClean for Jira: settings, review marks (finding ID, type, risk level, title of the project, filter, dashboard or component, number of issues, reason, date, one-way code of the reviewer, one-way code of the former account), counts of the last scan and weekly counts. Names of former users are not stored; names saved by earlier versions are removed as a Jira admin runs the audit with the current version.</p>
+<p>SecretSweep for Jira: each person's scan settings and last count, review marks (one-way hash of the finding, issue key, reason, date, one-way code of the reviewer), one-way hashes of the open findings of the last complete check and weekly counts. Found values are masked before they are shown and are not stored.</p>
+<p>OffboardClean for Confluence: review marks (hashed finding ID, severity, number affected, one-way codes of the affected accounts, reason, date, one-way code of the reviewer), one site setting (anonymous-access check on or off), the open count of each person's last scan (kept 180 days after the last use) and weekly counts per space key. Page text, names, e-mail addresses and account IDs are not stored.</p>
+<p>SecretSweep for Confluence: handled marks (keyed hash of the finding, detector type, space key, reason, date, one-way code of the reviewer), the site-wide check settings including the words to ignore, a random key used for those hashes, each person's last open count and up to 500 keyed hashes of open findings, and weekly counts. Page text, comment text, titles, found values, names, e-mail addresses and account IDs are not stored.</p>
 <p>Support Emails: Messages sent to support@haraapps.com are used solely to answer support inquiries and are deleted within 30 days upon request. We never sell personal data under GDPR or CCPA/CPRA.</p>
     <p class="doc-foot">Hara Apps &middot; <a href="mailto:support@haraapps.com">support@haraapps.com</a></p>
   </main>

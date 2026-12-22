@@ -31,28 +31,30 @@
 <p>Vendor: Hara Apps. Support: support@haraapps.com. Platform: Jira Cloud (built on Atlassian Forge, Runs on Atlassian).</p>
 <h3>OVERVIEW</h3>
 <p>When an employee or contractor leaves and their account is deactivated, open Jira work, shared filters, dashboards and project lead roles can keep pointing at the old account. OffboardClean gives Jira administrators a read-only audit of what is still tied to deactivated accounts, so it can be reassigned and documented.</p>
-<h3>ONE AUDIT, 60 SECONDS, NO WRITE ACCESS</h3>
+<h3>HOW IT WORKS (NO WRITE ACCESS)</h3>
 <p>Step 1: Install OffboardClean and open Jira Settings, then Apps, then OffboardClean Audit. A Jira administrator is required. The scan runs when you open the page.</p>
 <p>Step 2: On your first run, choose Baseline current findings. This marks everything found today as reviewed, so from then on only new gaps appear. You can bring items back with Undo or Reset Reviewed Marks.</p>
 <p>Step 3: Choose Open in Jira Bulk Change to open up to 50 flagged issues in Jira's own search, then use Jira's native Bulk Change to reassign them. OffboardClean itself never edits anything.</p>
 <p>Step 4: Choose Show audit summary for a short text you can select and copy into an IT offboarding ticket or a compliance log, or Export Audit CSV for the full list.</p>
 <h3>WHAT IT FINDS</h3>
-<p>Assigned Open Issues: unresolved issues still assigned to a deactivated account.</p>
+<p>Assigned Open Issues: unresolved issues still assigned to a deactivated account. Only issues you can see are counted, and issues that were only reported by the account are not listed.</p>
 <p>Project Leads: projects whose project lead is a deactivated account.</p>
+<p>Component Leads: components whose lead is a deactivated account.</p>
 <p>Saved Filters and Dashboards: shared filters and dashboards still owned by a deactivated account.</p>
+<p>People who are only suspended or have lost product access, but are not deactivated, may not appear.</p>
 <p>Each finding shows a risk level (High, Medium or Low), its type, the deactivated user and the affected Jira item.</p>
 <h3>CHANGE SINCE LAST SCAN</h3>
 <p>At the top of the page OffboardClean shows when the last scan was and how many unreviewed gaps were added or resolved since then. The reference point is refreshed at most every 12 hours.</p>
 <h3>TRIAGE AND EXPORT</h3>
-<p>Use the tabs Unreviewed Findings, Open Issues, Filters &amp; Dashboards, Project Leads and Reviewed, or the search box, to narrow the list. Fix the item in Jira (for example, reassign the issue or change the project lead), or select Mark Reviewed for items that need no change. Baseline, Mark Reviewed and the CSV export are available when the app is licensed.</p>
-<h3>NO LOCK-IN</h3>
-<p>Zero custom fields. Zero workflow edits. No emails sent. Read-only. CSV export any time. Uninstalling leaves nothing behind in Jira.</p>
+<p>Use the tabs Unreviewed Findings, Open Issues, Filters &amp; Dashboards, Project Leads and Reviewed, or the search box, to narrow the list. Fix the item in Jira (for example, reassign the issue or change the project lead), or select Mark Reviewed and a reason for items that need no change. A reviewed item opens again when the number of issues grows or when another former account takes its place. Baseline, Mark Reviewed and the CSV export are available when the app is licensed.</p>
+<h3>WHAT IT DOES NOT TOUCH</h3>
+<p>The app creates no custom fields, edits no workflows and sends no emails. It is read-only.</p>
 <h3>SECURITY AND PRIVACY</h3>
 <p>Runs on Atlassian: no external servers and no external data egress.</p>
 <p>Read only: OffboardClean never deletes users, changes group membership or edits issues.</p>
-<p>Stored data: only your reviewed-item marks (finding IDs and the time) and the time and count of the last scan are stored in Atlassian-hosted Forge storage. See the Privacy Policy for details.</p>
+<p>Stored data: review marks (finding ID, type, risk level, the title of the project, filter, dashboard or component, reason, date, a label made from a one-way code of the reviewer, and a one-way code of the former account so that a change of person can be noticed), the time and counts of the last scan, weekly counts, and settings, in Atlassian-hosted Forge storage. Names of former users are not stored. See the Privacy Policy for details.</p>
 <h3>SUPPORT</h3>
-<p>Email support@haraapps.com. Support hours: Monday to Friday, 10:00-18:00 Japan Standard Time (UTC+9).</p>
+<p>Email support@haraapps.com. We reply within 2 business days (Monday to Friday, Japan time).</p>
     <p class="doc-foot">Hara Apps &middot; <a href="mailto:support@haraapps.com">support@haraapps.com</a></p>
   </main>
 </body>

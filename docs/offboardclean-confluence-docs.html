@@ -34,8 +34,8 @@
 <p>Finding (label on screen) — Meaning — Severity</p>
 <p>Only space admin is deactivated or has no access — Every user listed as a space admin is deactivated or has no access to Confluence, and no group has admin rights, so nobody can administer the space — Critical</p>
 <p>Space admin is deactivated or has no access — A deactivated account, or an account without access, still has space admin rights, but another admin exists (or another admin could not be verified) — High</p>
-<p>Locked restricted page — Everyone listed in the page restrictions (for viewing or for editing) is deactivated or has no access, and no group is listed for that kind of access — Critical</p>
-<p>Locked restricted page (partly) — Some deactivated accounts or accounts without access are still listed in the page restrictions, but not everyone is. Shown with the same label, with the detail "N deactivated accounts are still listed in the page restrictions." (or the same sentence naming accounts without access, or both kinds) — High</p>
+<p>Restricted page — Everyone listed in the page restrictions (for viewing or for editing) is deactivated or has no access, and no group is listed for that kind of access — Critical</p>
+<p>Restricted page (partly) — Some deactivated accounts or accounts without access are still listed in the page restrictions, but not everyone is. Shown with the same label, with the detail "N deactivated accounts are still listed in the page restrictions." (or the same sentence naming accounts without access, or both kinds) — High</p>
 <p>Personal space of a deactivated or no-access account — The personal space of such an account still exists — Medium</p>
 <p>Pages owned by a deactivated or no-access account — Pages in a space that such an account still owns (High from 5 pages, Medium for fewer) — High or Medium</p>
 <p>Anonymous access to a space — The space grants permissions to anonymous visitors. Critical when they can do more than read, High when they can only read — Critical or High</p>
@@ -73,7 +73,7 @@
 <p>Status of an item</p>
 <p>• Open: needs attention.</p>
 <p>• Reviewed: an admin marked it reviewed. The row shows "Reviewed by Admin #a1b2c3, reason: ..., on &lt;date&gt;".</p>
-<p>• Reopened ("Count went up - check again"): the item was reviewed earlier, but the number of affected pages or accounts has grown since.</p>
+<p>• Reopened: the item was reviewed earlier, but since then the number of affected pages or accounts has grown, the severity went up, or other accounts are affected.</p>
 <p>Reviewing an item</p>
 <p>Fix the problem in Confluence first. Then, as an admin, choose a reason in the list "Reason saved when you mark an item reviewed" and press Mark reviewed. The reasons are:</p>
 <p>• Fixed or handed over</p>
@@ -112,7 +112,7 @@
 <p>Data handling</p>
 <p>• The app runs on Atlassian Forge. It has no servers of its own and sends nothing outside Atlassian.</p>
 <p>• It reads page titles, owners and restrictions, but not page text.</p>
-<p>• It stores, in Forge storage: review marks (a hashed item id, the reason, the date, a pseudonymous label such as "Admin #a1b2c3", and the item count at review time), one site setting (anonymous check on or off), and per user the language, the guide choice, the number of open items after your last complete scan, and, shared for the site and for each space screen, one set of counts per week (open items by severity and per space key, and how many parts the scan could not read) after a complete scan by an admin. The per-user values are removed 180 days after your last use; the weekly counts and review marks are not removed.</p>
+<p>• It stores, in Forge storage: review marks (a hashed item id, the reason, the date, a pseudonymous label such as "Admin #a1b2c3", and the item count, the severity and one-way codes of the affected accounts at review time), one site setting (anonymous check on or off), and per user the language, the guide choice, the number of open items after your last complete scan, and, shared for the site and for each space screen, one set of counts per week (open items by severity and per space key, and how many parts the scan could not read) after a complete scan by an admin. The per-user values are removed 180 days after your last use; the weekly counts and review marks are not removed.</p>
 <p>• It does not store names, e-mail addresses, raw account ids or page content. Names of deactivated and no-access accounts appear on screen from the live response and are not saved.</p>
 <p>• Details: see the Privacy Policy at <a href="./privacy-policy.html">https://buddha3666-ship-it.github.io/haraapps-free-tools/docs/privacy-policy.html</a>.</p>
 <p>Limits</p>
@@ -120,7 +120,7 @@
 <p>• Spaces with a very large number of permission entries (more than 10,000 for one space) are reported as "could not be read".</p>
 <p>• A scan is limited by what Confluence returns and by time; long scans continue in short steps while the screen stays open.</p>
 <p>Support</p>
-<p>Email support@haraapps.com. Support hours: Monday to Friday, 10:00-18:00 Japan Standard Time (UTC+9). Please include what you clicked, what you expected and what you saw, but do not send page content or account details.</p>
+<p>Email support@haraapps.com. We aim to reply within 2 business days. Please include what you clicked, what you expected and what you saw, but do not send page content or account details.</p>
 <p>Uninstall</p>
 <p>A site admin removes the app under Apps &gt; Manage apps in Confluence. It creates no custom fields and does not change your spaces or pages. What the platform does with the app's stored data after removal is handled by Atlassian. To ask us to delete anything we hold about a support request, write to support@haraapps.com.</p>
     <p class="doc-foot">Hara Apps &middot; <a href="mailto:support@haraapps.com">support@haraapps.com</a></p>
